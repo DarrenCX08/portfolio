@@ -1,0 +1,104 @@
+/* Global, latar luar angkasa, title, header/footer, roda medali, dan transisi. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0B1020; color: #EEF1F8; font-family: 'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+a { color: #EEF1F8; }
+a:where(:hover) { color: #E5483D; }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #36D6F2; outline-offset: 3px; }
+.app { position: relative; min-height: 100vh; overflow: hidden; background: linear-gradient(180deg, #0B1020 0%, #121933 100%); }
+
+/* ---------- latar luar angkasa ---------- */
+.space { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.starfield, .starfield > div, .star, .moon, .moon span, .orbit, .orbit span, .rocket-path, .shooting-star { position: absolute; }
+.starfield { top: 0; left: 0; width: 200%; height: 100%; animation: drift 240s linear infinite; }
+.star { border-radius: 50%; }
+.moon { right: -14vmin; top: -16vmin; width: 48vmin; height: 48vmin; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #E6EBF5, #8E9AB8 75%); box-shadow: 0 0 0 1px #2A3352, 0 0 90px rgba(140,170,230,.25); }
+.moon span { border-radius: 50%; background: #A9B4CC; }
+.orbit { border-radius: 50%; border: 1px dashed #2E3858; }
+.orbit span { border-radius: 50%; border: 2px solid #1C1E24; }
+.orbit-moon { right: -30vmin; top: -32vmin; width: 80vmin; height: 80vmin; animation: orbit 90s linear infinite; }
+.orbit-moon span { left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: #F2B630; }
+.orbit-plain { left: -20vmin; bottom: -46vmin; width: 90vmin; height: 90vmin; border: 1px solid #2A3352; }
+.orbit-low { left: 6vmin; bottom: -30vmin; width: 58vmin; height: 58vmin; animation: orbit 140s linear infinite reverse; }
+.orbit-low span { right: 12%; top: 10%; width: 18px; height: 18px; background: #3577D4; box-shadow: inset 0 0 0 3px rgba(255,255,255,.7); }
+.shooting-star { width: 140px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, rgba(53,119,212,.7), transparent); opacity: 0; }
+
+/* ---------- title ---------- */
+.title { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 48px 24px; cursor: pointer; background: radial-gradient(circle at 50% 50%, rgba(53,119,212,.18) 0, rgba(53,119,212,0) 60%); }
+.title-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
+.title-rings > div { position: relative; flex: none; width: min(86vmin, 760px); height: min(86vmin, 760px); }
+.title-rings > div > div { position: absolute; inset: 0; border-radius: 50%; }
+.title-rings .ring-color { background: conic-gradient(#E5483D 0 25%, #F2B630 0 50%, #2FA864 0 75%, #3577D4 0); -webkit-mask: radial-gradient(circle, transparent 69%, #000 69.3%, #000 70.6%, transparent 71%); mask: radial-gradient(circle, transparent 69%, #000 69.3%, #000 70.6%, transparent 71%); animation: spin 30s linear infinite; opacity: .9; }
+.title-rings .ring-dashed { inset: 6%; border: 2px dashed #333C5A; animation: spinr 60s linear infinite; }
+.title-rings .ring-thin { inset: -8%; border: 1px solid #262E47; }
+.title-rings .ring-orbit { animation: spin 30s linear infinite; }
+.ring-orbit span { position: absolute; left: 50%; top: -1.5%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; border: 3px solid #1C1E24; }
+.title-edition { position: relative; font: 600 12px 'JetBrains Mono', monospace; letter-spacing: 6px; color: #8C94AB; text-align: center; }
+.title-medals { position: relative; display: flex; gap: 14px; }
+.title-medals div { width: 64px; height: 64px; border-radius: 50%; border: 4px solid #1C1E24; box-shadow: inset 0 0 0 6px rgba(255,255,255,.75); opacity: 0; animation: dropIn 700ms cubic-bezier(.3,1.3,.5,1) forwards; }
+.title-name { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.title-name h1 { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 700 clamp(40px, 9vw, 124px)/0.9 'Chakra Petch', sans-serif; letter-spacing: -1px; text-align: center; }
+.title-stripes { display: flex; gap: 6px; margin-top: 14px; }
+.title-stripes span { width: 56px; height: 6px; transform: skewX(-24deg); }
+.title-roles { margin-top: 12px; font: 500 clamp(16px, 2vw, 20px) 'IBM Plex Sans', sans-serif; color: #B9C0D4; text-align: center; }
+.press-start { position: relative; margin-top: 18px; display: flex; align-items: center; gap: 14px; padding: 14px 34px; border-radius: 999px; background: #F3F5FA; color: #0B1020; font: 700 18px 'Chakra Petch', sans-serif; letter-spacing: 3px; animation: blink 1.6s ease-in-out infinite, glow 1.6s ease-in-out infinite; }
+.press-start span { width: 12px; height: 12px; border-radius: 50%; background: #F2B630; }
+.title-credit { position: absolute; bottom: 20px; left: 12px; right: 12px; text-align: center; font: 12px 'JetBrains Mono', monospace; color: #8C94AB; }
+
+/* ---------- header & footer ---------- */
+.header { position: relative; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 14px clamp(18px, 3vw, 40px); background: #141A2C; border-bottom: 1px solid #262E47; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-dots { display: flex; }
+.brand-dots span { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #141A2C; background: #E5483D; }
+.brand-dots span + span { margin-left: -6px; background: #F2B630; }
+.brand-dots span + span + span { background: #2FA864; }
+.brand-name { font: 700 17px 'Chakra Petch', sans-serif; letter-spacing: .5px; }
+.crumb { font: 12px 'JetBrains Mono', monospace; color: #8C94AB; }
+.back { margin-left: auto; display: flex; align-items: center; gap: 8px; font: 600 12px 'JetBrains Mono', monospace; padding: 6px 12px; border: 1px solid #262E47; border-radius: 999px; }
+.back:hover { background: #1C2338; }
+.back .key { padding: 1px 6px; background: #F3F5FA; color: #0B1020; border-radius: 4px; }
+.footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 20px; padding: 12px clamp(18px, 3vw, 40px); border-top: 1px solid #262E47; background: #141A2C; font: 12px 'JetBrains Mono', monospace; color: #8C94AB; }
+
+/* ---------- banner miring ---------- */
+.banner { align-self: flex-start; padding: 5px 24px; transform: skewX(-16deg); }
+.banner span { display: inline-block; transform: skewX(16deg); font: 700 20px 'Chakra Petch', sans-serif; letter-spacing: 2px; }
+.banner-light { background: #F3F5FA; color: #0B1020; }
+.banner-red { background: #E5483D; color: #fff; }
+.banner-green { background: #2FA864; color: #fff; }
+.banner-blue { background: #3577D4; color: #fff; }
+.banner-lg { padding: 6px 28px; }
+.banner-lg span { font-size: 22px; }
+
+/* ---------- roda medali ---------- */
+.wheel-screen { position: relative; z-index: 1; display: flex; height: calc(100vh - 102px); min-height: 380px; }
+.wheel { position: relative; flex: 0 0 clamp(250px, 38%, 460px); min-height: 0; overflow: hidden; }
+.projects .wheel { flex-basis: clamp(250px, 36%, 440px); }
+.wheel-ring-outer, .wheel-ring-inner { position: absolute; top: 50%; border-radius: 50%; }
+.wheel-ring-outer { left: -410px; width: 640px; height: 640px; margin-top: -320px; background: repeating-radial-gradient(circle, #141A2C 0 18px, #1F2640 18px 20px); border: 1px solid #262E47; }
+.wheel-ring-inner { left: -250px; width: 320px; height: 320px; margin-top: -160px; border: 2px dashed #333C5A; }
+.wheel-hub { position: absolute; left: -90px; top: 50%; width: 0; height: 0; transform: rotate(var(--rot)); transition: transform 650ms cubic-bezier(.65,0,.25,1); }
+.medal { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; }
+.medal-face { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #1C1E24; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #1C1E24; transition: transform 650ms cubic-bezier(.65,0,.25,1), opacity 300ms, box-shadow 300ms; }
+.medal-num { font: 600 10px 'JetBrains Mono', monospace; }
+.medal-label { font: 700 15px/1 'Chakra Petch', sans-serif; text-align: center; padding: 0 10px; }
+.projects .medal-label { font-size: 14px; }
+.wheel-pointer { position: absolute; left: 228px; top: 50%; margin-top: -12px; width: 0; height: 0; border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-right: 16px solid #EEF1F8; }
+
+/* ---------- transisi wipe ---------- */
+.wipe { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.wipe div { position: absolute; left: -20%; width: 140%; height: 25.5%; transform: translateX(-115%) skewX(-18deg); animation: wipe 840ms cubic-bezier(.7,0,.3,1) forwards; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinr { to { transform: rotate(-360deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes dropIn { 0% { transform: translateY(-140px) scale(.5); opacity: 0; } 65% { transform: translateY(10px) scale(1.06); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes wipe { 0% { transform: translateX(-115%) skewX(-18deg); } 50% { transform: translateX(0) skewX(-18deg); } 100% { transform: translateX(115%) skewX(-18deg); } }
+@keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes shoot { 0% { transform: translate(0,0) rotate(-28deg); opacity: 0; } 4% { opacity: 1; } 14% { transform: translate(-60vw,32vw) rotate(-28deg); opacity: 0; } 100% { transform: translate(-60vw,32vw) rotate(-28deg); opacity: 0; } }
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes flicker { from { transform: scaleY(.8); } to { transform: scaleY(1.2); } }
+@keyframes fly { from { transform: translate(0,0) rotate(45deg); } to { transform: translate(160vmax,-160vmax) rotate(45deg); } }
+@keyframes flyl { from { transform: translate(0,0) rotate(-45deg); } to { transform: translate(-160vmax,-160vmax) rotate(-45deg); } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(242,182,48,0); } 50% { box-shadow: 0 0 0 10px rgba(242,182,48,.25); } }
