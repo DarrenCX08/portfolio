@@ -22,7 +22,8 @@ export default function MedalWheel({ items, index, turn, compact, onPick }) {
           if (slot - turn < -n / 2) slot += n;
           const a = ((slot * STEP + offset) * Math.PI) / 180;
           const selected = i === index;
-          const dist = Math.abs(slot - turn);
+          // Medali di sisi belakang roda disembunyikan (terjadi kalau item 6 atau lebih).
+          const hidden = Math.abs(slot - turn) > 2.5;
           return (
             <button
               type="button"
@@ -30,8 +31,10 @@ export default function MedalWheel({ items, index, turn, compact, onPick }) {
               className="medal"
               aria-label={m.label}
               aria-current={selected}
+              aria-hidden={hidden}
+              tabIndex={hidden ? -1 : 0}
               onClick={() => onPick(i, selected)}
-              style={{ left: Math.round(RADIUS * Math.cos(a)), top: Math.round(RADIUS * Math.sin(a)) }}
+              style={{ left: Math.round(RADIUS * Math.cos(a)), top: Math.round(RADIUS * Math.sin(a)), pointerEvents: hidden ? 'none' : 'auto' }}
             >
               <span
                 className="medal-face"
@@ -40,7 +43,7 @@ export default function MedalWheel({ items, index, turn, compact, onPick }) {
                   color: m.c === 'white' ? '#EEF1F8' : COLORS.ink,
                   boxShadow: `inset 0 0 0 7px rgba(255,255,255,.75), 0 8px 22px rgba(28,30,36,${selected ? 0.22 : 0.06})`,
                   transform: `rotate(${-rot}deg) scale(${selected ? 1.22 : 0.9})`,
-                  opacity: dist > 2.5 ? 0 : selected ? 1 : 0.85,
+                  opacity: hidden ? 0 : selected ? 1 : 0.85,
                 }}
               >
                 <span className="medal-num">{String(i + 1).padStart(2, '0')}</span>

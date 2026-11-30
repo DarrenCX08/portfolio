@@ -25,6 +25,19 @@ Semua teks dan link ada di `src/data.js` (cari `TODO`).
 | Favorit + cover | `FAVORITES` (tambah `img` per item) |
 | Skill di binder | `SKILL_PAGES` |
 
+## Sebelum menambah file pribadi
+
+Repository ini publik. Isi `public/` dan `src/data.js` bisa dibaca siapa saja, dan **tetap ada di riwayat git** walau nanti dihapus.
+
+- CV: buang nomor HP, alamat rumah, NIK, dan tanggal lahir.
+- Foto: hapus metadata EXIF (bisa berisi lokasi GPS). Di Windows: klik kanan file → Properties → Details → *Remove Properties and Personal Information*.
+- Email: pakai alamat khusus portofolio, karena bisa dipanen bot spam.
+- Aktifkan 2FA di GitHub dan Vercel.
+
+## Security header
+
+Header keamanan diatur di `vercel.json`. Kalau nanti menambah layanan luar (analytics, embed video, font eksternal), domainnya harus ditambahkan ke `Content-Security-Policy`.
+
 ## Deploy ke Vercel
 
 1. Push folder ini ke repository GitHub.

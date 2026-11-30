@@ -15,9 +15,10 @@
   .project-info { flex: 0 0 auto; align-self: stretch; }
   .project-info p { font-size: 15px; }
 
-  .stack, .contact { height: auto; min-height: calc(100vh - 102px); }
+  .stack { min-height: calc(100vh - 102px); }
+  .contact { height: auto; min-height: calc(100vh - 102px); }
   .binder { width: 94vw; }
-  .binder-stage { flex: 1 0 auto; padding: 16px 0; }
+  .binder-stage { padding: 16px 0; }
   .switch-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 }
 
@@ -27,6 +28,17 @@
   .title-edition { letter-spacing: 3px; }
   .title-credit { font-size: 10px; }
   .about, .archives { padding-top: 24px; }
+}
+
+/* Layar pendek (HP posisi landscape): rapatkan title agar tombolnya terlihat. */
+@media (max-height: 500px) {
+  .title { gap: 8px; padding: 12px 24px 36px; }
+  .title-edition { font-size: 10px; }
+  .title-medals div { width: 36px; height: 36px; box-shadow: inset 0 0 0 4px rgba(255,255,255,.75); }
+  .title-name h1 { font-size: clamp(32px, 11vh, 56px); }
+  .title-stripes, .title-roles { margin-top: 6px; }
+  .press-start { margin-top: 4px; padding: 10px 28px; }
+  .title-credit { bottom: 10px; }
 }
 
 /* Petunjuk keyboard tidak relevan di layar sentuh. */

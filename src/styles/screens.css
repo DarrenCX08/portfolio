@@ -87,12 +87,12 @@
 .fav-blurb { padding: 16px 20px; border-radius: 14px; font-size: 16px; line-height: 1.5; }
 
 /* ---------- stack / binder ---------- */
-.stack { position: relative; z-index: 1; height: calc(100vh - 102px); min-height: 420px; padding: 16px clamp(12px, 3vw, 40px); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.stack { position: relative; z-index: 1; min-height: max(420px, calc(100vh - 102px)); padding: 16px clamp(12px, 3vw, 40px); display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .stack-head { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .binder-toggle { font: 600 12px 'JetBrains Mono', monospace; color: #36D6F2; padding: 6px 12px; border: 1px solid #1E4A57; border-radius: 999px; background: #0B1020; }
 .binder-toggle:hover { background: #0F2A33; }
-.binder-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; perspective: 2200px; }
-.binder { position: relative; flex: none; width: min(94vw, calc((100vh - 270px) * 1.41)); aspect-ratio: 1.41; transition: transform 1100ms cubic-bezier(.6,0,.2,1); transform-style: preserve-3d; }
+.binder-stage { flex: 1 0 auto; width: 100%; display: flex; align-items: center; justify-content: center; perspective: 2200px; }
+.binder { position: relative; flex: none; width: min(94vw, max(480px, calc((100vh - 270px) * 1.41))); aspect-ratio: 1.41; transition: transform 1100ms cubic-bezier(.6,0,.2,1); transform-style: preserve-3d; }
 .binder div { position: absolute; }
 .binder .binder-right, .binder .binder-left { background-color: #15161B; border: 2px solid #24262E; background-image: radial-gradient(rgba(255,255,255,.025) 1px, transparent 1px); background-size: 5px 5px; }
 .binder .binder-right { left: 50%; top: 0; width: 50%; height: 100%; border-radius: 4px 12px 12px 4px; box-shadow: 0 30px 60px rgba(0,0,0,.55); }
