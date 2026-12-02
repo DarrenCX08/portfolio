@@ -18,7 +18,7 @@ export const PROFILE = {
   bio: 'Computer science student at BINUS University focused on AI and frontend. I build and evaluate deep learning models in Python, and ship apps with Flutter and React. Currently looking for an internship in AI engineering or frontend.',
   status: 'Open to AI / FE internships',
   path: 'AI ⟷ Frontend',
-  email: 'dchristopher08@gmail.com',
+  email: atob('ZGNocmlzdG9waGVyMDhAZ21haWwuY29t'), // base64 supaya tidak terbaca scraper sederhana; ganti: btoa('nama@email.com')
   linkedin: 'https://www.linkedin.com/in/darren-christopher-b7ab64283',
   cv: '/CV_Darren_Christopher.pdf',
 };
