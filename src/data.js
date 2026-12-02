@@ -69,7 +69,7 @@ export const FAVORITES = [
   ] },
   { label: 'Music', c: 'blue', shape: 'disc', blurb: 'What I listen to while coding. Press play for a 30-second preview.', items: [
     // gain menyamakan kerasnya tiap lagu (RMS ≈ -16 dB) karena preview iTunes tidak sama keras.
-    { name: 'Arpeggio', note: '[Alexandros]', img: '/music/arpeggio.jpg', audio: '/music/arpeggio.mp3', start: 73, end: 103 },
+    { name: 'Arpeggio', note: '[Alexandros]', img: '/music/arpeggio.jpg', audio: '/music/arpeggio.mp3' },
     { name: 'Hikariare', note: 'BURNOUT SYNDROMES', img: '/music/hikariare.jpg', audio: '/music/hikariare.m4a', gain: 0.82 },
     { name: 'ReI', note: 'THE ORAL CIGARETTES', img: '/music/rel.jpg', audio: '/music/rel.m4a', gain: 0.43 },
     { name: 'Ao to Natsu', note: 'Mrs. GREEN APPLE', img: '/music/ao-to-natsu.jpg', audio: '/music/ao-to-natsu.m4a', gain: 0.38 },
