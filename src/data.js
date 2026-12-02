@@ -6,8 +6,8 @@
 //  CV   : taruh file di public/cv.pdf, lalu isi PROFILE.cv = '/cv.pdf'
 // =====================================================================
 
-export const COLORS = { red: '#E5483D', yellow: '#F2B630', green: '#2FA864', blue: '#3577D4', white: '#141A2C', ink: '#1C1E24' };
-export const TINTS = { red: '#3A1E22', yellow: '#3A3020', green: '#18342A', blue: '#1A2A48', white: '#1F2640' };
+export const COLORS = { red: '#E5483D', yellow: '#F2B630', green: '#2FA864', blue: '#3577D4', grey: '#A3A9B5', ink: '#1C1E24' };
+export const TINTS = { red: '#3A1E22', yellow: '#3A3020', green: '#18342A', blue: '#1A2A48', grey: '#2C303C' };
 
 export const PROFILE = {
   name: 'Darren Christopher',
@@ -39,15 +39,18 @@ export const ARCHIVE_EXTRA = [
 ];
 
 export const MENU = [
-  { key: 'about', label: 'About', c: 'red', path: '/about', title: 'About me', desc: 'Who I am, plus the games, shows and things I love.', items: ['Bio', 'Favorite games', 'Favorite shows', 'Anime', 'Music'] },
-  { key: 'projects', label: 'Projects', c: 'yellow', path: '/projects', title: 'Projects', desc: 'Every repo I have committed to, one medal each.', items: ['FOTOIN', 'Lumina', 'Handwriting', 'IndoSentiment', 'GSLC'] },
-  { key: 'stack', label: 'Stack', c: 'green', path: '/stack', title: 'Stack & Skills', desc: 'Languages, frameworks and tools, grouped by path.', items: ['Python', 'NLP', 'Computer vision', 'React', 'Flutter', 'Firebase'] },
-  { key: 'archives', label: 'Archives', c: 'white', path: '/archives', title: 'Archives', desc: 'Everything on GitHub, including coursework and experiments.', items: [`${PROJECTS.length + ARCHIVE_EXTRA.length} repositories`, 'Owner + contributor'] },
+  { key: 'about', label: 'About', c: 'green', path: '/about', title: 'About me', desc: 'Who I am, plus the games, shows and things I love.', items: ['Bio', 'Favorite games', 'Favorite shows', 'Anime', 'Music'] },
+  { key: 'projects', label: 'Projects', c: 'red', path: '/projects', title: 'Projects', desc: 'Every repo I have committed to, one medal each.', items: ['FOTOIN', 'Lumina', 'Handwriting', 'IndoSentiment', 'GSLC'] },
+  { key: 'stack', label: 'Stack', c: 'yellow', path: '/stack', title: 'Stack & Skills', desc: 'Languages, frameworks and tools, grouped by path.', items: ['Python', 'NLP', 'Computer vision', 'React', 'Flutter', 'Firebase'] },
+  { key: 'archives', label: 'Archives', c: 'grey', path: '/archives', title: 'Archives', desc: 'Everything on GitHub, including coursework and experiments.', items: [`${PROJECTS.length + ARCHIVE_EXTRA.length} repositories`, 'Owner + contributor'] },
   { key: 'contact', label: 'Contact', c: 'blue', path: '/contact', title: 'Contact', desc: "Let's build something together.", items: ['GitHub', 'Email', 'LinkedIn', 'CV'] },
 ];
 
 // Setiap item boleh punya `img`, mis. { name: '...', note: '...', img: '/photos/ooo.jpg' }
 // TODO: ganti semua "Your pick"
+// Warna medal sebuah halaman; transisi O Scanner mengikuti warna ini.
+export const colorOf = (screen) => MENU.find((item) => item.key === screen)?.c;
+
 export const FAVORITES = [
   { label: 'Games', c: 'red', blurb: 'The menus of this site are a love letter to the Climax Heroes games.', items: [{ name: 'Kamen Rider Climax Heroes OOO', note: 'medal menus' }, { name: 'Kamen Rider Climax Heroes Fourze', note: 'switch menus' }, { name: 'Your pick', note: 'why you love it' }, { name: 'Your pick', note: 'why you love it' }] },
   { label: 'Shows', c: 'yellow', blurb: 'Shows that shaped my taste.', items: [{ name: 'Kamen Rider OOO', note: 'medals' }, { name: 'Kamen Rider Fourze', note: 'switches' }, { name: 'Your pick', note: 'why you love it' }, { name: 'Your pick', note: 'why you love it' }] },
@@ -84,6 +87,15 @@ export const SKILL_PAGES = [
     ],
   },
 ];
+
+// Warna medal skill (terang di tengah, gelap di tepi).
+export const SKILL_FILL = { ...COLORS, silver: '#C8CDD8' };
+export const SKILL_DEEP = { red: '#8E1F18', green: '#145C34', yellow: '#9A6A08', blue: '#163E7A', silver: '#6E7584' };
+
+const skillMatch = (skill) => skill.match ?? [skill.name];
+export const projectsUsing = (skill) => PROJECTS.filter((p) => p.stack.some((s) => skillMatch(skill).includes(s)));
+export const skillsOf = (project) =>
+  SKILL_PAGES.flatMap((page) => page.skills).filter((skill) => project.stack.some((s) => skillMatch(skill).includes(s)));
 
 export const CONTACTS = [
   { label: 'GitHub', value: `github.com/${PROFILE.github}`, url: `https://github.com/${PROFILE.github}` },

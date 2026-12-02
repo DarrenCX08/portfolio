@@ -1,0 +1,82 @@
+/* ---------- combo Gatakiriba (medal hijau) ---------- */
+/* Garis waktunya sama dengan scan.css: rumput tumbuh 50-66, kolom medali menggandakan
+   diri 62-78, lambang dan bayangannya 78-92, daun dan spora berhamburan 46-90. */
+.scan-gatakiriba .scan-cover { background: radial-gradient(circle at 50% 55%, #1E9A5A 0, #06351F 50%, #020E09 100%); }
+.scan-gatakiriba .scan-white { background: #CFFFDD; }
+.scan-gatakiriba .scan-ring circle[stroke-dasharray='60 30'] { stroke: #5BE38C; }
+
+.gata-floor, .gata-front { pointer-events: none; }
+.gata-floor { top: auto; height: 70%; }
+.gata-floor > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.gata-blade {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: gataGrow calc(var(--t) * .2) cubic-bezier(.2,.9,.3,1.2) both, gataSway 1.1s ease-in-out infinite alternate, gataFade var(--t) linear both;
+  animation-delay: calc(var(--t) * (.5 + var(--wait) * .1)), 0s, 0s;
+}
+.gata-vine {
+  fill: none; stroke: #2FBF63; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(120,255,160,.7));
+  animation: gataVine var(--t) linear both;
+  animation-delay: calc(var(--t) * var(--wait) * .04);
+}
+
+.gata-leaf {
+  position: absolute; top: -8vh; border-radius: 0 100% 0 100%; opacity: 0;
+  box-shadow: inset -2px -2px 0 rgba(0,0,0,.25);
+  animation: gataLeaf calc(var(--t) * .42) ease-in-out both;
+  animation-delay: calc(var(--t) * (.46 + var(--wait) * .3));
+}
+.gata-spore {
+  position: absolute; bottom: -12px; border-radius: 50%; opacity: 0;
+  background: #D8FFC8; box-shadow: 0 0 10px 3px rgba(120,255,150,.85);
+  animation: gataSpore calc(var(--t) * .36) ease-out both;
+  animation-delay: calc(var(--t) * (.5 + var(--wait) * .3));
+}
+
+.gata-clone { opacity: 0; animation: gataClone var(--t) linear both; animation-delay: calc(var(--t) * var(--wait)); }
+.gata-ghost { opacity: 0; animation: gataGhost var(--t) linear both; animation-delay: calc(var(--t) * var(--wait)); }
+.gata-pulse { opacity: 0; animation: gataPulse var(--t) linear both; }
+
+@keyframes gataGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes gataSway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes gataFade { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gataVine {
+  0% { opacity: 0; stroke-dashoffset: 100; }
+  46% { opacity: 1; stroke-dashoffset: 100; }
+  66% { opacity: 1; stroke-dashoffset: 0; }
+  84% { opacity: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes gataLeaf {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  10% { opacity: 1; }
+  50% { transform: translate(calc(var(--drift) * .6), 55vh) rotate(calc(var(--spin) * .5)); }
+  100% { opacity: .9; transform: translate(var(--drift), 118vh) rotate(var(--spin)); }
+}
+@keyframes gataSpore {
+  0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), var(--rise)) scale(1.1); }
+}
+/* muncul dari kolom di tengah, melebar ke samping, lalu terserap kembali ke lambang */
+@keyframes gataClone {
+  0%, 61% { opacity: 0; transform: translateX(0) scale(1); }
+  63% { opacity: .9; transform: translateX(0) scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  72% { opacity: .85; transform: translateX(var(--dx)) scale(var(--s)); animation-timing-function: ease-in; }
+  79% { opacity: .85; transform: translateX(var(--dx)) scale(var(--s)); }
+  86%, 100% { opacity: 0; transform: translateX(0) scale(.4); }
+}
+@keyframes gataGhost {
+  0%, 78% { opacity: 0; transform: translateX(0); }
+  80% { opacity: .75; transform: translateX(0); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  85% { opacity: .6; transform: translateX(var(--dx)); animation-timing-function: ease-in-out; }
+  91% { opacity: .5; transform: translateX(calc(var(--dx) * .35)); }
+  96%, 100% { opacity: 0; transform: translateX(0); }
+}
+@keyframes gataPulse {
+  0%, 77% { opacity: 0; transform: scale(1); }
+  80% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(2.4); }
+}

@@ -1,0 +1,99 @@
+/* ---------- combo Sagohzo (medal abu-abu) ---------- */
+/* Garis waktunya sama dengan scan.css: batu jatuh 46-80, gravitasi menarik 50-62,
+   lambang menghantam di 77.5 (getaran, retakan, gelombang kejut, debu) dan
+   efeknya reda sampai 100. */
+.scan-sagohzo .scan-cover { background: radial-gradient(circle at 50% 55%, #66739A 0, #232A40 50%, #07090F 100%); }
+.scan-sagohzo .scan-white { background: #E3E9FF; }
+.scan-sagohzo .scan-ring circle[stroke-dasharray='60 30'] { stroke: #B8C4E0; }
+.scan-sagohzo .scan-emblem { animation-name: sagoEmblem; }
+/* seluruh panggung ikut bergetar (kecuali latar dan kilat) */
+.scan-sagohzo > :not(.scan-cover):not(.scan-white) { animation: sagoShake var(--t) linear both; }
+
+.sago-back, .sago-front { pointer-events: none; }
+.sago-back { animation: sagoFade var(--t) linear both, sagoShake var(--t) linear both; }
+.sago-rock {
+  position: absolute; top: 0; width: var(--s); height: calc(var(--s) * .82); opacity: 0;
+  background: linear-gradient(135deg, #AEB8D0 0, #5B6580 45%, #1E2332 100%);
+  animation: sagoRock calc(var(--t) * .32) both;
+  animation-delay: calc(var(--t) * (.46 + var(--wait) * .16));
+}
+
+.sago-pull { animation: sagoPull calc(var(--t) * .14) ease-in both; animation-delay: calc(var(--t) * (.5 + var(--wait) * .035)); opacity: 0; }
+.sago-crack-dark { stroke: #05060A; stroke-width: 15; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.sago-crack { stroke: #E9EEFF; stroke-width: 5; stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(0 0 5px rgba(200,215,255,.9)); }
+.sago-cracks { animation: sagoCracks var(--t) linear both; }
+.sago-cracks path { animation: sagoCrack var(--t) cubic-bezier(.2,.9,.2,1) both; }
+.sago-wave { opacity: 0; animation: sagoWave calc(var(--t) * .2) ease-out both; animation-delay: calc(var(--t) * (.775 + var(--wait) * .02)); }
+
+.sago-vignette { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(2,3,8,.85) 100%); animation: sagoVignette var(--t) linear both; }
+.sago-bit {
+  position: absolute; left: 50%; top: 52%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 35% 30%, #D8DEEF 0, #7C879F 55%, #3A4156 100%);
+  animation: sagoBit calc(var(--t) * .22) both;
+  animation-delay: calc(var(--t) * (.775 + var(--wait) * .02));
+}
+.sago-chunk { border-radius: 2px; clip-path: polygon(10% 0, 100% 24%, 80% 100%, 0 70%); }
+
+@keyframes sagoFade { 0%, 86% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sagoRock {
+  0% { opacity: 1; transform: translateY(-25vh) rotate(0deg); animation-timing-function: cubic-bezier(.55,0,1,.65); }
+  60% { opacity: 1; transform: translateY(calc(100vh - var(--s))) rotate(var(--spin)); animation-timing-function: ease-out; }
+  74% { opacity: 1; transform: translateY(calc(100vh - var(--s) - 7vh)) rotate(calc(var(--spin) * 1.15)); animation-timing-function: ease-in; }
+  88%, 100% { opacity: 1; transform: translateY(calc(100vh - var(--s))) rotate(calc(var(--spin) * 1.15)); }
+}
+/* cincin besar menyusut ke pusat seperti ditarik gravitasi */
+@keyframes sagoPull {
+  0% { opacity: 0; transform: scale(1.7); }
+  25% { opacity: .85; }
+  100% { opacity: 0; transform: scale(.22); }
+}
+@keyframes sagoCracks { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sagoCrack {
+  0%, 77.5% { stroke-dashoffset: 100; }
+  86%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes sagoWave {
+  0% { opacity: 0; transform: scale(.9); }
+  8% { opacity: 1; }
+  100% { opacity: 0; transform: scale(3.8); }
+}
+@keyframes sagoVignette {
+  0%, 77% { opacity: 0; }
+  78.5% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+/* serpihan terlempar ke atas, lalu jatuh kembali karena gravitasi */
+@keyframes sagoBit {
+  0% { opacity: 0; transform: translate(0, 0) scale(.5) rotate(0deg); }
+  6% { opacity: 1; }
+  42% { opacity: 1; transform: translate(var(--dx), var(--up)) scale(1) rotate(160deg); animation-timing-function: cubic-bezier(.5,0,1,.6); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.2), calc(var(--up) + 62vh)) scale(.8) rotate(420deg); }
+}
+/* lambang jatuh dari atas, menghantam (gepeng), lalu memantul dan diam */
+@keyframes sagoEmblem {
+  0%, 70% { opacity: 0; transform: translateY(-900px) scale(1.4); }
+  71% { opacity: 1; transform: translateY(-900px) scale(1.4); animation-timing-function: cubic-bezier(.6,0,1,.7); }
+  77.5% { opacity: 1; transform: translateY(0) scale(1); }
+  79% { transform: translateY(14px) scale(1.14, .84); }
+  81.5% { transform: translateY(-6px) scale(.97, 1.04); }
+  84% { transform: translateY(0) scale(1); }
+  88% { opacity: 1; transform: scale(1.02); animation-timing-function: cubic-bezier(.6,0,1,1); }
+  100% { opacity: 0; transform: scale(3.4); }
+}
+/* getaran layar: kecil saat batu mendarat, besar saat lambang menghantam */
+@keyframes sagoShake {
+  0%, 54%, 62.5%, 77%, 84.5%, 100% { transform: translate(0, 0); }
+  55% { transform: translate(-3px, 2px); }
+  57% { transform: translate(4px, -3px); }
+  59% { transform: translate(-3px, 2px); }
+  61% { transform: translate(2px, -1px); }
+  70%, 74% { transform: translate(1px, 1px); }
+  72% { transform: translate(-1px, -1px); }
+  77.5% { transform: translate(-16px, 12px); }
+  78.5% { transform: translate(18px, -14px); }
+  79.5% { transform: translate(-13px, 9px); }
+  80.5% { transform: translate(11px, -8px); }
+  81.5% { transform: translate(-7px, 5px); }
+  82.5% { transform: translate(4px, -3px); }
+  83.5% { transform: translate(-2px, 1px); }
+}

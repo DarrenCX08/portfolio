@@ -6,7 +6,7 @@ import useViewport, { COMPACT_WIDTH } from './hooks/useViewport.js';
 import SpaceBackground from './components/SpaceBackground.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
-import Wipe from './components/Wipe.jsx';
+import ScanTransition from './components/ScanTransition.jsx';
 import Title from './screens/Title.jsx';
 import Menu from './screens/Menu.jsx';
 import Projects from './screens/Projects.jsx';
@@ -32,7 +32,7 @@ function useWheelState(length) {
 }
 
 export default function App() {
-  const { screen, wipeKey, go } = useScreenRouter();
+  const { screen, scan, go } = useScreenRouter();
   const [fav, setFav] = useState(0);
   const menu = useWheelState(MENU.length);
   const proj = useWheelState(PROJECTS.length);
@@ -77,7 +77,8 @@ export default function App() {
       if (step) cycleProj(step);
       if (e.key === 'Enter') {
         if (scanner.spin === 'idle') scanner.insert();
-        else if (scanner.spin === 'loaded') scanner.scan();
+        else if (scanner.spin === 'loaded') scanner.close();
+        else if (scanner.spin === 'closed') scanner.scan();
         else if (scanner.spin === 'done') window.open(PROJECTS[proj.index].url, '_blank', 'noopener');
       }
     } else if (screen === 'about' && step) {
@@ -115,7 +116,7 @@ export default function App() {
       {screen === 'archives' && <Archives />}
       {screen === 'contact' && <Contact viewport={viewport} />}
       {inGame && <Footer screen={screen} />}
-      <Wipe wipeKey={wipeKey} />
+      <ScanTransition scan={scan} />
     </div>
   );
 }

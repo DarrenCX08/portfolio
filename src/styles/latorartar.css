@@ -1,0 +1,92 @@
+/* ---------- combo Latorartar (medal kuning) ---------- */
+/* Garis waktunya sama dengan scan.css: garis kecepatan mulai di 52, cahaya singa
+   meledak 56-78, cakar menyabet 62-70, lambang melesat ke kanan 86-100. */
+.scan-latorartar .scan-cover { background: radial-gradient(circle at 50% 50%, #C98200 0, #452400 48%, #0E0700 100%); }
+.scan-latorartar .scan-white { background: #FFF1A8; }
+.scan-latorartar .scan-ring circle[stroke-dasharray='60 30'] { stroke: #FFE45A; }
+.scan-latorartar .scan-emblem { animation-name: latoEmblem; }
+
+.lato-streaks, .lato-sweep { pointer-events: none; }
+.lato-streaks span {
+  position: absolute; left: 0; border-radius: 99px; opacity: 0;
+  background: linear-gradient(90deg, transparent, #FFC21A 55%, #FFFDF0);
+  box-shadow: 0 0 12px 1px rgba(255,190,20,.55);
+}
+.lato-streaks-back span {
+  animation: latoDash calc(var(--t) * .14) linear 2 both;
+  animation-delay: calc(var(--t) * (.52 + var(--wait) * .2));
+}
+.lato-streaks-front span {
+  animation: latoDash calc(var(--t) * .12) linear both;
+  animation-delay: calc(var(--t) * (.66 + var(--wait) * .22));
+}
+/* pita cahaya miring yang menyapu layar saat medali menyatu */
+.lato-sweep {
+  opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,214,60,.55) 46%, #FFFDF0 50%, rgba(255,214,60,.55) 54%, transparent 62%);
+  animation: latoSweep var(--t) linear both;
+}
+
+.lato-rays { animation: latoRays var(--t) linear both; }
+.lato-rays-spin { animation: latoSpin var(--t) linear both; }
+.lato-wave {
+  animation: latoWave calc(var(--t) * .18) ease-out both;
+  animation-delay: calc(var(--t) * (.74 + var(--wait) * .04));
+}
+.lato-claws { animation: latoClaws var(--t) linear both; }
+.lato-claw {
+  animation: latoClaw calc(var(--t) * .06) cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: calc(var(--t) * (.6 + var(--wait) * .018));
+}
+
+.lato-trails { animation: latoTrails var(--t) linear both; }
+
+@keyframes latoDash {
+  0% { opacity: 0; transform: translateX(-60vw); }
+  15%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(110vw); }
+}
+@keyframes latoSweep {
+  0%, 68% { opacity: 0; transform: translateX(-80%); }
+  71% { opacity: 1; }
+  83% { opacity: 1; }
+  86%, 100% { opacity: 0; transform: translateX(80%); }
+}
+@keyframes latoRays {
+  0%, 55% { opacity: 0; transform: scale(.15); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  66% { opacity: .75; transform: scale(.9); }
+  76% { opacity: 1; transform: scale(1.2); }
+  86% { opacity: .65; transform: scale(1.1); animation-timing-function: ease-in; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes latoSpin { from { transform: rotate(-30deg); } to { transform: rotate(45deg); } }
+@keyframes latoWave {
+  0% { opacity: 0; transform: scale(.7); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: scale(3.2); }
+}
+@keyframes latoClaws {
+  0%, 70% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+@keyframes latoClaw {
+  0% { opacity: 0; transform: translate(260px, -330px) scale(.15); }
+  30% { opacity: 1; }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+/* muncul seperti lambang biasa, mundur sedikit, lalu melesat ke kanan */
+@keyframes latoEmblem {
+  0%, 74% { opacity: 0; transform: scale(.5); }
+  78% { opacity: 1; transform: scale(1.12); }
+  81% { opacity: 1; transform: scale(1); }
+  85% { opacity: 1; transform: translateX(0) skewX(0deg) scale(1); animation-timing-function: ease-out; }
+  89% { opacity: 1; transform: translateX(-90px) skewX(10deg) scale(1); animation-timing-function: cubic-bezier(.6,0,1,1); }
+  98% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(1700px) skewX(-28deg) scale(1.1, .9); }
+}
+@keyframes latoTrails {
+  0%, 88% { opacity: 0; transform: scaleX(0); }
+  91% { opacity: 1; transform: scaleX(.35); }
+  98% { opacity: 1; transform: scaleX(1.5); }
+  100% { opacity: 0; transform: scaleX(1.7); }
+}

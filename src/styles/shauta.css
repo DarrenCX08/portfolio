@@ -1,0 +1,97 @@
+/* ---------- combo Shauta (medal biru) ---------- */
+/* Garis waktunya sama dengan scan.css: air naik 48-66, sonar 52-64, ikan dan gelembung
+   50-90, tentakel masuk 66-74, lambang melompat ke permukaan 74-82 disertai listrik
+   dan riak, lalu air surut 86-100. */
+.scan-shauta .scan-cover { background: radial-gradient(circle at 50% 55%, #2A86E0 0, #0C3578 50%, #020B1F 100%); }
+.scan-shauta .scan-white { background: #D4EBFF; }
+.scan-shauta .scan-ring circle[stroke-dasharray='60 30'] { stroke: #8CCBFF; }
+.scan-shauta .scan-emblem { animation-name: shauEmblem; }
+
+.shau-water, .shau-front { pointer-events: none; overflow: hidden; }
+.shau-level { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; animation: shauRise var(--t) linear both; }
+.shau-wave { position: absolute; left: 0; width: 200%; height: 56px; }
+.shau-wave-back { top: -40px; animation: shauWave 3.4s linear infinite; }
+.shau-wave-front { top: -26px; animation: shauWave 2.1s linear infinite; }
+.shau-body { position: absolute; left: 0; right: 0; top: 2px; bottom: 0; background: linear-gradient(#2C86E6 0, #1658C0 35%, #0A2D78 100%); opacity: .92; }
+.shau-caustic {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0; mix-blend-mode: screen; opacity: .55;
+  background: repeating-linear-gradient(108deg, transparent 0 46px, rgba(170,225,255,.22) 70px, transparent 104px);
+  animation: shauCaustic 2.6s linear infinite;
+}
+
+.shau-bubble {
+  position: absolute; bottom: -40px; border-radius: 50%; opacity: 0;
+  border: 2px solid rgba(225,243,255,.85);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.85) 0, rgba(190,225,255,.18) 40%, transparent 70%);
+  animation: shauBubble calc(var(--t) * .4) ease-in both;
+  animation-delay: calc(var(--t) * (.5 + var(--wait) * .3));
+}
+.shau-fish { position: absolute; left: 0; aspect-ratio: 2 / 1; opacity: 0; animation: shauFish calc(var(--t) * .3) linear both; animation-delay: calc(var(--t) * (.5 + var(--wait) * .3)); }
+.shau-fish-body { display: block; width: 100%; height: 100%; animation: shauWobble .5s ease-in-out infinite alternate; }
+
+.shau-sonar { opacity: 0; animation: shauSonar calc(var(--t) * .16) ease-out both; animation-delay: calc(var(--t) * (.52 + var(--wait) * .035)); }
+.shau-tentacles { animation: shauFadeOut var(--t) linear both; }
+.shau-tentacle { opacity: 0; animation: shauTentacle var(--t) linear both; animation-delay: calc(var(--t) * var(--wait) * .02); }
+.shau-sway { animation: shauSway 1.2s ease-in-out infinite alternate; }
+.shau-bolt, .shau-bolt-glow { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; animation: shauBolt calc(var(--t) * .14) linear both; animation-delay: calc(var(--t) * (.76 + var(--wait))); }
+.shau-bolt { stroke: #F4FBFF; stroke-width: 6; }
+.shau-bolt-glow { stroke: #4FA9FF; stroke-width: 18; filter: blur(3px); }
+.shau-ripple { opacity: 0; animation: shauRipple calc(var(--t) * .2) ease-out both; animation-delay: calc(var(--t) * (.775 + var(--wait) * .025)); }
+
+@keyframes shauRise {
+  0%, 46% { transform: translateY(100%); animation-timing-function: cubic-bezier(.3,.7,.3,1); }
+  66% { transform: translateY(8%); }
+  84% { transform: translateY(8%); animation-timing-function: ease-in; }
+  100% { transform: translateY(105%); }
+}
+@keyframes shauWave { to { transform: translateX(-50%); } }
+@keyframes shauCaustic { to { background-position: 140px 0; } }
+@keyframes shauBubble {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12% { opacity: 1; }
+  50% { transform: translate(var(--sway), -55vh); }
+  100% { opacity: 0; transform: translate(calc(var(--sway) * -.6), -118vh); }
+}
+@keyframes shauFish {
+  0% { opacity: 0; transform: translateX(-20vw); }
+  10%, 90% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(110vw); }
+}
+@keyframes shauWobble { from { transform: translateY(-6px) rotate(-4deg); } to { transform: translateY(6px) rotate(4deg); } }
+@keyframes shauSonar {
+  0% { opacity: 0; transform: scale(.4); }
+  20% { opacity: .9; }
+  100% { opacity: 0; transform: scale(3.6); }
+}
+@keyframes shauFadeOut { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes shauTentacle {
+  0%, 64% { opacity: 0; transform: translate(var(--tx), var(--ty)); }
+  65% { opacity: 1; transform: translate(var(--tx), var(--ty)); animation-timing-function: cubic-bezier(.2,.9,.3,1.1); }
+  73%, 86% { opacity: 1; transform: translate(0, 0); animation-timing-function: ease-in; }
+  94%, 100% { opacity: 1; transform: translate(var(--tx), var(--ty)); }
+}
+@keyframes shauSway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes shauBolt {
+  0% { opacity: 0; stroke-dashoffset: 100; }
+  15% { opacity: 1; stroke-dashoffset: 0; }
+  30% { opacity: .15; }
+  45% { opacity: 1; }
+  60% { opacity: .25; }
+  75% { opacity: .9; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes shauRipple {
+  0% { opacity: 0; transform: scale(1); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.3); }
+}
+/* lambang melompat dari bawah air seperti paus pembunuh, lalu mendarat di tengah */
+@keyframes shauEmblem {
+  0%, 72% { opacity: 0; transform: translateY(560px) scale(.65) rotate(-14deg); }
+  73% { opacity: 1; transform: translateY(560px) scale(.65) rotate(-14deg); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+  79% { transform: translateY(-80px) scale(1.12) rotate(5deg); animation-timing-function: ease-in-out; }
+  82.5% { transform: translateY(10px) scale(.99) rotate(-1deg); }
+  85% { transform: translateY(0) scale(1) rotate(0deg); }
+  88% { opacity: 1; transform: scale(1.02); animation-timing-function: cubic-bezier(.6,0,1,1); }
+  100% { opacity: 0; transform: scale(3.4); }
+}

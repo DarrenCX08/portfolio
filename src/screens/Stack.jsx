@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
-import { COLORS, PROJECTS, SKILL_PAGES, shortName } from '../data.js';
+import { SKILL_DEEP, SKILL_FILL, SKILL_PAGES, projectsUsing, shortName } from '../data.js';
 
-const DEEP = { red: '#8E1F18', green: '#145C34', yellow: '#9A6A08', blue: '#163E7A', silver: '#6E7584' };
-const FILL = { ...COLORS, silver: '#C8CDD8' };
 const SLOTS = 12;
 
-const medalFill = (color) => `radial-gradient(circle at 34% 28%, rgba(255,255,255,.6) 0, ${FILL[color]} 42%, ${DEEP[color]} 100%)`;
+const medalFill = (color) => `radial-gradient(circle at 34% 28%, rgba(255,255,255,.6) 0, ${SKILL_FILL[color]} 42%, ${SKILL_DEEP[color]} 100%)`;
 
 const usedIn = (skill) => {
-  const match = skill.match ?? [skill.name];
-  const projects = PROJECTS.filter((p) => p.stack.some((s) => match.includes(s)));
+  const projects = projectsUsing(skill);
   return projects.length ? `used in ${projects.map(shortName).join(', ')}` : 'coursework & practice';
 };
 
@@ -68,7 +65,7 @@ export default function Stack() {
   return (
     <main className="stack">
       <div className="stack-head">
-        <div className="banner banner-green"><span>STACK &amp; SKILLS</span></div>
+        <div className="banner banner-yellow"><span>STACK &amp; SKILLS</span></div>
         <button type="button" className="binder-toggle" onClick={toggle}>{open ? 'CLOSE BINDER' : 'OPEN BINDER'}</button>
       </div>
       <div className="binder-stage">

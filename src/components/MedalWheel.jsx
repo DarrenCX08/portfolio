@@ -40,7 +40,7 @@ export default function MedalWheel({ items, index, turn, compact, onPick }) {
                 className="medal-face"
                 style={{
                   background: COLORS[m.c],
-                  color: m.c === 'white' ? '#EEF1F8' : COLORS.ink,
+                  color: COLORS.ink,
                   boxShadow: `inset 0 0 0 7px rgba(255,255,255,.75), 0 8px 22px rgba(28,30,36,${selected ? 0.22 : 0.06})`,
                   transform: `rotate(${-rot}deg) scale(${selected ? 1.22 : 0.9})`,
                   opacity: hidden ? 0 : selected ? 1 : 0.85,

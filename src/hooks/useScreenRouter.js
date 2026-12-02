@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { colorOf } from '../data.js';
 
-const HALF_WIPE = 420; // layar diganti saat wipe menutupi seluruh tampilan
+// Lama transisi O Scanner; halaman ber-combo lebih lama supaya efeknya (api Tajador,
+// kecepatan Latorartar, alam Gatakiriba, gempa Sagohzo, laut Shauta) sempat terlihat.
+const durationFor = (screen) => (['red', 'yellow', 'green', 'grey', 'blue'].includes(colorOf(screen)) ? 1900 : 1300);
+const SWAP_AT = 0.68; // bagian durasi saat layar diganti (tampilan tertutup penuh)
 const SCREENS = ['title', 'menu', 'about', 'projects', 'stack', 'archives', 'contact'];
 
 const depth = (screen) => (screen === 'title' ? 0 : screen === 'menu' ? 1 : 2);
@@ -14,27 +18,43 @@ const screenFromUrl = () => {
 // berfungsi dan tiap halaman bisa dibagikan lewat link.
 export default function useScreenRouter() {
   const [screen, setScreen] = useState(screenFromUrl);
-  const [wipeKey, setWipeKey] = useState(0);
+  const [scan, setScan] = useState(null); // { key, to, duration } selama transisi berjalan
   const shown = useRef(screen); // layar yang sedang tampil
-  const target = useRef(screen); // layar tujuan (beda dari `shown` selama wipe)
+  const target = useRef(screen); // layar tujuan (beda dari `shown` selama transisi)
   const busy = useRef(false);
   const timers = useRef([]);
+  const scanCount = useRef(0);
 
   const transition = (next, updateHistory) => {
     timers.current.forEach(clearTimeout);
     target.current = next;
+
+    const swap = () => {
+      const from = shown.current;
+      shown.current = next;
+      setScreen(next);
+      window.scrollTo(0, 0);
+      updateHistory?.(from);
+    };
+    const finish = () => {
+      busy.current = false;
+      setScan(null);
+    };
+
+    // Transisi hanya saat masuk lebih dalam; kembali (dan pengguna yang mematikan
+    // animasi) langsung pindah halaman.
+    const entering = depth(next) > depth(shown.current);
+    if (!entering || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      swap();
+      finish();
+      return;
+    }
+
     busy.current = true;
-    setWipeKey((k) => k + 1);
-    timers.current = [
-      setTimeout(() => {
-        const from = shown.current;
-        shown.current = next;
-        setScreen(next);
-        window.scrollTo(0, 0);
-        updateHistory?.(from);
-      }, HALF_WIPE),
-      setTimeout(() => { busy.current = false; }, HALF_WIPE * 2),
-    ];
+    scanCount.current += 1;
+    const duration = durationFor(next);
+    setScan({ key: scanCount.current, to: next, duration });
+    timers.current = [setTimeout(swap, duration * SWAP_AT), setTimeout(finish, duration)];
   };
 
   const go = (next) => {
@@ -60,5 +80,5 @@ export default function useScreenRouter() {
     return () => window.removeEventListener('popstate', listener);
   }, []);
 
-  return { screen, wipeKey, go };
+  return { screen, scan, go };
 }

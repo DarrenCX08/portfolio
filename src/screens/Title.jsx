@@ -1,4 +1,5 @@
 import { COLORS, PROFILE } from '../data.js';
+import CoreMedal, { MEDALS, MedalDefs } from '../components/CoreMedal.jsx';
 
 const ORBITERS = [COLORS.red, COLORS.yellow, COLORS.green, COLORS.blue];
 
@@ -21,8 +22,11 @@ export default function Title({ onStart }) {
 
       <span className="title-edition">PORTFOLIO · CLIMAX EDITION</span>
       <div className="title-medals" aria-hidden="true">
-        {ORBITERS.slice(0, 3).map((color, i) => (
-          <div key={color} style={{ background: color, animationDelay: `${250 + i * 180}ms` }} />
+        {MEDALS.map((medal, i) => (
+          <svg key={medal.id} viewBox="-85 -85 170 170" style={{ animationDelay: `${250 + i * 180}ms` }}>
+            <defs><MedalDefs prefix={`title-${medal.id}`} /></defs>
+            <CoreMedal medal={medal} prefix={`title-${medal.id}`} />
+          </svg>
         ))}
       </div>
       <div className="title-name">
