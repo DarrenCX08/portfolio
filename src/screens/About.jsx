@@ -5,16 +5,39 @@ import ImageSlot from '../components/ImageSlot.jsx';
 // Satu lagu diputar pada satu waktu; piringan berputar saat lagu diputar.
 function Disc({ item, tint, playing, volume, onToggle }) {
   const audio = useRef(null);
-  useEffect(() => { if (audio.current) audio.current.volume = volume * (item.gain ?? 1); }, [volume, item.gain]);
+  const gainNode = useRef(null);
+  const level = volume * (item.gain ?? 1);
+  // GainNode dipakai karena audio.volume diabaikan iOS Safari.
+  useEffect(() => {
+    if (gainNode.current) gainNode.current.gain.value = level;
+    else if (audio.current) audio.current.volume = level;
+  }, [level]);
   useEffect(() => {
     const el = audio.current;
     if (!el) return;
-    if (playing) { el.currentTime = item.start ?? 0; el.play().catch(() => onToggle(false)); }
-    else el.pause();
+    if (!playing) { el.pause(); return; }
+    if (!gainNode.current) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const gain = ctx.createGain();
+        gain.gain.value = level;
+        ctx.createMediaElementSource(el).connect(gain).connect(ctx.destination);
+        el.volume = 1;
+        gainNode.current = gain;
+      } catch { /* pakai audio.volume */ }
+    }
+    gainNode.current?.context.resume?.();
+    // Lompat ke `start` setelah metadata siap; sebelum itu sebagian browser mengabaikan currentTime.
+    const begin = () => { el.currentTime = item.start ?? 0; el.play().catch(() => onToggle(false)); };
+    if (el.readyState >= 1) { begin(); return; }
+    el.addEventListener('loadedmetadata', begin, { once: true });
+    el.load();
+    return () => el.removeEventListener('loadedmetadata', begin);
   }, [playing]);
+  useEffect(() => () => gainNode.current?.context.close?.(), []);
   return (
     <>
-      <button type="button" className={`disc${playing ? ' is-playing' : ''}`} style={{ background: tint }} aria-pressed={playing} aria-label={`${playing ? 'Pause' : 'Play'} ${item.name}`} onClick={() => onToggle(!playing)}>
+      <button type="button" className={`disc${playing ? ' is-playing' : ''}`} style={{ background: tint }} aria-label={`${playing ? 'Pause' : 'Play'} ${item.name}`} onClick={() => onToggle(!playing)}>
         <span className="disc-spin"><ImageSlot src={item.img} alt="" placeholder="Cover" /></span>
         <span className="disc-hole" />
         <span className="disc-icon" aria-hidden="true">{playing ? '❚❚' : '▶'}</span>

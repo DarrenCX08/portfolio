@@ -1,6 +1,6 @@
 // =====================================================================
 //  SEMUA KONTEN PORTOFOLIO ADA DI FILE INI.
-//  Cari "TODO" atau "Your pick" untuk bagian yang masih placeholder.
+//  Cari "TODO" untuk bagian yang masih placeholder.
 //
 //  Foto : taruh file di public/photos/, lalu isi mis. '/photos/me.jpg'
 //  CV   : file ada di public/CV_Darren_Christopher.pdf (PROFILE.cv)
@@ -28,7 +28,7 @@ export const PROJECTS = [
   { key: 'lumina', web: null, name: 'Lumina Scholarships', short: 'Lumina', c: 'yellow', full: 'geraldadli/lumina-scholarships', url: 'https://github.com/geraldadli/lumina-scholarships', desc: 'Free Android app to find verified scholarships, track deadlines, and understand eligibility with Gemini Nano and Firebase AI Logic.', stack: ['Flutter', 'Kotlin', 'Firebase', 'Gemini Nano'], tracks: ['AI', 'FRONTEND'], role: 'CONTRIBUTOR', lang: 'Flutter · Kotlin · Firebase' },
   { key: 'handwriting', web: null, name: 'Indonesian Handwriting Recognition', short: 'Hand­writing', c: 'green', full: 'CygnusXl/indonesian-handwriting-recognition', url: 'https://github.com/CygnusXl/indonesian-handwriting-recognition', desc: 'Handwriting recognition for Indonesian text, built as a team project with a Streamlit app. I built the app UI.', stack: ['Python', 'Computer vision'], tracks: ['AI'], role: 'CONTRIBUTOR', lang: 'Python · CV' },
   { key: 'sentiment', web: null, name: 'IndoSentimentAmat', short: 'Sentiment', c: 'blue', full: 'DarrenCX08/IndoSentimentAmat', url: 'https://github.com/DarrenCX08/IndoSentimentAmat', desc: 'Indonesian sentiment analysis with a fine-tuned IndoBERT: 88.6% macro-F1, 12.7 points above a TF-IDF baseline. Served through a FastAPI REST API with a Streamlit demo and API tests.', stack: ['Python', 'NLP'], tracks: ['AI'], role: 'OWNER', lang: 'Python · NLP' },
-  { key: 'gslc', web: null, name: 'GSLC Deep Learning', short: 'Deep Learn', c: 'red', full: 'DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', url: 'https://github.com/DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', desc: 'Deep learning coursework in PyTorch: compared six generative models (DDPM best, FID 12.58) and transfer learning, with ResNet-18 at 97.3% after fine-tuning and EfficientNet-B0 at 99.0%.', stack: ['Jupyter Notebook', 'KNN', 'Transfer learning'], tracks: ['AI'], role: 'OWNER', lang: 'Jupyter Notebook' },
+  { key: 'gslc', web: null, name: 'GSLC Deep Learning', short: 'Deep Learn', c: 'red', full: 'DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', url: 'https://github.com/DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', desc: 'Deep learning coursework in PyTorch: compared six generative models (DDPM best, FID 12.58) and transfer learning, with ResNet-18 at 97.3% after fine-tuning and EfficientNet-B0 at 99.0%.', stack: ['Python', 'Jupyter Notebook', 'Transfer learning'], tracks: ['AI'], role: 'OWNER', lang: 'Jupyter Notebook' },
 ];
 
 // Repo yang hanya muncul di halaman Archives (selain PROJECTS).
@@ -55,7 +55,7 @@ export const FAVORITES = [
     { name: 'Yakuza: Like a Dragon', note: 'RGG Studio', img: '/covers/yakuza-lad.jpg' },
     { name: 'Digimon Story Time Stranger', note: 'monster-raising RPG', img: '/covers/digimon-sts.jpg' },
   ] },
-  { label: 'Shows', c: 'yellow', shape: 'cover', blurb: 'Tokusatsu heroes, a charming con-man detective and a Korean period drama about cooking.', items: [
+  { label: 'Shows', c: 'yellow', shape: 'cover', blurb: 'Tokusatsu heroes, a charming con-man detective and a Korean military comedy fantasy set in an army kitchen.', items: [
     { name: 'Kamen Rider series', note: 'tokusatsu', img: '/covers/kamen-rider.webp' },
     { name: 'Ultraman', note: 'tokusatsu', img: '/covers/ultraman.webp' },
     { name: 'The Mentalist', note: 'crime drama', img: '/covers/mentalist.jpg' },
