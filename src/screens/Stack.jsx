@@ -54,9 +54,12 @@ export default function Stack() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(SKILL_PAGES[0].skills[0].name);
   const [settled, setSettled] = useState(false); // entrance animation selesai -> highlight tanpa delay
-  const [hover, setHover] = useState(null);
+  const [hover, setHover] = useState(null); // pointer
+  const [focused, setFocused] = useState(null); // keyboard focus
   const [pinned, setPinned] = useState(null);
-  const focus = hover ?? pinned;
+  const focus = hover ?? focused ?? pinned;
+  const pickSkill = (name) => { setSettled(true); setSelected(name); }
+  const enter = (setter, color) => { setSettled(true); setter(color); }; // interaksi pertama mengakhiri delay masuk
   const [left, right] = SKILL_PAGES;
 
   useEffect(() => {
@@ -66,7 +69,7 @@ export default function Stack() {
 
   useEffect(() => {
     if (!open) { setSettled(false); return undefined; }
-    const t = setTimeout(() => setSettled(true), 2600);
+    const t = setTimeout(() => setSettled(true), 2100);
     return () => clearTimeout(t);
   }, [open]);
 
@@ -84,7 +87,7 @@ export default function Stack() {
       <div className="binder-stage">
         <div className="binder" style={{ transform: `translateX(${open ? 0 : -25}%)` }}>
           <div className="binder-right">
-            <BinderPage page={right} offset={6} open={open} settled={settled} focus={focus} selected={selected} onPick={setSelected} />
+            <BinderPage page={right} offset={6} open={open} settled={settled} focus={focus} selected={selected} onPick={pickSkill} />
             <div className="binder-spine" />
           </div>
           <div className="binder-flip" onClick={toggle} style={{ transform: `rotateY(${open ? -180 : 0}deg)` }}>
@@ -99,12 +102,12 @@ export default function Stack() {
               <div className="cover-latch" />
             </div>
             <div className="binder-left">
-              <BinderPage page={left} offset={0} open={open} settled={settled} focus={focus} selected={selected} onPick={setSelected} />
+              <BinderPage page={left} offset={0} open={open} settled={settled} focus={focus} selected={selected} onPick={pickSkill} />
             </div>
           </div>
         </div>
       </div>
-      <aside className="skill-legend" style={{ opacity: open ? 1 : 0, pointerEvents: open ? 'auto' : 'none' }} aria-label="Medal colors">
+      <aside className="skill-legend" aria-hidden={!open} style={{ opacity: open ? 1 : 0, pointerEvents: open ? 'auto' : 'none' }} aria-label="Medal colors">
         <span className="legend-title">MEDAL COLORS</span>
         {SKILL_CATEGORIES.map((cat) => {
           const count = SKILL_PAGES.flatMap((p) => p.skills).filter((sk) => sk.color === cat.color).length;
@@ -115,10 +118,10 @@ export default function Stack() {
               className="legend-item"
               aria-pressed={pinned === cat.color}
               tabIndex={open ? 0 : -1}
-              onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(cat.color); }}
+              onPointerEnter={(e) => { if (e.pointerType === 'mouse') enter(setHover, cat.color); }}
               onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(null); }}
-              onFocus={() => setHover(cat.color)}
-              onBlur={() => setHover(null)}
+              onFocus={() => enter(setFocused, cat.color)}
+              onBlur={() => setFocused(null)}
               onClick={() => setPinned((c) => (c === cat.color ? null : cat.color))}
             >
               <span className="legend-dot" style={{ background: medalFill(cat.color) }} />
