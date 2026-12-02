@@ -6,8 +6,8 @@
 .scan-sagohzo .scan-white { background: #E3E9FF; }
 .scan-sagohzo .scan-ring circle[stroke-dasharray='60 30'] { stroke: #B8C4E0; }
 .scan-sagohzo .scan-emblem { animation-name: sagoEmblem; }
-/* seluruh panggung ikut bergetar (kecuali latar dan kilat) */
-.scan-sagohzo > :not(.scan-cover):not(.scan-white) { animation: sagoShake var(--t) linear both; }
+/* seluruh panggung ikut bergetar (kecuali latar, kilat, dan .sago-back yang punya daftar animasinya sendiri) */
+.scan-sagohzo > :not(.scan-cover):not(.scan-white):not(.sago-back) { animation: sagoShake var(--t) linear both; }
 
 .sago-back, .sago-front { pointer-events: none; }
 .sago-back { animation: sagoFade var(--t) linear both, sagoShake var(--t) linear both; }

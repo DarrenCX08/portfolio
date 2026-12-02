@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { COLORS, SKILL_DEEP, SKILL_FILL, skillsOf } from '../data.js';
 import { ORBIT, SCAN_MS } from '../hooks/useScanner.js';
 import { MedalDefs, TAJADOR } from './CoreMedal.jsx';
@@ -191,6 +192,12 @@ export default function TajaSpinner({ project, number, scanner, scale }) {
   const loaded = spin !== 'idle';
   const open = spin === 'idle' || spin === 'loaded';
   const skills = skillsOf(project);
+  // Klik/seret medali memberinya fokus, lalu tombol itu dinonaktifkan. Fokus yang tertinggal
+  // membuat Enter diabaikan (App.jsx melewati Enter bila fokus ada di tombol), jadi lepaskan.
+  const tokenRef = useRef(null);
+  useEffect(() => {
+    if (spin !== 'idle') tokenRef.current?.blur();
+  }, [spin]);
   // Baki berputar setelah O Scanner selesai mengelilingi semua medali.
   const turn = `transform ${Math.round((1 - ORBIT.end) * SCAN_MS)}ms cubic-bezier(.45,0,.2,1) ${Math.round(ORBIT.end * SCAN_MS)}ms`;
 
@@ -207,6 +214,7 @@ export default function TajaSpinner({ project, number, scanner, scale }) {
         <Tray skills={skills} lit={lit} rotation={rotation} transition={turn} />
         <div className="taja-orbit" style={{ transform: `rotate(${rotation}deg)`, transition: turn }}>
           <button
+            ref={tokenRef}
             type="button"
             draggable={spin === 'idle'}
             className={loaded ? 'token is-in' : 'token'}
