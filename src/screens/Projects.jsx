@@ -2,6 +2,8 @@ import { PROJECTS, TINTS, shortName } from '../data.js';
 import MedalWheel from '../components/MedalWheel.jsx';
 import TajaSpinner from '../components/TajaSpinner.jsx';
 
+// Di bawah tinggi ini kartu screenshot menabrak footer, jadi disembunyikan.
+const SHOT_MIN_HEIGHT = 680;
 const WHEEL_ITEMS = PROJECTS.map((p) => ({ key: p.key, c: p.c, label: p.short }));
 
 // Taja Spinner beserta status dan tombolnya. Repo/website baru terbuka setelah discan.
@@ -52,6 +54,7 @@ export default function Projects({ wheel, scanner, compact, viewport }) {
         index={wheel.index}
         turn={wheel.turn}
         compact={compact}
+        busy={wheel.busy}
         onPick={(i, isSelected) => { if (!isSelected) wheel.pick(i); }}
       />
       <div className="project-body">
@@ -67,6 +70,12 @@ export default function Projects({ wheel, scanner, compact, viewport }) {
           <p>{project.desc}</p>
           <div className="project-stack">{project.stack.map((s) => <span key={s}>{s}</span>)}</div>
           <span className="project-full">{project.full}</span>
+          {project.web && project.shot && viewport.vh >= SHOT_MIN_HEIGHT && (
+            <a className="project-shot" href={project.web} target="_blank" rel="noreferrer" aria-label={`${project.name} website preview`}>
+              <img src={project.shot} alt={`Screenshot of ${project.name}`} loading="lazy" />
+              <span>{project.web.replace(/^https?:\/\//, '')} ↗</span>
+            </a>
+          )}
         </div>
         <Scanner project={project} number={number} scanner={scanner} scale={scale} />
       </div>

@@ -6,7 +6,7 @@
 .taja-tray, .taja-orbit, .taja-lid-space, .taja-flash, .taja-sweep, .taja-lid-button { position: absolute; left: 16px; top: 46px; width: 208px; height: 208px; }
 .taja-glow { transition: opacity 200ms; }
 
-.taja-skill-text { font: 700 14px 'Chakra Petch', sans-serif; fill: #0B1020; }
+.taja-skill-icon { color: #0B1020; }
 
 /* medali project: di luar spinner (idle), lalu masuk ke slot atas */
 .taja-orbit { z-index: 2; pointer-events: none; }

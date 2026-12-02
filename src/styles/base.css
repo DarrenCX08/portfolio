@@ -77,9 +77,10 @@ button { margin: 0; padding: 0; border: 0; background: none; color: inherit; fon
 .wheel-ring-outer, .wheel-ring-inner { position: absolute; top: 50%; border-radius: 50%; }
 .wheel-ring-outer { left: -410px; width: 640px; height: 640px; margin-top: -320px; background: repeating-radial-gradient(circle, #141A2C 0 18px, #1F2640 18px 20px); border: 1px solid #262E47; }
 .wheel-ring-inner { left: -250px; width: 320px; height: 320px; margin-top: -160px; border: 2px dashed #333C5A; }
-.wheel-hub { position: absolute; left: -90px; top: 50%; width: 0; height: 0; transform: rotate(var(--rot)); transition: transform 650ms cubic-bezier(.65,0,.25,1); }
+.wheel-hub { position: absolute; left: -90px; top: 50%; width: 0; height: 0; transform: rotate(var(--rot)); transition: transform var(--wheel-ms, 650ms) cubic-bezier(.65,0,.25,1); }
+.wheel[data-busy] .medal { cursor: progress; }
 .medal { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; }
-.medal-face { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #1C1E24; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #1C1E24; transition: transform 650ms cubic-bezier(.65,0,.25,1), opacity 300ms, box-shadow 300ms; }
+.medal-face { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #1C1E24; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #1C1E24; transition: transform var(--wheel-ms, 650ms) cubic-bezier(.65,0,.25,1), opacity 300ms, box-shadow 300ms; }
 .medal-num { font: 600 10px 'JetBrains Mono', monospace; }
 .medal-label { font: 700 15px/1 'Chakra Petch', sans-serif; text-align: center; padding: 0 10px; }
 .projects .medal-label { font-size: 14px; }

@@ -14,21 +14,40 @@ import About from './screens/About.jsx';
 import Stack from './screens/Stack.jsx';
 import Archives from './screens/Archives.jsx';
 import Contact from './screens/Contact.jsx';
+import { WHEEL_SPIN_MS } from './components/MedalWheel.jsx';
 
 const wrap = (i, n) => ((i % n) + n) % n;
 
 // Posisi roda: `index` = medali terpilih, `turn` = total langkah putaran.
+// Medali bergeser selama roda berputar, jadi klik saat itu akan mengenai medali lain.
+// Setiap putaran (klik maupun keyboard) mengunci klik sampai transisinya selesai.
 function useWheelState(length) {
   const [state, setState] = useState({ index: 0, turn: 0 });
-  const cycle = (d) => setState((s) => ({ index: wrap(s.index + d, length), turn: s.turn + d }));
-  const pick = (i) =>
+  const [busy, setBusy] = useState(false);
+  const lockedUntil = useRef(0);
+  const timer = useRef(0);
+  const spin = () => {
+    lockedUntil.current = Date.now() + WHEEL_SPIN_MS;
+    setBusy(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setBusy(false), WHEEL_SPIN_MS);
+  };
+  const cycle = (d) => {
+    spin();
+    setState((s) => ({ index: wrap(s.index + d, length), turn: s.turn + d }));
+  };
+  const pick = (i) => {
+    if (Date.now() < lockedUntil.current) return false;
+    spin();
     setState((s) => {
       let diff = i - s.index;
       if (diff > length / 2) diff -= length;
       if (diff < -length / 2) diff += length;
       return { index: i, turn: s.turn + diff };
     });
-  return { ...state, cycle, pick };
+    return true;
+  };
+  return { ...state, busy, cycle, pick };
 }
 
 export default function App() {
@@ -46,7 +65,7 @@ export default function App() {
   };
 
   const cycleProj = (d) => { scanner.eject(); proj.cycle(d); };
-  const pickProj = (i) => { scanner.eject(); proj.pick(i); };
+  const pickProj = (i) => { if (proj.pick(i)) scanner.eject(); };
 
   const onKey = useRef(null);
   onKey.current = (e) => {

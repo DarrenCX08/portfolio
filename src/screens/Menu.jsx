@@ -10,6 +10,7 @@ export default function Menu({ wheel, compact, onEnter }) {
         index={wheel.index}
         turn={wheel.turn}
         compact={compact}
+        busy={wheel.busy}
         onPick={(i, isSelected) => (isSelected ? onEnter(MENU[i].key) : wheel.pick(i))}
       />
       <div className="menu-info">
