@@ -30,7 +30,7 @@ export const PROJECTS = [
   { key: 'sentiment', web: null, name: 'IndoSentimentAmat', short: 'Sentiment', c: 'blue', full: 'DarrenCX08/IndoSentimentAmat', url: 'https://github.com/DarrenCX08/IndoSentimentAmat', desc: 'Indonesian sentiment analysis with a fine-tuned IndoBERT: 88.6% macro-F1, 12.7 points above a TF-IDF baseline. Served through a FastAPI REST API with a Streamlit demo and API tests.', stack: ['Python', 'Hugging Face', 'NLP', 'FastAPI', 'Streamlit', 'pytest'], tracks: ['AI'], role: 'OWNER', lang: 'IndoBERT · FastAPI' },
   { key: 'gslc', web: null, name: 'GSLC Deep Learning', short: 'Deep Learn', c: 'red', full: 'DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', url: 'https://github.com/DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', desc: 'Deep learning coursework in PyTorch: compared six generative models (DDPM best, FID 12.58) and transfer learning, with ResNet-18 at 97.3% after fine-tuning and EfficientNet-B0 at 99.0%.', stack: ['Python', 'PyTorch', 'Deep learning', 'Computer vision', 'Jupyter'], tracks: ['AI'], role: 'OWNER', lang: 'PyTorch' },
   { key: 'aniresona', web: null, name: 'Anima Resona', short: 'Anima', c: 'yellow', full: 'DarrenCX08/ANIRESONA', url: 'https://github.com/DarrenCX08/ANIRESONA', desc: 'Web card game built with React and Node.js. I wrote a standalone rules engine and an AI-vs-AI simulator used to balance the game.', stack: ['React', 'JavaScript', 'Node.js'], tracks: ['FRONTEND'], role: 'OWNER', lang: 'React · Node.js' },
-  { key: 'civiceye', web: 'https://civi-eye.vercel.app', name: 'CivicEye', short: 'CivicEye', c: 'blue', full: 'Incredibleyogi/CiviEye', url: 'https://github.com/Incredibleyogi/CiviEye', desc: 'Community platform for reporting civic issues like potholes and waste dumping with geo-tagged posts. I contributed to the UI and ran user testing.', stack: ['React', 'Node.js'], tracks: ['FRONTEND'], role: 'CONTRIBUTOR', lang: 'React · UI · User testing' },
+  { key: 'civiceye', web: 'https://civic-eye-azure.vercel.app', shot: '/projects/civiceye.jpg', name: 'CivicEye', short: 'CivicEye', c: 'blue', full: 'geraldadli/CivicEye', url: 'https://github.com/geraldadli/CivicEye', desc: 'Mobile-first web app where volunteers report civic issues, join field tasks and earn rewards, and staff manage the reports. Team won Best Commercial Potential at Computer Science Festival 2026. I contributed to the UI and ran user testing.', stack: ['React', 'Vite'], tracks: ['FRONTEND'], role: 'CONTRIBUTOR', lang: 'React · UI · User testing' },
 ];
 
 // Repo yang hanya muncul di halaman Archives (selain PROJECTS).
@@ -103,15 +103,15 @@ export const SKILL_PAGES = [
       { name: 'React', icon: 'react', color: 'blue' },
       { name: 'Vite', icon: 'vite', color: 'blue' },
       { name: 'JavaScript', icon: 'javascript', color: 'blue' },
-      { name: 'HTML', icon: 'html5', color: 'blue' },
-      { name: 'CSS', icon: 'css', color: 'blue' },
+      { name: 'HTML', icon: 'html5', color: 'blue', note: 'web fundamentals' },
+      { name: 'CSS', icon: 'css', color: 'blue', note: 'web fundamentals' },
       { name: 'Flutter', icon: 'flutter', color: 'blue' },
       { name: 'Dart', icon: 'dart', color: 'blue' },
       { name: 'Node.js', icon: 'nodejs', color: 'yellow' },
       { name: 'Firebase', icon: 'firebase', color: 'yellow' },
-      { name: 'Git & GitHub', icon: 'git', color: 'silver', match: [] },
+      { name: 'Git & GitHub', icon: 'git', color: 'silver', match: [], note: 'version control for every project' },
       { name: 'pytest', icon: 'pytest', color: 'silver' },
-      { name: 'Claude Code', icon: 'claude', color: 'silver', match: [] },
+      { name: 'Claude Code', icon: 'claude', color: 'silver', match: [], note: 'AI-assisted coding in daily work' },
     ],
   },
 ];
@@ -131,8 +131,17 @@ export const SKILL_DEEP = { red: '#8E1F18', green: '#145C34', yellow: '#9A6A08',
 
 const skillMatch = (skill) => skill.match ?? [skill.name];
 export const projectsUsing = (skill) => PROJECTS.filter((p) => p.stack.some((s) => skillMatch(skill).includes(s)));
-export const skillsOf = (project) =>
-  SKILL_PAGES.flatMap((page) => page.skills).filter((skill) => project.stack.some((s) => skillMatch(skill).includes(s))).slice(0, 6); // baki Taja Spinner hanya muat 6
+const TRAY_SLOTS = 6; // baki Taja Spinner hanya muat 6
+const matching = (project) => SKILL_PAGES.flatMap((page) => page.skills).filter((skill) => project.stack.some((s) => skillMatch(skill).includes(s)));
+export const skillsOf = (project) => matching(project).slice(0, TRAY_SLOTS);
+
+// Cukup sekali saat dev, bukan di tiap render.
+if (import.meta.env.DEV) {
+  PROJECTS.forEach((p) => {
+    const all = matching(p);
+    if (all.length > TRAY_SLOTS) console.warn(`${p.name}: ${all.length} skills, tray shows only ${TRAY_SLOTS} (dropped: ${all.slice(TRAY_SLOTS).map((x) => x.name).join(', ')})`);
+  });
+}
 
 export const CONTACTS = [
   { label: 'GitHub', value: `github.com/${PROFILE.github}`, url: `https://github.com/${PROFILE.github}` },

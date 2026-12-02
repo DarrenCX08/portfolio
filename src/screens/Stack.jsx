@@ -8,7 +8,7 @@ const medalFill = (color) => `radial-gradient(circle at 34% 28%, rgba(255,255,25
 
 const usedIn = (skill) => {
   const projects = projectsUsing(skill);
-  return projects.length ? `used in ${projects.map(shortName).join(', ')}` : 'coursework & practice';
+  return projects.length ? `used in ${projects.map(shortName).join(', ')}` : skill.note ?? 'coursework & practice';
 };
 
 function BinderPage({ page, offset, open, settled, focus, selected, onPick }) {
@@ -104,7 +104,7 @@ export default function Stack() {
           </div>
         </div>
       </div>
-      <aside className="skill-legend" style={{ opacity: open ? 1 : 0 }} aria-label="Medal colors">
+      <aside className="skill-legend" style={{ opacity: open ? 1 : 0, pointerEvents: open ? 'auto' : 'none' }} aria-label="Medal colors">
         <span className="legend-title">MEDAL COLORS</span>
         {SKILL_CATEGORIES.map((cat) => {
           const count = SKILL_PAGES.flatMap((p) => p.skills).filter((sk) => sk.color === cat.color).length;
@@ -115,8 +115,8 @@ export default function Stack() {
               className="legend-item"
               aria-pressed={pinned === cat.color}
               tabIndex={open ? 0 : -1}
-              onMouseEnter={() => setHover(cat.color)}
-              onMouseLeave={() => setHover(null)}
+              onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(cat.color); }}
+              onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(null); }}
               onFocus={() => setHover(cat.color)}
               onBlur={() => setHover(null)}
               onClick={() => setPinned((c) => (c === cat.color ? null : cat.color))}

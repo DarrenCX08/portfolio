@@ -2,16 +2,17 @@ import { COLORS } from '../data.js';
 
 const RADIUS = 250;
 const STEP = 30; // derajat antar medali
+export const WHEEL_SPIN_MS = 650; // juga dipakai base.css lewat --wheel-ms
 
 // Roda medali. Desktop: medali terpilih di kanan. `compact`: terpilih di bawah.
-export default function MedalWheel({ items, index, turn, compact, onPick }) {
+export default function MedalWheel({ items, index, turn, compact, busy, onPick }) {
   const n = items.length;
   const rot = -turn * STEP;
   const offset = compact ? 90 : 0;
   const base = turn - (((turn % n) + n) % n);
 
   return (
-    <div className="wheel">
+    <div className="wheel" data-busy={busy || undefined} style={{ '--wheel-ms': `${WHEEL_SPIN_MS}ms` }}>
       <div className="wheel-ring-outer" />
       <div className="wheel-ring-inner" />
       <div className="wheel-hub" style={{ '--rot': `${rot}deg` }}>

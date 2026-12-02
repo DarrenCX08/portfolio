@@ -22,6 +22,10 @@
 .project-info p { font-size: clamp(14px, 2.4vh, 17px); line-height: 1.5; color: #B9C0D4; text-wrap: pretty; }
 .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
 .project-stack span { padding: 4px 10px; border-radius: 8px; background: #141A2C; border: 1px solid #262E47; font: 500 12px 'JetBrains Mono', monospace; }
+.project-shot { display: block; width: min(100%, 260px); border-radius: 10px; overflow: hidden; background: #141A2C; border: 1px solid #262E47; transition: border-color 150ms, transform 150ms; }
+.project-shot:hover, .project-shot:focus-visible { border-color: #36D6F2; transform: translateY(-2px); }
+.project-shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.project-shot span { display: block; padding: 5px 10px; font: 11px 'JetBrains Mono', monospace; color: #8C94AB; }
 .project-full { font: 12px 'JetBrains Mono', monospace; color: #8C94AB; word-break: break-all; }
 
 .scanner { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
