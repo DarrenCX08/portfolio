@@ -4,6 +4,7 @@ import { ORBIT, SCAN_MS } from '../hooks/useScanner.js';
 import { MedalDefs, TAJADOR } from './CoreMedal.jsx';
 import { OScanner } from './ScanDriver.jsx';
 import { KujakuArt } from './TajadorMedals.jsx';
+import SkillIcon from './SkillIcon.jsx';
 
 // Gambar Taja Spinner (kanvas 240x330, pusat cakram di 120,150).
 // Urutan lapisan: badan -> baki medali -> medali project -> tutup -> O Scanner.
@@ -116,7 +117,7 @@ function SkillMedal({ skill }) {
       <title>{skill.name}</title>
       <circle r="23" fill={`url(#taja-skill-${skill.color})`} stroke="#C9A24A" strokeWidth="4" />
       <circle r="17" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="1.5" />
-      <text className="taja-skill-text" textAnchor="middle" dominantBaseline="central">{skill.ab}</text>
+      <SkillIcon className="taja-skill-icon" icon={skill.icon} size={22} x={-11} y={-11} />
     </g>
   );
 }

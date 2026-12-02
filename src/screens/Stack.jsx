@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { SKILL_DEEP, SKILL_FILL, SKILL_PAGES, projectsUsing, shortName } from '../data.js';
+import { SKILL_CATEGORIES, SKILL_DEEP, SKILL_FILL, SKILL_PAGES, projectsUsing, shortName } from '../data.js';
+import SkillIcon from '../components/SkillIcon.jsx';
 
 const SLOTS = 12;
 
@@ -10,14 +11,15 @@ const usedIn = (skill) => {
   return projects.length ? `used in ${projects.map(shortName).join(', ')}` : 'coursework & practice';
 };
 
-function BinderPage({ page, offset, open, selected, onPick }) {
+function BinderPage({ page, offset, open, settled, focus, selected, onPick }) {
   return (
     <div className="binder-grid">
       <span className="binder-heading">{page.heading}</span>
       {Array.from({ length: SLOTS }, (_, i) => {
         const skill = page.skills[i];
         const active = open && skill?.name === selected;
-        const delay = open ? 700 + (offset + i) * 55 : 0;
+        const delay = open && !settled ? 700 + (offset + i) * 55 : 0;
+        const lit = !focus || skill?.color === focus;
         return (
           <div key={i} className="binder-slot">
             <div className="binder-clip" />
@@ -32,13 +34,13 @@ function BinderPage({ page, offset, open, selected, onPick }) {
                 onClick={(e) => { e.stopPropagation(); onPick(skill.name); }}
                 style={{
                   background: medalFill(skill.color),
-                  boxShadow: `inset 0 0 0 2px rgba(0,0,0,.25), 0 4px 10px rgba(0,0,0,.6), 0 0 0 ${active ? 3 : 0}px #36D6F2`,
-                  opacity: open ? 1 : 0,
-                  transform: `scale(${open ? (active ? 1.08 : 1) : 0.4})`,
+                  boxShadow: `inset 0 0 0 2px rgba(0,0,0,.25), 0 4px 10px rgba(0,0,0,.6), 0 0 0 ${active ? 3 : 0}px #36D6F2${focus && lit ? ', 0 0 16px 4px rgba(255,255,255,.55)' : ''}`,
+                  opacity: open ? (lit ? 1 : 0.2) : 0,
+                  transform: `scale(${open ? (focus && lit ? 1.1 : active ? 1.08 : lit ? 1 : 0.88) : 0.4})`,
                   transition: `opacity 300ms ${delay}ms, transform 420ms cubic-bezier(.3,1.5,.5,1) ${delay}ms, box-shadow 200ms`,
                 }}
               >
-                <span>{skill.ab}</span>
+                <SkillIcon icon={skill.icon} />
               </button>
             )}
           </div>
@@ -51,12 +53,22 @@ function BinderPage({ page, offset, open, selected, onPick }) {
 export default function Stack() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(SKILL_PAGES[0].skills[0].name);
+  const [settled, setSettled] = useState(false); // entrance animation selesai -> highlight tanpa delay
+  const [hover, setHover] = useState(null);
+  const [pinned, setPinned] = useState(null);
+  const focus = hover ?? pinned;
   const [left, right] = SKILL_PAGES;
 
   useEffect(() => {
     const t = setTimeout(() => setOpen(true), 650);
     return () => clearTimeout(t);
   }, []);
+
+  useEffect(() => {
+    if (!open) { setSettled(false); return undefined; }
+    const t = setTimeout(() => setSettled(true), 2600);
+    return () => clearTimeout(t);
+  }, [open]);
 
   const toggle = () => setOpen((o) => !o);
   const group = SKILL_PAGES.find((p) => p.skills.some((s) => s.name === selected)) ?? left;
@@ -68,10 +80,11 @@ export default function Stack() {
         <div className="banner banner-yellow"><span>STACK &amp; SKILLS</span></div>
         <button type="button" className="binder-toggle" onClick={toggle}>{open ? 'CLOSE BINDER' : 'OPEN BINDER'}</button>
       </div>
+      <div className="stack-body">
       <div className="binder-stage">
         <div className="binder" style={{ transform: `translateX(${open ? 0 : -25}%)` }}>
           <div className="binder-right">
-            <BinderPage page={right} offset={6} open={open} selected={selected} onPick={setSelected} />
+            <BinderPage page={right} offset={6} open={open} settled={settled} focus={focus} selected={selected} onPick={setSelected} />
             <div className="binder-spine" />
           </div>
           <div className="binder-flip" onClick={toggle} style={{ transform: `rotateY(${open ? -180 : 0}deg)` }}>
@@ -86,10 +99,37 @@ export default function Stack() {
               <div className="cover-latch" />
             </div>
             <div className="binder-left">
-              <BinderPage page={left} offset={0} open={open} selected={selected} onPick={setSelected} />
+              <BinderPage page={left} offset={0} open={open} settled={settled} focus={focus} selected={selected} onPick={setSelected} />
             </div>
           </div>
         </div>
+      </div>
+      <aside className="skill-legend" style={{ opacity: open ? 1 : 0 }} aria-label="Medal colors">
+        <span className="legend-title">MEDAL COLORS</span>
+        {SKILL_CATEGORIES.map((cat) => {
+          const count = SKILL_PAGES.flatMap((p) => p.skills).filter((sk) => sk.color === cat.color).length;
+          return (
+            <button
+              key={cat.color}
+              type="button"
+              className="legend-item"
+              aria-pressed={pinned === cat.color}
+              tabIndex={open ? 0 : -1}
+              onMouseEnter={() => setHover(cat.color)}
+              onMouseLeave={() => setHover(null)}
+              onFocus={() => setHover(cat.color)}
+              onBlur={() => setHover(null)}
+              onClick={() => setPinned((c) => (c === cat.color ? null : cat.color))}
+            >
+              <span className="legend-dot" style={{ background: medalFill(cat.color) }} />
+              <span className="legend-text">
+                <span>{cat.label} <em>{count}</em></span>
+                <span>{cat.note}</span>
+              </span>
+            </button>
+          );
+        })}
+      </aside>
       </div>
       <div className="skill-detail" style={{ opacity: open ? 1 : 0 }} aria-live="polite">
         <div className="skill-dot" style={{ background: medalFill(skill.color) }} />

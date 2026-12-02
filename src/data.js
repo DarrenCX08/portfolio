@@ -24,22 +24,22 @@ export const PROFILE = {
 };
 
 export const PROJECTS = [
-  { key: 'fotoin', web: null, name: 'FOTOIN', short: 'FOTOIN', c: 'red', full: 'gretil3/fotoin', url: 'https://github.com/gretil3/fotoin', desc: 'Hybrid AI product-photography service for Indonesian UMKM: snap a product, pick a category, get marketplace-ready visuals checked by a human.', stack: ['React', 'Vite', 'Node / Express', 'Gemini'], tracks: ['AI', 'FRONTEND'], role: 'CONTRIBUTOR', lang: 'React · Node · Gemini' },
-  { key: 'lumina', web: null, name: 'Lumina Scholarships', short: 'Lumina', c: 'yellow', full: 'geraldadli/lumina-scholarships', url: 'https://github.com/geraldadli/lumina-scholarships', desc: 'Free Android app to find verified scholarships, track deadlines, and understand eligibility with Gemini Nano and Firebase AI Logic.', stack: ['Flutter', 'Kotlin', 'Firebase', 'Gemini Nano'], tracks: ['AI', 'FRONTEND'], role: 'CONTRIBUTOR', lang: 'Flutter · Kotlin · Firebase' },
-  { key: 'handwriting', web: null, name: 'Indonesian Handwriting Recognition', short: 'Hand­writing', c: 'green', full: 'CygnusXl/indonesian-handwriting-recognition', url: 'https://github.com/CygnusXl/indonesian-handwriting-recognition', desc: 'Handwriting recognition for Indonesian text, built as a team project with a Streamlit app. I built the app UI.', stack: ['Python', 'Computer vision'], tracks: ['AI'], role: 'CONTRIBUTOR', lang: 'Python · CV' },
-  { key: 'sentiment', web: null, name: 'IndoSentimentAmat', short: 'Sentiment', c: 'blue', full: 'DarrenCX08/IndoSentimentAmat', url: 'https://github.com/DarrenCX08/IndoSentimentAmat', desc: 'Indonesian sentiment analysis with a fine-tuned IndoBERT: 88.6% macro-F1, 12.7 points above a TF-IDF baseline. Served through a FastAPI REST API with a Streamlit demo and API tests.', stack: ['Python', 'NLP'], tracks: ['AI'], role: 'OWNER', lang: 'Python · NLP' },
-  { key: 'gslc', web: null, name: 'GSLC Deep Learning', short: 'Deep Learn', c: 'red', full: 'DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', url: 'https://github.com/DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', desc: 'Deep learning coursework in PyTorch: compared six generative models (DDPM best, FID 12.58) and transfer learning, with ResNet-18 at 97.3% after fine-tuning and EfficientNet-B0 at 99.0%.', stack: ['Python', 'Jupyter Notebook', 'Transfer learning'], tracks: ['AI'], role: 'OWNER', lang: 'Jupyter Notebook' },
+  { key: 'fotoin', web: null, name: 'FOTOIN', short: 'FOTOIN', c: 'red', full: 'gretil3/fotoin', url: 'https://github.com/gretil3/fotoin', desc: 'Hybrid AI product-photography service for Indonesian UMKM: snap a product, pick a category, get marketplace-ready visuals checked by a human. I integrated the Replicate API.', stack: ['React', 'Vite', 'Node.js', 'Replicate API'], tracks: ['AI', 'FRONTEND'], role: 'CONTRIBUTOR', lang: 'React · Node · Replicate' },
+  { key: 'lumina', web: null, name: 'Lumina Scholarships', short: 'Lumina', c: 'yellow', full: 'geraldadli/lumina-scholarships', url: 'https://github.com/geraldadli/lumina-scholarships', desc: 'Free Android app to find verified scholarships. I built login, scholarship search, the checklist and the Ask AI screen, and fixed account data isolation, offline mode and AI privacy, with tests.', stack: ['Flutter', 'Dart', 'Firebase'], tracks: ['AI', 'FRONTEND'], role: 'CONTRIBUTOR', lang: 'Flutter · Dart · Firebase' },
+  { key: 'handwriting', web: null, name: 'Indonesian Handwriting Recognition', short: 'Hand\u00ADwriting', c: 'green', full: 'CygnusXl/indonesian-handwriting-recognition', url: 'https://github.com/CygnusXl/indonesian-handwriting-recognition', desc: 'Handwriting recognition for Indonesian text, built as a team project with a Streamlit app. I built the app UI.', stack: ['Python', 'Streamlit', 'Computer vision'], tracks: ['AI'], role: 'CONTRIBUTOR', lang: 'Python · Streamlit' },
+  { key: 'sentiment', web: null, name: 'IndoSentimentAmat', short: 'Sentiment', c: 'blue', full: 'DarrenCX08/IndoSentimentAmat', url: 'https://github.com/DarrenCX08/IndoSentimentAmat', desc: 'Indonesian sentiment analysis with a fine-tuned IndoBERT: 88.6% macro-F1, 12.7 points above a TF-IDF baseline. Served through a FastAPI REST API with a Streamlit demo and API tests.', stack: ['Python', 'Hugging Face', 'NLP', 'FastAPI', 'Streamlit', 'pytest'], tracks: ['AI'], role: 'OWNER', lang: 'IndoBERT · FastAPI' },
+  { key: 'gslc', web: null, name: 'GSLC Deep Learning', short: 'Deep Learn', c: 'red', full: 'DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', url: 'https://github.com/DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', desc: 'Deep learning coursework in PyTorch: compared six generative models (DDPM best, FID 12.58) and transfer learning, with ResNet-18 at 97.3% after fine-tuning and EfficientNet-B0 at 99.0%.', stack: ['Python', 'PyTorch', 'Deep learning', 'Computer vision', 'Jupyter'], tracks: ['AI'], role: 'OWNER', lang: 'PyTorch' },
+  { key: 'aniresona', web: null, name: 'Anima Resona', short: 'Anima', c: 'yellow', full: 'DarrenCX08/ANIRESONA', url: 'https://github.com/DarrenCX08/ANIRESONA', desc: 'Web card game built with React and Node.js. I wrote a standalone rules engine and an AI-vs-AI simulator used to balance the game.', stack: ['React', 'JavaScript', 'Node.js'], tracks: ['FRONTEND'], role: 'OWNER', lang: 'React · Node.js' },
+  { key: 'civiceye', web: 'https://civi-eye.vercel.app', name: 'CivicEye', short: 'CivicEye', c: 'blue', full: 'Incredibleyogi/CiviEye', url: 'https://github.com/Incredibleyogi/CiviEye', desc: 'Community platform for reporting civic issues like potholes and waste dumping with geo-tagged posts. I contributed to the UI and ran user testing.', stack: ['React', 'Node.js'], tracks: ['FRONTEND'], role: 'CONTRIBUTOR', lang: 'React · UI · User testing' },
 ];
 
 // Repo yang hanya muncul di halaman Archives (selain PROJECTS).
-export const ARCHIVE_EXTRA = [
-  { key: 'aniresona', name: 'ANIRESONA', full: 'DarrenCX08/ANIRESONA', url: 'https://github.com/DarrenCX08/ANIRESONA', lang: 'React · Node.js', role: 'OWNER', c: 'yellow' },
-];
+export const ARCHIVE_EXTRA = [];
 
 export const MENU = [
   { key: 'about', label: 'About', c: 'green', path: '/about', title: 'About me', desc: 'Who I am, plus the games, shows and things I love.', items: ['Bio', 'Favorite games', 'Favorite shows', 'Anime', 'Music'] },
-  { key: 'projects', label: 'Projects', c: 'red', path: '/projects', title: 'Projects', desc: 'Every repo I have committed to, one medal each.', items: ['FOTOIN', 'Lumina', 'Handwriting', 'IndoSentiment', 'GSLC'] },
-  { key: 'stack', label: 'Stack', c: 'yellow', path: '/stack', title: 'Stack & Skills', desc: 'Languages, frameworks and tools, grouped by path.', items: ['Python', 'NLP', 'Computer vision', 'React', 'Flutter', 'Firebase'] },
+  { key: 'projects', label: 'Projects', c: 'red', path: '/projects', title: 'Projects', desc: 'Every repo I have committed to, one medal each.', items: ['FOTOIN', 'Lumina', 'Handwriting', 'IndoSentiment', 'GSLC', 'Anima Resona', 'CivicEye'] },
+  { key: 'stack', label: 'Stack', c: 'yellow', path: '/stack', title: 'Stack & Skills', desc: 'Languages, frameworks and tools, grouped by path.', items: ['Python', 'PyTorch', 'Hugging Face', 'React', 'Flutter', 'Firebase'] },
   { key: 'archives', label: 'Archives', c: 'grey', path: '/archives', title: 'Archives', desc: 'Everything on GitHub, including coursework and experiments.', items: [`${PROJECTS.length + ARCHIVE_EXTRA.length} repositories`, 'Owner + contributor'] },
   { key: 'contact', label: 'Contact', c: 'blue', path: '/contact', title: 'Contact', desc: "Let's build something together.", items: ['GitHub', 'Email', 'LinkedIn', 'CV'] },
 ];
@@ -83,27 +83,46 @@ export const SKILL_PAGES = [
     group: 'AI Engineer',
     heading: 'AI ENGINEER',
     skills: [
-      { name: 'Python', ab: 'Py', color: 'red' },
-      { name: 'Deep learning', ab: 'DL', color: 'red', match: ['KNN', 'Transfer learning'] },
-      { name: 'NLP', ab: 'NLP', color: 'red' },
-      { name: 'Computer vision', ab: 'CV', color: 'green' },
-      { name: 'Gemini API', ab: 'Gm', color: 'green', match: ['Gemini', 'Gemini Nano'] },
-      { name: 'Jupyter', ab: 'Jp', color: 'green', match: ['Jupyter Notebook'] },
+      { name: 'Python', icon: 'python', color: 'red' },
+      { name: 'PyTorch', icon: 'pytorch', color: 'red' },
+      { name: 'scikit-learn', icon: 'scikitlearn', color: 'red' },
+      { name: 'Hugging Face', icon: 'huggingface', color: 'red' },
+      { name: 'Deep learning', icon: 'deeplearning', color: 'red' },
+      { name: 'NLP', icon: 'nlp', color: 'red' },
+      { name: 'Computer vision', icon: 'vision', color: 'red' },
+      { name: 'FastAPI', icon: 'fastapi', color: 'green' },
+      { name: 'Streamlit', icon: 'streamlit', color: 'green' },
+      { name: 'Jupyter', icon: 'jupyter', color: 'green' },
+      { name: 'Replicate API', icon: 'replicate', color: 'green' },
     ],
   },
   {
     group: 'Frontend & Tools',
     heading: 'FRONTEND · TOOLS',
     skills: [
-      { name: 'React', ab: 'Re', color: 'blue' },
-      { name: 'Vite', ab: 'Vi', color: 'blue' },
-      { name: 'Flutter', ab: 'Fl', color: 'blue' },
-      { name: 'Kotlin', ab: 'Kt', color: 'blue' },
-      { name: 'Node / Express', ab: 'Nd', color: 'yellow' },
-      { name: 'Firebase', ab: 'Fb', color: 'yellow' },
-      { name: 'Git & GitHub', ab: 'Git', color: 'silver', match: [] },
+      { name: 'React', icon: 'react', color: 'blue' },
+      { name: 'Vite', icon: 'vite', color: 'blue' },
+      { name: 'JavaScript', icon: 'javascript', color: 'blue' },
+      { name: 'HTML', icon: 'html5', color: 'blue' },
+      { name: 'CSS', icon: 'css', color: 'blue' },
+      { name: 'Flutter', icon: 'flutter', color: 'blue' },
+      { name: 'Dart', icon: 'dart', color: 'blue' },
+      { name: 'Node.js', icon: 'nodejs', color: 'yellow' },
+      { name: 'Firebase', icon: 'firebase', color: 'yellow' },
+      { name: 'Git & GitHub', icon: 'git', color: 'silver', match: [] },
+      { name: 'pytest', icon: 'pytest', color: 'silver' },
+      { name: 'Claude Code', icon: 'claude', color: 'silver', match: [] },
     ],
   },
+];
+
+// Arti warna medal di halaman Stack. Urutan = urutan legenda.
+export const SKILL_CATEGORIES = [
+  { color: 'red', label: 'Machine Learning', note: 'Python, deep learning, NLP and vision models' },
+  { color: 'green', label: 'AI Apps & APIs', note: 'Serving and demoing models: APIs, UIs, notebooks' },
+  { color: 'blue', label: 'Frontend', note: 'Web and mobile interfaces' },
+  { color: 'yellow', label: 'Backend & Cloud', note: 'Servers and managed services' },
+  { color: 'silver', label: 'Dev Tools', note: 'Version control, testing and AI coding' },
 ];
 
 // Warna medal skill (terang di tengah, gelap di tepi).
@@ -113,7 +132,7 @@ export const SKILL_DEEP = { red: '#8E1F18', green: '#145C34', yellow: '#9A6A08',
 const skillMatch = (skill) => skill.match ?? [skill.name];
 export const projectsUsing = (skill) => PROJECTS.filter((p) => p.stack.some((s) => skillMatch(skill).includes(s)));
 export const skillsOf = (project) =>
-  SKILL_PAGES.flatMap((page) => page.skills).filter((skill) => project.stack.some((s) => skillMatch(skill).includes(s)));
+  SKILL_PAGES.flatMap((page) => page.skills).filter((skill) => project.stack.some((s) => skillMatch(skill).includes(s))).slice(0, 6); // baki Taja Spinner hanya muat 6
 
 export const CONTACTS = [
   { label: 'GitHub', value: `github.com/${PROFILE.github}`, url: `https://github.com/${PROFILE.github}` },
