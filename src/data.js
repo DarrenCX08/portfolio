@@ -1,9 +1,9 @@
 // =====================================================================
 //  SEMUA KONTEN PORTOFOLIO ADA DI FILE INI.
-//  Cari "TODO" untuk bagian yang masih placeholder.
+//  Cari "TODO" atau "Your pick" untuk bagian yang masih placeholder.
 //
 //  Foto : taruh file di public/photos/, lalu isi mis. '/photos/me.jpg'
-//  CV   : taruh file di public/cv.pdf, lalu isi PROFILE.cv = '/cv.pdf'
+//  CV   : file ada di public/CV_Darren_Christopher.pdf (PROFILE.cv)
 // =====================================================================
 
 export const COLORS = { red: '#E5483D', yellow: '#F2B630', green: '#2FA864', blue: '#3577D4', grey: '#A3A9B5', ink: '#1C1E24' };
@@ -14,28 +14,26 @@ export const PROFILE = {
   roles: 'AI Engineer · Frontend Engineer',
   year: 2026,
   github: 'DarrenCX08',
-  photo: '', // TODO: isi, mis. '/photos/me.jpg'
-  bio: 'Computer science student building at the meeting point of machine learning and the interfaces people use it through. Write two or three lines here about what drives you.', // TODO: ganti bio
+  photo: '/photos/me.jpg',
+  bio: 'Computer science student at BINUS University focused on AI and frontend. I build and evaluate deep learning models in Python, and ship apps with Flutter and React. Currently looking for an internship in AI engineering or frontend.',
   status: 'Open to AI / FE internships',
   path: 'AI ⟷ Frontend',
-  email: '', // TODO: isi, mis. 'nama@email.com'
-  linkedin: '', // TODO: isi URL lengkap, mis. 'https://www.linkedin.com/in/username'
-  cv: '', // TODO: isi '/cv.pdf' setelah file ditaruh di folder public/
+  email: 'dchristopher08@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/darren-christopher-b7ab64283',
+  cv: '/CV_Darren_Christopher.pdf',
 };
 
 export const PROJECTS = [
   { key: 'fotoin', web: null, name: 'FOTOIN', short: 'FOTOIN', c: 'red', full: 'gretil3/fotoin', url: 'https://github.com/gretil3/fotoin', desc: 'Hybrid AI product-photography service for Indonesian UMKM: snap a product, pick a category, get marketplace-ready visuals checked by a human.', stack: ['React', 'Vite', 'Node / Express', 'Gemini'], tracks: ['AI', 'FRONTEND'], role: 'CONTRIBUTOR', lang: 'React · Node · Gemini' },
   { key: 'lumina', web: null, name: 'Lumina Scholarships', short: 'Lumina', c: 'yellow', full: 'geraldadli/lumina-scholarships', url: 'https://github.com/geraldadli/lumina-scholarships', desc: 'Free Android app to find verified scholarships, track deadlines, and understand eligibility with Gemini Nano and Firebase AI Logic.', stack: ['Flutter', 'Kotlin', 'Firebase', 'Gemini Nano'], tracks: ['AI', 'FRONTEND'], role: 'CONTRIBUTOR', lang: 'Flutter · Kotlin · Firebase' },
-  // TODO: lengkapi deskripsi
-  { key: 'handwriting', web: null, name: 'Indonesian Handwriting Recognition', short: 'Hand­writing', c: 'green', full: 'CygnusXl/indonesian-handwriting-recognition', url: 'https://github.com/CygnusXl/indonesian-handwriting-recognition', desc: 'Handwriting recognition for Indonesian text. Add a one-line summary of the model and your part in it.', stack: ['Python', 'Computer vision'], tracks: ['AI'], role: 'CONTRIBUTOR', lang: 'Python · CV' },
-  // TODO: lengkapi deskripsi
-  { key: 'sentiment', web: null, name: 'IndoSentimentAmat', short: 'Sentiment', c: 'blue', full: 'DarrenCX08/IndoSentimentAmat', url: 'https://github.com/DarrenCX08/IndoSentimentAmat', desc: 'Indonesian-language sentiment analysis. Add a one-line summary of the dataset and approach.', stack: ['Python', 'NLP'], tracks: ['AI'], role: 'OWNER', lang: 'Python · NLP' },
-  { key: 'gslc', web: null, name: 'GSLC Deep Learning', short: 'Deep Learn', c: 'red', full: 'DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', url: 'https://github.com/DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', desc: 'Tugas GSLC Deep Learning tentang Advanced KNN and Transfer Learning', stack: ['Jupyter Notebook', 'KNN', 'Transfer learning'], tracks: ['AI'], role: 'OWNER', lang: 'Jupyter Notebook' },
+  { key: 'handwriting', web: null, name: 'Indonesian Handwriting Recognition', short: 'Hand­writing', c: 'green', full: 'CygnusXl/indonesian-handwriting-recognition', url: 'https://github.com/CygnusXl/indonesian-handwriting-recognition', desc: 'Handwriting recognition for Indonesian text, built as a team project with a Streamlit app. I built the app UI.', stack: ['Python', 'Computer vision'], tracks: ['AI'], role: 'CONTRIBUTOR', lang: 'Python · CV' },
+  { key: 'sentiment', web: null, name: 'IndoSentimentAmat', short: 'Sentiment', c: 'blue', full: 'DarrenCX08/IndoSentimentAmat', url: 'https://github.com/DarrenCX08/IndoSentimentAmat', desc: 'Indonesian sentiment analysis with a fine-tuned IndoBERT: 88.6% macro-F1, 12.7 points above a TF-IDF baseline. Served through a FastAPI REST API with a Streamlit demo and API tests.', stack: ['Python', 'NLP'], tracks: ['AI'], role: 'OWNER', lang: 'Python · NLP' },
+  { key: 'gslc', web: null, name: 'GSLC Deep Learning', short: 'Deep Learn', c: 'red', full: 'DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', url: 'https://github.com/DarrenCX08/GSLC_Deep-Learning_Darren-Christopher', desc: 'Deep learning coursework in PyTorch: compared six generative models (DDPM best, FID 12.58) and transfer learning, with ResNet-18 at 97.3% after fine-tuning and EfficientNet-B0 at 99.0%.', stack: ['Jupyter Notebook', 'KNN', 'Transfer learning'], tracks: ['AI'], role: 'OWNER', lang: 'Jupyter Notebook' },
 ];
 
 // Repo yang hanya muncul di halaman Archives (selain PROJECTS).
 export const ARCHIVE_EXTRA = [
-  { key: 'aniresona', name: 'ANIRESONA', full: 'DarrenCX08/ANIRESONA', url: 'https://github.com/DarrenCX08/ANIRESONA', lang: 'Add description', role: 'OWNER', c: 'yellow' }, // TODO: isi lang/deskripsi
+  { key: 'aniresona', name: 'ANIRESONA', full: 'DarrenCX08/ANIRESONA', url: 'https://github.com/DarrenCX08/ANIRESONA', lang: 'React · Node.js', role: 'OWNER', c: 'yellow' },
 ];
 
 export const MENU = [
@@ -47,15 +45,35 @@ export const MENU = [
 ];
 
 // Setiap item boleh punya `img`, mis. { name: '...', note: '...', img: '/photos/ooo.jpg' }
-// TODO: ganti semua "Your pick"
 // Warna medal sebuah halaman; transisi O Scanner mengikuti warna ini.
 export const colorOf = (screen) => MENU.find((item) => item.key === screen)?.c;
 
 export const FAVORITES = [
-  { label: 'Games', c: 'red', blurb: 'The menus of this site are a love letter to the Climax Heroes games.', items: [{ name: 'Kamen Rider Climax Heroes OOO', note: 'medal menus' }, { name: 'Kamen Rider Climax Heroes Fourze', note: 'switch menus' }, { name: 'Your pick', note: 'why you love it' }, { name: 'Your pick', note: 'why you love it' }] },
-  { label: 'Shows', c: 'yellow', blurb: 'Shows that shaped my taste.', items: [{ name: 'Kamen Rider OOO', note: 'medals' }, { name: 'Kamen Rider Fourze', note: 'switches' }, { name: 'Your pick', note: 'why you love it' }, { name: 'Your pick', note: 'why you love it' }] },
-  { label: 'Anime', c: 'green', blurb: 'Add a line about the anime you watch.', items: [{ name: 'Your pick', note: '' }, { name: 'Your pick', note: '' }, { name: 'Your pick', note: '' }, { name: 'Your pick', note: '' }] },
-  { label: 'Music', c: 'blue', blurb: 'Add what you listen to while coding.', items: [{ name: 'Your pick', note: '' }, { name: 'Your pick', note: '' }, { name: 'Your pick', note: '' }, { name: 'Your pick', note: '' }] },
+  { label: 'Games', c: 'red', shape: 'cover', blurb: 'From the Climax Heroes menus that inspired this site to Japanese crime dramas and monster-raising RPGs.', items: [
+    { name: 'Kamen Rider Super Climax Heroes', note: 'rider crossover brawler', img: '/covers/climax-heroes.png' },
+    { name: 'Judgment', note: 'RGG Studio' , img: '/covers/judgment.jpg' },
+    { name: 'Yakuza: Like a Dragon', note: 'RGG Studio', img: '/covers/yakuza-lad.jpg' },
+    { name: 'Digimon Story Time Stranger', note: 'monster-raising RPG', img: '/covers/digimon-sts.jpg' },
+  ] },
+  { label: 'Shows', c: 'yellow', shape: 'cover', blurb: 'Tokusatsu heroes, a charming con-man detective and a Korean period drama about cooking.', items: [
+    { name: 'Kamen Rider series', note: 'tokusatsu', img: '/covers/kamen-rider.webp' },
+    { name: 'Ultraman', note: 'tokusatsu', img: '/covers/ultraman.webp' },
+    { name: 'The Mentalist', note: 'crime drama', img: '/covers/mentalist.jpg' },
+    { name: 'The Legend of the Kitchen Soldier', note: 'drama', img: '/covers/kitchen-soldier.png' },
+  ] },
+  { label: 'Anime', c: 'green', shape: 'cover', blurb: 'Shonen energy, deadpan gags and courtroom drama.', items: [
+    { name: 'Black Clover', note: 'shonen', img: '/covers/black-clover.jpg' },
+    { name: 'One Punch Man', note: 'action comedy', img: '/covers/one-punch-man.jpg' },
+    { name: 'Ace Attorney', note: 'courtroom', img: '/covers/ace-attorney.jpg' },
+    { name: 'Gintama', note: 'comedy', img: '/covers/gintama.jpg' },
+  ] },
+  { label: 'Music', c: 'blue', shape: 'disc', blurb: 'What I listen to while coding. Press play for a 30-second preview.', items: [
+    // gain menyamakan kerasnya tiap lagu (RMS ≈ -16 dB) karena preview iTunes tidak sama keras.
+    { name: 'Arpeggio', note: '[Alexandros]', img: '/music/arpeggio.jpg', audio: '/music/arpeggio.mp3', start: 73, end: 103 },
+    { name: 'Hikariare', note: 'BURNOUT SYNDROMES', img: '/music/hikariare.jpg', audio: '/music/hikariare.m4a', gain: 0.82 },
+    { name: 'ReI', note: 'THE ORAL CIGARETTES', img: '/music/rel.jpg', audio: '/music/rel.m4a', gain: 0.43 },
+    { name: 'Ao to Natsu', note: 'Mrs. GREEN APPLE', img: '/music/ao-to-natsu.jpg', audio: '/music/ao-to-natsu.m4a', gain: 0.38 },
+  ] },
 ];
 
 // Binder di halaman Stack (maks. 12 per halaman).
