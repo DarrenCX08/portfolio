@@ -1,0 +1,51 @@
+/* ---------- combo Tajador (medal merah) ---------- */
+/* Garis waktunya sama dengan scan.css: api menyala di 53, sayap terbentang 62-78,
+   lalu semuanya terbang keluar bersama lambang. */
+.scan-tajador .scan-cover { background: radial-gradient(circle at 50% 55%, #A82405 0, #3C0503 48%, #0D0101 100%); }
+.scan-tajador .scan-white { background: #FFB347; }
+.scan-tajador .scan-ring circle[stroke-dasharray='60 30'] { stroke: #FF8A1F; }
+
+.taja-floor, .taja-embers { pointer-events: none; }
+.taja-floor { top: auto; height: 62%; animation: tajaFloor var(--t) linear both; }
+.taja-flames { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%; animation: tajaFlicker 210ms ease-in-out infinite alternate; }
+.taja-flames-1 { animation-duration: 160ms; animation-delay: -90ms; }
+.taja-flames-2 { animation-duration: 130ms; animation-delay: -40ms; }
+
+.taja-embers span {
+  position: absolute; bottom: -12px; border-radius: 50% 0 50% 50%;
+  background: #FFD35A; box-shadow: 0 0 10px 3px rgba(255,110,20,.85); opacity: 0;
+  animation: tajaEmber calc(var(--t) * .3) ease-out both;
+  animation-delay: calc(var(--t) * (.5 + var(--wait) * .2));
+}
+
+.taja-wings { animation: tajaWings var(--t) linear both; }
+.taja-feather { animation: tajaFeather var(--t) linear both; }
+
+@keyframes tajaFloor {
+  0%, 52% { opacity: 0; transform: translateY(100%); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  66% { opacity: 1; transform: translateY(0); }
+  82% { opacity: 1; transform: translateY(0); animation-timing-function: ease-in; }
+  100% { opacity: 0; transform: translateY(35%); }
+}
+@keyframes tajaFlicker {
+  from { transform: scaleY(.86) skewX(-2.5deg); }
+  to { transform: scaleY(1.08) skewX(2.5deg); }
+}
+@keyframes tajaEmber {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-45deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), var(--rise)) rotate(130deg) scale(.3); }
+}
+@keyframes tajaWings {
+  0%, 60% { opacity: 0; transform: scale(.4); }
+  66% { opacity: 1; }
+  78% { transform: scale(1); }
+  86% { opacity: 1; transform: scale(1.04); animation-timing-function: cubic-bezier(.6,0,1,1); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+@keyframes tajaFeather {
+  0%, 62% { transform: rotate(75deg) scale(.2); animation-timing-function: cubic-bezier(.2,.9,.25,1.25); }
+  76% { transform: rotate(var(--a)) scale(var(--s)); animation-timing-function: ease-in-out; }
+  84% { transform: rotate(calc(var(--a) + 9deg)) scale(var(--s)); animation-timing-function: ease-in-out; }
+  92%, 100% { transform: rotate(calc(var(--a) - 7deg)) scale(var(--s)); }
+}

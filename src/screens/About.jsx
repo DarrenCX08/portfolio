@@ -6,7 +6,7 @@ export default function About({ fav, onFav }) {
   return (
     <main className="about">
       <section className="about-me">
-        <div className="banner banner-red"><span>ABOUT ME</span></div>
+        <div className="banner banner-green"><span>ABOUT ME</span></div>
         <div className="about-photo">
           <ImageSlot src={PROFILE.photo} alt={PROFILE.name} placeholder="Your photo" />
         </div>

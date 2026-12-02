@@ -25,25 +25,6 @@
 .project-full { font: 12px 'JetBrains Mono', monospace; color: #8C94AB; word-break: break-all; }
 
 .scanner { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.device { position: relative; width: 240px; height: 330px; transform-origin: 0 0; }
-.device > div { position: absolute; }
-.dev-top { left: 86px; top: 0; width: 68px; height: 40px; background: linear-gradient(#E0362E, #A5141B); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
-.dev-window { left: 108px; top: 8px; width: 24px; height: 14px; background: #D9E6F2; clip-path: polygon(0 30%, 50% 0, 100% 30%, 100% 100%, 0 100%); }
-.dev-knob { top: 16px; width: 22px; height: 26px; border-radius: 6px 6px 2px 2px; background: #2A2C33; }
-.dev-neck { left: 100px; top: 262px; width: 40px; height: 28px; background: #B9C0D4; border: 2px solid #4A4D55; }
-.dev-base { left: 20px; top: 282px; width: 200px; height: 42px; background: linear-gradient(#E0362E, #9A1218); clip-path: polygon(0 30%, 20% 0, 40% 40%, 50% 20%, 60% 40%, 80% 0, 100% 30%, 85% 100%, 50% 70%, 15% 100%); }
-.dev-shell { left: 10px; top: 34px; width: 220px; height: 232px; border-radius: 50% 50% 50% 50% / 48% 48% 52% 52%; background: #D8A93A; transition: box-shadow 400ms; }
-.dev-disc { left: 22px; top: 46px; width: 196px; height: 208px; border-radius: 50%; overflow: hidden; transition: transform 1300ms cubic-bezier(.5,0,.2,1); }
-.dev-disc div { position: absolute; }
-.dev-disc div:nth-child(1) { inset: 0; background: radial-gradient(circle at 40% 32%, #FF7064 0, #D11E26 48%, #7A0C12 100%); }
-.dev-disc div:nth-child(2) { inset: 0; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.12) 0 6deg, transparent 6deg 30deg), radial-gradient(circle, transparent 30%, rgba(0,0,0,.18) 31%, transparent 34%, transparent 58%, rgba(0,0,0,.18) 59%, transparent 62%); }
-.dev-disc div:nth-child(3) { left: 84px; top: 6px; width: 28px; height: 8px; border-radius: 3px; background: #F2C14E; }
-.dev-socket { width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid #8A6A1E; }
-.dev-core { left: 78px; top: 108px; width: 84px; height: 84px; border-radius: 50%; background: #3A0A0E; box-shadow: inset 0 4px 10px rgba(0,0,0,.8), 0 0 0 4px #8A6A1E; }
-.dev-beam { left: 22px; width: 196px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, transparent, #FFF3B0, transparent); box-shadow: 0 0 16px #FFE27A; pointer-events: none; }
-.token { position: absolute; z-index: 2; width: 76px; height: 76px; border-radius: 50%; cursor: grab; border: 4px solid #C9A24A; box-shadow: inset 0 0 0 6px rgba(255,255,255,.6), 0 8px 18px rgba(0,0,0,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #0B1020; transition: left 600ms cubic-bezier(.5,0,.2,1.2), top 600ms cubic-bezier(.5,0,.2,1.2), transform 1300ms cubic-bezier(.5,0,.2,1); }
-.token-num { font: 600 9px 'JetBrains Mono', monospace; }
-.token-label { font: 700 12px/1 'Chakra Petch', sans-serif; text-align: center; padding: 0 6px; }
 .scan-status { font: 600 12px 'JetBrains Mono', monospace; letter-spacing: 2px; text-align: center; max-width: 280px; }
 .scan-actions { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
 .btn { display: block; padding: 8px 14px; border-radius: 999px; text-align: center; text-decoration: none; font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: 1px; }
@@ -59,7 +40,7 @@
 /* ---------- about ---------- */
 .about { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 40px clamp(18px, 4vw, 48px) 72px; display: flex; flex-wrap: wrap; gap: 40px; }
 .about-me { flex: 1 1 300px; max-width: 400px; display: flex; flex-direction: column; gap: 16px; }
-.about-photo { width: 220px; height: 220px; border-radius: 50%; border: 5px solid #1C1E24; box-shadow: inset 0 0 0 8px #3A1E22; padding: 12px; background: #3A1E22; }
+.about-photo { width: 220px; height: 220px; border-radius: 50%; border: 5px solid #1C1E24; box-shadow: inset 0 0 0 8px #18342A; padding: 12px; background: #18342A; }
 .slot { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .slot-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(127,127,127,.08); border: 1.5px dashed rgba(238,241,248,.35); font-size: 13px; font-weight: 500; opacity: .75; }
 .about-me h2 { font: 700 40px/1 'Chakra Petch', sans-serif; }

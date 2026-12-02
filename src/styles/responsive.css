@@ -34,7 +34,7 @@
 @media (max-height: 500px) {
   .title { gap: 8px; padding: 12px 24px 36px; }
   .title-edition { font-size: 10px; }
-  .title-medals div { width: 36px; height: 36px; box-shadow: inset 0 0 0 4px rgba(255,255,255,.75); }
+  .title-medals svg { width: 40px; height: 40px; }
   .title-name h1 { font-size: clamp(32px, 11vh, 56px); }
   .title-stripes, .title-roles { margin-top: 6px; }
   .press-start { margin-top: 4px; padding: 10px 28px; }
@@ -50,6 +50,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .space *, .title-rings *, .press-start { animation: none !important; }
-  .shooting-star, .rocket-path, .wipe { display: none; }
-  .title-medals div { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+  .shooting-star, .rocket-path { display: none; }
+  .title-medals svg { animation-duration: 1ms !important; animation-delay: 0ms !important; }
 }
