@@ -29,19 +29,22 @@ button { margin: 0; padding: 0; border: 0; background: none; color: inherit; fon
 .title-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
 .title-rings > div { position: relative; flex: none; width: min(86vmin, 760px); height: min(86vmin, 760px); }
 .title-rings > div > div { position: absolute; inset: 0; border-radius: 50%; }
-.title-rings .ring-color { background: conic-gradient(#E5483D 0 25%, #F2B630 0 50%, #2FA864 0 75%, #3577D4 0); -webkit-mask: radial-gradient(circle, transparent 69%, #000 69.3%, #000 70.6%, transparent 71%); mask: radial-gradient(circle, transparent 69%, #000 69.3%, #000 70.6%, transparent 71%); animation: spin 30s linear infinite; opacity: .9; }
 .title-rings .ring-dashed { inset: 6%; border: 2px dashed #333C5A; animation: spinr 60s linear infinite; }
 .title-rings .ring-thin { inset: -8%; border: 1px solid #262E47; }
-.title-rings .ring-orbit { animation: spin 30s linear infinite; }
-.ring-orbit span { position: absolute; left: 50%; top: -1.5%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; border: 3px solid #1C1E24; }
 .title-edition { position: relative; font: 600 12px 'JetBrains Mono', monospace; letter-spacing: 6px; color: #8C94AB; text-align: center; }
 .title-medals { position: relative; display: flex; gap: 14px; }
 .title-medals svg { width: 76px; height: 76px; opacity: 0; animation: dropIn 700ms cubic-bezier(.3,1.3,.5,1) forwards; }
+.title-medals svg { border-radius: 50%; transition: filter 500ms; }
+.title-medals.is-break svg { filter: drop-shadow(0 0 7px #8E5CF0) brightness(1.12); }
 .title-name { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .title-name h1 { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 700 clamp(40px, 9vw, 124px)/0.9 'Chakra Petch', sans-serif; letter-spacing: -1px; text-align: center; }
-.title-stripes { display: flex; gap: 6px; margin-top: 14px; }
-.title-stripes span { width: 56px; height: 6px; transform: skewX(-24deg); }
-.title-roles { margin-top: 12px; font: 500 clamp(16px, 2vw, 20px) 'IBM Plex Sans', sans-serif; color: #B9C0D4; text-align: center; }
+.title-stripes { display: flex; margin-top: 4px; cursor: default; }
+.title-stripes button { padding: 10px 3px; }
+.title-stripes span { display: block; width: 48px; height: 6px; transform: skewX(-24deg); opacity: .55; transition: opacity 200ms, transform 200ms; }
+.title-stripes button:hover span { opacity: 1; }
+.title-stripes button[aria-pressed="true"] span { opacity: 1; transform: skewX(-24deg) scaleY(2); }
+.title-stripes.is-secret span { background: #8E5CF0 !important; opacity: 1; }
+.title-roles { margin-top: 2px; font: 500 clamp(16px, 2vw, 20px) 'IBM Plex Sans', sans-serif; color: #B9C0D4; text-align: center; }
 .press-start { position: relative; margin-top: 18px; display: flex; align-items: center; gap: 14px; padding: 14px 34px; border-radius: 999px; background: #F3F5FA; color: #0B1020; font: 700 18px 'Chakra Petch', sans-serif; letter-spacing: 3px; animation: blink 1.6s ease-in-out infinite, glow 1.6s ease-in-out infinite; }
 .press-start span { width: 12px; height: 12px; border-radius: 50%; background: #F2B630; }
 .title-credit { position: absolute; bottom: 20px; left: 12px; right: 12px; text-align: center; font: 12px 'JetBrains Mono', monospace; color: #8C94AB; }

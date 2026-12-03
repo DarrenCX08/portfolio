@@ -1,28 +1,26 @@
-import { COLORS, PROFILE } from '../data.js';
-import CoreMedal, { MEDALS, MedalDefs } from '../components/CoreMedal.jsx';
-
-const ORBITERS = [COLORS.red, COLORS.yellow, COLORS.green, COLORS.blue];
+import { PROFILE } from '../data.js';
+import CoreMedal, { MEDALS, MedalDefs, PUTOTYRA } from '../components/CoreMedal.jsx';
+import ElementRing, { ELEMENTS, useRingCycle } from '../components/ElementRing.jsx';
 
 export default function Title({ onStart }) {
   const [first, ...rest] = PROFILE.name.toUpperCase().split(' ');
+  const ring = useRingCycle();
+  const secret = ring.stage && ring.stage !== 'break';
+  const topMedals = ring.stage === 'invade' || ring.stage === 'berserk' ? PUTOTYRA : MEDALS;
   return (
     <div className="title" onClick={onStart}>
       <div className="title-rings" aria-hidden="true">
         <div>
-          <div className="ring-color" />
           <div className="ring-dashed" />
           <div className="ring-thin" />
-          {ORBITERS.map((color, i) => (
-            <div key={color} className="ring-orbit" style={{ animationDelay: `-${i * 7.5}s` }}>
-              <span style={{ background: color }} />
-            </div>
-          ))}
+          <ElementRing index={ring.index} stage={ring.stage} crowd={ring.crowd} />
         </div>
       </div>
 
-      <span className="title-edition">PORTFOLIO · CLIMAX EDITION</span>
-      <div className="title-medals" aria-hidden="true">
-        {MEDALS.map((medal, i) => (
+      <span className="title-edition">PORTFOLIO</span>
+      {/* Ikut jadi PuToTyra saat easter egg; hanya menyala saat retakan langka. */}
+      <div className={ring.stage === 'break' ? 'title-medals is-break' : 'title-medals'} aria-hidden="true">
+        {topMedals.map((medal, i) => (
           <svg key={medal.id} viewBox="-85 -85 170 170" style={{ animationDelay: `${250 + i * 180}ms` }}>
             <defs><MedalDefs prefix={`title-${medal.id}`} /></defs>
             <CoreMedal medal={medal} prefix={`title-${medal.id}`} />
@@ -31,7 +29,14 @@ export default function Title({ onStart }) {
       </div>
       <div className="title-name">
         <h1><span>{first}</span> <span>{rest.join(' ')}</span></h1>
-        <div className="title-stripes">{ORBITERS.map((color) => <span key={color} style={{ background: color }} />)}</div>
+        {/* Klik di sini hanya mengganti combo cincin, tidak memulai. */}
+        <div className={secret ? 'title-stripes is-secret' : 'title-stripes'} role="group" aria-label="Ring combo" onClick={(e) => e.stopPropagation()}>
+          {ELEMENTS.map(({ id, name, color }, i) => (
+            <button key={id} type="button" aria-label={name} aria-pressed={!secret && i === ring.index} title={name} onClick={() => ring.select(i)}>
+              <span style={{ background: color }} />
+            </button>
+          ))}
+        </div>
         <span className="title-roles">{PROFILE.roles}</span>
       </div>
       <button type="button" className="press-start">
