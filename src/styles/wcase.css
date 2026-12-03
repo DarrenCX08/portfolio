@@ -1,0 +1,161 @@
+/* Halaman Projects bertema Kamen Rider W: kiri Cyclone (hijau), kanan Joker (hitam),
+   dipisah garis perak, dengan memory case dan Gaia Library di bawah. */
+.wcase { --w-green: #49D68A; --w-purple: #B392FF; position: relative; z-index: 1; display: flex; flex-direction: column; height: calc(100vh - 102px); min-height: 520px; }
+.wcase-split { position: relative; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr 10px 1fr; }
+.wcase-half { position: relative; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 22px clamp(18px, 3.5vw, 56px) 24px; }
+.wcase-side { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: 4px; }
+
+/* ---------- Cyclone: berkas kasus ---------- */
+.wcase-cyclone {
+  background:
+    repeating-linear-gradient(-24deg, transparent 0 26px, rgba(73,214,138,.05) 26px 28px),
+    linear-gradient(135deg, rgba(47,168,100,.26), rgba(47,168,100,.05) 65%),
+    #0B1A15;
+}
+.wcase-cyclone .wcase-side { color: var(--w-green); }
+.wcase-file { margin: auto 0; display: flex; flex-direction: column; gap: 12px; max-width: 580px; }
+.wcase-stamp { align-self: flex-start; display: flex; gap: 6px; padding: 4px 12px; border: 2px solid var(--w-green); color: var(--w-green); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 2px; transform: rotate(-2deg); }
+.wcase-stamp span + span { opacity: .6; }
+.wcase-file h2 { font: 700 clamp(30px, min(4.2vw, 6.6vh), 58px)/0.95 'Chakra Petch', sans-serif; letter-spacing: -1px; overflow-wrap: anywhere; }
+.wcase-file p { font-size: clamp(14px, 2.3vh, 17px); line-height: 1.5; color: #C4CCDC; text-wrap: pretty; }
+.wcase-evidence { position: relative; align-self: flex-start; display: block; width: min(100%, 250px); margin-top: 10px; padding: 8px 8px 4px; background: #F3F5FA; text-decoration: none; transform: rotate(1.5deg); box-shadow: 0 10px 24px rgba(0,0,0,.45); transition: transform 150ms; }
+.wcase-evidence:hover, .wcase-evidence:focus-visible { transform: rotate(0) translateY(-2px); }
+.wcase-evidence img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.wcase-evidence > span:last-child { display: block; padding: 5px 2px 2px; font: 11px 'JetBrains Mono', monospace; color: #3A4258; }
+.wcase-evidence-tag { position: absolute; top: -11px; left: 50%; padding: 2px 14px; background: rgba(242,182,48,.92); color: #1C1E24; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 2px; transform: translateX(-50%) rotate(-3deg); }
+
+/* ---------- garis perak tengah ---------- */
+.wcase-seam { background: linear-gradient(90deg, #5A6378, #F3F5FA 45%, #F3F5FA 55%, #5A6378); box-shadow: 0 0 18px rgba(243,245,250,.15); }
+.wcase[data-spin="scanning"] .wcase-seam { animation: seamDrive calc(var(--scan-ms) / 3) ease-in-out 3; }
+.wcase[data-spin="done"] .wcase-seam { box-shadow: 0 0 22px var(--case); }
+
+/* ---------- Joker: Double Driver ---------- */
+.wcase-joker {
+  background:
+    radial-gradient(circle at 60% 38%, rgba(142,92,240,.2), transparent 58%),
+    repeating-linear-gradient(24deg, transparent 0 26px, rgba(142,92,240,.05) 26px 28px),
+    #08080E;
+}
+.wcase-joker .wcase-side { color: var(--w-purple); text-align: right; }
+.wcase-driver { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.dd { display: block; width: clamp(280px, min(40vw, 56vh), 540px); height: auto; overflow: visible; position: relative; z-index: 4; }
+
+/* Engsel tepat di sudut bawah-dalam tiap slot (titik SVG 213,262 dan 297,262; sudah diukur dengan getCTM).
+   Slot terbuka cepat (snap) seperti di Flash, dengan dua bayangan pucat yang tertinggal. */
+#dd-left-slot, #dd-right-slot, .dd .ghost { transform-box: view-box; }
+#dd-left-slot, #dd-right-slot { transition: transform 300ms cubic-bezier(.2,1.6,.4,1); }
+#dd-left-slot, .dd .ghost-l { transform-origin: 213px 262px; }
+#dd-right-slot, .dd .ghost-r { transform-origin: 297px 262px; }
+.dd[data-open] #dd-left-slot { transform: rotate(-42deg); }
+.dd[data-open] #dd-right-slot { transform: rotate(42deg); }
+.dd .ghost { opacity: 0; pointer-events: none; filter: brightness(1.9) saturate(.35); }
+.dd[data-open] .ghost-l { animation: ddGhostL 380ms ease-out both; }
+.dd[data-open] .ghost-r { animation: ddGhostR 380ms ease-out both; }
+.dd[data-open] .ghost.lag { animation-delay: 70ms; }
+
+/* Memory kanan (peran) jatuh masuk duluan; memory kiri (project) muncul berkedip sesudahnya. */
+.dd .mem { transform: translateY(-170px); opacity: 0; transition: transform 420ms cubic-bezier(.3,1.25,.5,1), opacity 160ms; }
+.dd[data-loaded] .mem { transform: none; opacity: 1; }
+.dd .mem-l { transform: none; transition: opacity 160ms; }
+.dd[data-loaded] .mem-l { animation: ddMaterialize 560ms 420ms both; }
+
+/* Layar prisma menyala saat terbuka. */
+#dd-prism-lit, #dd-prism-circuit-lit { opacity: 0; transition: opacity 360ms; }
+.dd[data-open] #dd-prism-lit { opacity: .7; }
+.dd[data-open] #dd-prism-circuit-lit { opacity: 1; }
+
+/* Maximum Drive: memory, turbin, dan layar berdenyut 3x; turbin berputar. */
+.dd[data-drive] .mem-glow { animation: ddMemPulse calc(var(--scan-ms) / 3) ease-in-out 3; }
+.dd[data-drive] #dd-turbine { animation: ddHubPulse calc(var(--scan-ms) / 3) ease-in-out 3; }
+.dd[data-drive] #dd-prism-lit { animation: ddPrismPulse calc(var(--scan-ms) / 3) ease-in-out 3; }
+.dd[data-drive] #dd-turbine-spin { animation: ddSpin calc(var(--scan-ms) / 3) linear 3; transform-box: fill-box; transform-origin: center; }
+#dd-burst circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.dd[data-drive] #dd-burst circle { animation: ddBurst calc(var(--scan-ms) / 3) ease-out 3; }
+
+/* Panggilan nama besar di atas tiap slot. */
+.dd-call { opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.dd-call-l { animation: ddCall 1700ms both; }
+.dd-call-r { animation: ddCall 1700ms 450ms both; }
+
+/* Latar transformasi di atas kedua sisi (teks berkas kasus tertutup sebentar, seperti di Flash). */
+.wcase-henshin { position: absolute; inset: 0; z-index: 3; pointer-events: none; animation: ddHenshinFade 2600ms both; }
+.wcase-henshin .half { position: absolute; top: 0; bottom: 0; width: 50%; clip-path: inset(0 0 100% 0); animation: ddWipe 360ms 220ms cubic-bezier(.4,0,.2,1) both; }
+.wcase-henshin .left { left: 0; background:
+    repeating-linear-gradient(-32deg, transparent 0 74px, rgba(255,255,255,.8) 74px 78px),
+    linear-gradient(160deg, #fff, var(--hl) 85%); }
+.wcase-henshin .right { right: 0; background:
+    repeating-linear-gradient(32deg, transparent 0 74px, rgba(255,255,255,.8) 74px 78px),
+    linear-gradient(200deg, #fff, var(--hr) 75%, #6b6e7c); }
+.wcase-henshin .bar { position: absolute; top: 0; bottom: 0; left: calc(50% - 14px); width: 28px; transform: scaleY(0); transform-origin: top; animation: ddBarDrop 320ms cubic-bezier(.5,0,.3,1) both;
+  background: linear-gradient(90deg, #5d6370, #ffffff 30%, #9aa1ae 50%, #ffffff 70%, #5d6370); box-shadow: 0 0 24px rgba(255,255,255,.6); }
+.wcase-driver { position: relative; z-index: 4; }
+.wcase-status { min-height: 1.4em; font: 600 12px 'JetBrains Mono', monospace; letter-spacing: 2px; text-align: center; color: #8C94AB; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+.wcase-status[data-hot] { color: #F2B630; }
+.wcase-actions { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 210px; }
+.wcase-stack { display: flex; flex-direction: column; gap: 8px; }
+.wcase-stack > span { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: 3px; color: #8C94AB; }
+.wcase-stack div { display: flex; flex-wrap: wrap; gap: 6px; }
+.wcase-stack div span { padding: 4px 10px; border-radius: 4px; background: #15121F; border: 1px solid #2E2747; border-left: 3px solid #8E5CF0; font: 500 12px 'JetBrains Mono', monospace; }
+
+/* ---------- memory case & Gaia Library ---------- */
+.wcase-bottom { position: relative; flex: none; background: #0E1222; border-top: 1px solid #262E47; }
+.memory-case { display: flex; align-items: center; gap: 16px; padding: 10px clamp(16px, 3vw, 40px); }
+.memory-case-row { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; gap: clamp(4px, 1.2vw, 16px); padding: 14px 10px 6px; overflow-x: auto; border-radius: 12px; background: #06080E; box-shadow: inset 0 4px 14px rgba(0,0,0,.7); }
+.memory-btn { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 68px; transition: opacity 200ms; }
+.memory-btn svg { width: 24px; height: 79px; transition: transform 250ms cubic-bezier(.3,1.4,.5,1), opacity 200ms, filter 250ms; }
+.memory-btn > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 10px 'JetBrains Mono', monospace; color: #8C94AB; }
+.memory-btn:hover:not(:disabled) svg { transform: translateY(-4px); }
+.memory-btn[aria-current="true"] svg { transform: translateY(-8px); filter: drop-shadow(0 0 7px var(--mem)); }
+.memory-btn[aria-current="true"] > span { color: #F3F5FA; }
+.memory-btn[data-out] svg { opacity: .12; filter: none; transform: none; }
+.memory-btn:disabled { opacity: .2; cursor: default; }
+.memory-case-library { flex: none; padding: 9px 16px; border-radius: 999px; background: #F3F5FA; color: #0B1020; font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 1px; }
+.memory-case-library:hover, .memory-case-library[aria-expanded="true"] { background: #2FA864; color: #fff; }
+
+.gaia-library { position: absolute; left: 0; right: 0; bottom: 100%; z-index: 2; display: flex; flex-direction: column; gap: 10px; padding: 14px clamp(16px, 3vw, 40px); background: #F3F5FA; color: #1C1E24; box-shadow: 0 -14px 30px rgba(0,0,0,.45); animation: libraryIn 220ms ease-out; }
+.gaia-library-head { display: flex; justify-content: space-between; gap: 12px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: 3px; color: #5A6584; }
+.gaia-library-books { display: flex; flex-wrap: wrap; gap: 6px; }
+.gaia-library-books button { padding: 5px 12px 5px 14px; border: 1px solid #C9D1E0; border-radius: 3px; background: #fff; box-shadow: inset 4px 0 0 #8C94AB; font: 600 13px 'Chakra Petch', sans-serif; color: #1C1E24; }
+.gaia-library-books button:hover { border-color: #1C1E24; }
+.gaia-library-books button[aria-pressed="true"] { background: #1C1E24; border-color: #1C1E24; box-shadow: inset 4px 0 0 #2FA864; color: #fff; }
+.gaia-library-books button:focus-visible { outline-color: #3577D4; }
+
+@keyframes seamDrive { 0%, 100% { box-shadow: 0 0 18px rgba(243,245,250,.15); } 50% { box-shadow: 0 0 40px var(--case), 0 0 80px var(--case); } }
+@keyframes ddBurst { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(2.8); } }
+@keyframes ddGhostL { 0% { transform: rotate(0); opacity: .55; } 100% { transform: rotate(-42deg); opacity: 0; } }
+@keyframes ddGhostR { 0% { transform: rotate(0); opacity: .55; } 100% { transform: rotate(42deg); opacity: 0; } }
+@keyframes ddMaterialize { 0% { opacity: 0; transform: translateY(-10px); filter: brightness(3); } 25% { opacity: .7; } 40% { opacity: .15; } 60% { opacity: .9; } 72% { opacity: .4; } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes ddMemPulse { 0%, 100% { opacity: .5; } 50% { opacity: .95; filter: brightness(1.5); } }
+@keyframes ddHubPulse { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 10px var(--case)) drop-shadow(0 0 18px #9A5CFF); } }
+@keyframes ddPrismPulse { 0%, 100% { opacity: .7; } 50% { opacity: .95; filter: brightness(1.4); } }
+@keyframes ddSpin { to { transform: rotate(360deg); } }
+@keyframes ddCall { 0% { opacity: 0; transform: scale(.55); } 14% { opacity: 1; transform: scale(1.1); } 24% { transform: scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: scale(1.04); } }
+@keyframes ddHenshinFade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ddBarDrop { to { transform: scaleY(1); } }
+@keyframes ddWipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes libraryIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Batas ini harus sama dengan COMPACT_WIDTH di hooks/useViewport.js. */
+@media (max-width: 859.98px) {
+  .wcase { height: auto; min-height: calc(100vh - 102px); }
+  .wcase-split { flex: 1 0 auto; grid-template-columns: 1fr; grid-template-rows: auto 8px auto; }
+  .wcase-seam { background: linear-gradient(180deg, #5A6378, #F3F5FA 45%, #F3F5FA 55%, #5A6378); }
+  .wcase-half { overflow: visible; padding: 20px 18px 28px; }
+  .wcase-joker .wcase-side { text-align: left; }
+  .dd { width: min(94vw, 460px); }
+  .wcase-bottom { order: -1; border-top: 0; border-bottom: 1px solid #262E47; }
+  .memory-case { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px; }
+  .memory-case-row { justify-content: flex-start; }
+  .memory-btn { width: 58px; }
+  .memory-case-library { align-self: center; }
+  .gaia-library { position: static; box-shadow: none; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .wcase { min-height: calc(100vh - 61px); }
+  @media (min-width: 860px) { .wcase { height: calc(100vh - 61px); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcase *, .wcase *::before { animation: none !important; transition: none !important; }
+}

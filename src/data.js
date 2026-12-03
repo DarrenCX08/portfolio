@@ -38,7 +38,7 @@ export const ARCHIVE_EXTRA = [];
 
 export const MENU = [
   { key: 'about', label: 'About', c: 'green', path: '/about', title: 'About me', desc: 'Who I am, plus the games, shows and things I love.', items: ['Bio', 'Favorite games', 'Favorite shows', 'Anime', 'Music'] },
-  { key: 'projects', label: 'Projects', c: 'red', path: '/projects', title: 'Projects', desc: 'Every repo I have committed to, one medal each.', items: ['FOTOIN', 'Lumina', 'Handwriting', 'IndoSentiment', 'GSLC', 'Anima Resona', 'CivicEye'] },
+  { key: 'projects', label: 'Projects', c: 'red', path: '/projects', title: 'Projects', desc: 'Every repo I have committed to, filed as a case with its own Gaia Memory.', items: ['FOTOIN', 'Lumina', 'Handwriting', 'IndoSentiment', 'GSLC', 'Anima Resona', 'CivicEye'] },
   { key: 'stack', label: 'Stack', c: 'yellow', path: '/stack', title: 'Stack & Skills', desc: 'Languages, frameworks and tools, grouped by path.', items: ['Python', 'PyTorch', 'Hugging Face', 'React', 'Flutter', 'Firebase'] },
   { key: 'archives', label: 'Archives', c: 'grey', path: '/archives', title: 'Archives', desc: 'Everything on GitHub, including coursework and experiments.', items: [`${PROJECTS.length + ARCHIVE_EXTRA.length} repositories`, 'Owner + contributor'] },
   { key: 'contact', label: 'Contact', c: 'blue', path: '/contact', title: 'Contact', desc: "Let's build something together.", items: ['GitHub', 'Email', 'LinkedIn', 'CV'] },
@@ -151,3 +151,7 @@ export const CONTACTS = [
 ];
 
 export const shortName = (p) => p.short.replace('­', '');
+
+// Gaia Library di halaman Projects: kata kunci = semua isi `stack`, urut abjad.
+export const LIBRARY = [...new Set(PROJECTS.flatMap((p) => p.stack))].sort((a, b) => a.localeCompare(b));
+export const inLibrary = (project, keyword) => !keyword || project.stack.includes(keyword);

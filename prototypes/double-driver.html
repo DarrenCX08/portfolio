@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Double Driver Prototype</title>
+<style>
+  :root {
+    --bg: #08080e;
+    --ink: #f3f5fa;
+    --muted: #8c94ab;
+    --hot: #f2b630;
+    --coral: #e5483d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px;
+    background:
+      radial-gradient(circle at 50% 38%, rgba(142,92,240,.18), transparent 60%),
+      repeating-linear-gradient(24deg, transparent 0 26px, rgba(142,92,240,.045) 26px 28px),
+      var(--bg);
+  }
+  .label { font: 600 11px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 4px; color: #b392ff; }
+
+  /* ---------- driver ---------- */
+  #driver { display: block; width: min(94vw, 720px); height: auto; overflow: visible; }
+
+  /* Engsel tepat di sudut bawah-dalam tiap slot (dekat turbin), titik SVG (213,262) dan (297,262).
+     Sudah diukur dengan getCTM: titik engsel tidak bergeser saat slot berputar. 0° tegak, ±42° terbuka. */
+  /* Seperti di Flash: slot terbuka sangat cepat (snap) dengan jejak bayangan pucat. */
+  #left-slot, #right-slot, .ghost { transform-box: view-box; }
+  #left-slot, #right-slot { transition: transform 300ms cubic-bezier(.2,1.6,.4,1); }
+  #left-slot, .ghost-l { transform-origin: 213px 262px; }
+  #right-slot, .ghost-r { transform-origin: 297px 262px; }
+  .is-open #left-slot { transform: rotate(-42deg); }
+  .is-open #right-slot { transform: rotate(42deg); }
+  .ghost { opacity: 0; pointer-events: none; filter: brightness(1.9) saturate(.35); }
+  .is-open .ghost-l { animation: ghostL 380ms ease-out both; }
+  .is-open .ghost-r { animation: ghostR 380ms ease-out both; }
+  .is-open .ghost.lag { animation-delay: 70ms; }
+  @keyframes ghostL { 0% { transform: rotate(0); opacity: .55; } 100% { transform: rotate(-42deg); opacity: 0; } }
+  @keyframes ghostR { 0% { transform: rotate(0); opacity: .55; } 100% { transform: rotate(42deg); opacity: 0; } }
+
+  /* Memory meluncur turun ke slot. */
+  /* Memory kanan (Joker) jatuh masuk duluan; memory kiri muncul berkedip ("dikirim") sesudahnya. */
+  .mem { transform: translateY(-170px); opacity: 0; transition: transform 420ms cubic-bezier(.3,1.25,.5,1), opacity 160ms; }
+  .is-loaded .mem { transform: none; opacity: 1; }
+  #mem-left-holder { transform: none; transition: opacity 160ms; }
+  .is-loaded #mem-left-holder { animation: materialize 560ms 420ms both; }
+  @keyframes materialize {
+    0% { opacity: 0; transform: translateY(-10px); filter: brightness(3); }
+    25% { opacity: .7; } 40% { opacity: .15; } 60% { opacity: .9; } 72% { opacity: .4; }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+
+  /* Panggilan nama besar di atas tiap slot ("FOTOIN! CONTRIBUTOR!"). */
+  .call { opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+  .is-calling #call-l { animation: callIn 1700ms both; }
+  .is-calling #call-r { animation: callIn 1700ms 450ms both; }
+  @keyframes callIn {
+    0% { opacity: 0; transform: scale(.55); }
+    14% { opacity: 1; transform: scale(1.1); }
+    24% { transform: scale(1); }
+    78% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.04); }
+  }
+
+  /* Latar transformasi: batang krom turun di tengah, layar terbelah dua warna dengan garis chevron. */
+  #henshin { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; }
+  #henshin .half { position: absolute; top: 0; bottom: 0; width: 50%; clip-path: inset(0 0 100% 0); }
+  #henshin .left { left: 0; background:
+      repeating-linear-gradient(-32deg, transparent 0 74px, rgba(255,255,255,.85) 74px 78px),
+      linear-gradient(160deg, #ffb3bb, #ff5a6c 70%, #d61d36); }
+  #henshin .right { right: 0; background:
+      repeating-linear-gradient(32deg, transparent 0 74px, rgba(255,255,255,.85) 74px 78px),
+      linear-gradient(200deg, #e2d6ff, #a27cff 60%, #6b6e7c); }
+  #henshin .bar { position: absolute; top: 0; bottom: 0; left: calc(50% - 14px); width: 28px; transform: scaleY(0); transform-origin: top;
+    background: linear-gradient(90deg, #5d6370, #ffffff 30%, #9aa1ae 50%, #ffffff 70%, #5d6370); box-shadow: 0 0 24px rgba(255,255,255,.6); }
+  .is-henshin #henshin { animation: henshinFade 2600ms both; }
+  .is-henshin #henshin .bar { animation: barDrop 320ms cubic-bezier(.5,0,.3,1) both; }
+  .is-henshin #henshin .half { animation: wipe 360ms 220ms cubic-bezier(.4,0,.2,1) both; }
+  @keyframes henshinFade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes barDrop { to { transform: scaleY(1); } }
+  @keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+  .label, #driver, #status, #actions { position: relative; z-index: 1; }
+  .is-henshin #status, .is-henshin #status.hot, .is-henshin .label { color: #0b1020; text-shadow: 0 0 8px #fff; }
+
+  /* Layar prisma menyala saat terbuka. */
+  #prism-lit, #prism-circuit-lit { opacity: 0; transition: opacity 360ms; }
+  .is-open #prism-lit { opacity: .88; }
+  .is-open #prism-circuit-lit { opacity: 1; }
+
+  /* Maximum Drive. */
+  .is-drive .mem-glow { animation: memPulse 600ms ease-in-out 3; }
+  .is-drive #turbine { animation: hubPulse 600ms ease-in-out 3; }
+  .is-drive #prism-lit { animation: prismPulse 600ms ease-in-out 3; }
+  .is-drive #turbine-spin { animation: spin 600ms linear 3; transform-box: fill-box; transform-origin: center; }
+  .is-drive #burst circle { animation: burst 600ms ease-out 3; }
+  #burst circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  @keyframes memPulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; filter: brightness(1.8); } }
+  @keyframes hubPulse { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 10px #ff4a63) drop-shadow(0 0 18px #8e5cf0); } }
+  @keyframes prismPulse { 0%, 100% { opacity: .88; } 50% { opacity: 1; filter: brightness(1.6); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes burst { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(2.8); } }
+
+  /* ---------- UI ---------- */
+  #status { min-height: 1.4em; font: 600 13px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 2px; color: var(--muted); text-align: center; }
+  #status.hot { color: var(--hot); }
+  #actions { display: flex; flex-direction: column; gap: 8px; width: 230px; }
+  #actions button {
+    padding: 11px 16px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+    font: 700 14px 'Chakra Petch', 'Segoe UI', sans-serif; letter-spacing: 1.5px; transition: background 150ms, transform 150ms;
+  }
+  #actions button:hover { transform: translateY(-1px); }
+  #actions button:disabled { opacity: .5; cursor: progress; transform: none; }
+  .btn-white { background: #f3f5fa; color: #0b1020; }
+  .btn-white:hover { background: var(--hot); }
+  .btn-coral { background: var(--coral); color: #fff; letter-spacing: 2px; }
+  .btn-coral:hover { background: var(--hot); color: #0b1020; }
+  .btn-outline { background: transparent; color: var(--muted); border-color: #333c5a !important; font: 600 12px 'JetBrains Mono', ui-monospace, monospace !important; padding: 7px 16px !important; }
+  :focus-visible { outline: 2px solid #36d6f2; outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div id="henshin" aria-hidden="true"><div class="half left"></div><div class="half right"></div><div class="bar"></div></div>
+  <span class="label">JOKER · THE TOOLS</span>
+
+  <svg id="driver" viewBox="-70 -30 650 440" role="img" aria-label="Double Driver">
+    <defs>
+      <linearGradient id="g-red" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff5d66" />
+        <stop offset=".35" stop-color="#e3192f" />
+        <stop offset=".75" stop-color="#b10d1e" />
+        <stop offset="1" stop-color="#76050f" />
+      </linearGradient>
+      <linearGradient id="g-red-rail" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8a0712" />
+        <stop offset=".3" stop-color="#ff6a72" />
+        <stop offset=".55" stop-color="#d5172c" />
+        <stop offset="1" stop-color="#8a0712" />
+      </linearGradient>
+      <linearGradient id="g-red-cyl" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7d0611" />
+        <stop offset=".28" stop-color="#ff7880" />
+        <stop offset=".45" stop-color="#e01d31" />
+        <stop offset="1" stop-color="#860814" />
+      </linearGradient>
+      <linearGradient id="g-silver" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset=".4" stop-color="#d4d8e0" />
+        <stop offset=".75" stop-color="#a3a9b6" />
+        <stop offset="1" stop-color="#727988" />
+      </linearGradient>
+      <linearGradient id="g-silver-dk" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c6cbd4" />
+        <stop offset="1" stop-color="#6a7180" />
+      </linearGradient>
+      <linearGradient id="g-collar-silver" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7a808d" />
+        <stop offset=".3" stop-color="#ffffff" />
+        <stop offset=".6" stop-color="#c3c8d1" />
+        <stop offset="1" stop-color="#6d7381" />
+      </linearGradient>
+      <linearGradient id="g-collar-gold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#9c6a10" />
+        <stop offset=".3" stop-color="#fff0a8" />
+        <stop offset=".6" stop-color="#e8b53a" />
+        <stop offset="1" stop-color="#94620c" />
+      </linearGradient>
+      <radialGradient id="g-hub" cx=".38" cy=".32" r=".75">
+        <stop offset="0" stop-color="#4a4d56" />
+        <stop offset=".55" stop-color="#1a1b20" />
+        <stop offset="1" stop-color="#050507" />
+      </radialGradient>
+      <linearGradient id="g-strap" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f6f7fa" />
+        <stop offset=".65" stop-color="#d6dae2" />
+        <stop offset="1" stop-color="#a3a9b5" />
+      </linearGradient>
+      <linearGradient id="g-prism" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e4e8ef" stop-opacity=".9" />
+        <stop offset=".5" stop-color="#a9b1bf" stop-opacity=".75" />
+        <stop offset="1" stop-color="#7c8494" stop-opacity=".85" />
+      </linearGradient>
+      <linearGradient id="g-prism-lit" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ff2f4a" />
+        <stop offset=".46" stop-color="#ff5470" />
+        <stop offset=".54" stop-color="#a45cff" />
+        <stop offset="1" stop-color="#6a2cf0" />
+      </linearGradient>
+      <filter id="f-soft-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
+    </defs>
+
+    <!-- ===== tali sabuk + ujung hitam ===== -->
+    <g id="strap">
+      <rect x="-70" y="150" width="650" height="104" fill="url(#g-strap)" stroke="#7e8492" />
+      <path d="M-70 160 H580 M-70 244 H580" stroke="#a3a9b5" />
+      <g fill="#9aa0ad">
+        <rect x="-44" y="172" width="16" height="10" rx="2" /><rect x="-44" y="192" width="16" height="10" rx="2" /><rect x="-44" y="222" width="16" height="10" rx="2" />
+        <rect x="526" y="172" width="16" height="10" rx="2" /><rect x="526" y="192" width="16" height="10" rx="2" /><rect x="526" y="222" width="16" height="10" rx="2" />
+      </g>
+    </g>
+    <g id="body-back">
+      <path d="M4 128 H40 V322 H4 Q-2 322 -2 316 V134 Q-2 128 4 128 Z" fill="#202228" stroke="#383b44" />
+      <path d="M506 128 H470 V322 H506 Q512 322 512 316 V134 Q512 128 506 128 Z" fill="#202228" stroke="#383b44" />
+      <path d="M6 150 H34 M6 300 H34 M476 150 H504 M476 300 H504" stroke="#383b44" stroke-width="3" />
+      <rect x="30" y="96" width="450" height="248" rx="20" fill="#15161b" stroke="#2a2c33" stroke-width="1.5" />
+      <rect x="222" y="64" width="66" height="34" rx="6" fill="#1d1f25" stroke="#33363e" />
+      <circle cx="234" cy="80" r="5" fill="#0d0e12" stroke="#44474f" /><circle cx="276" cy="80" r="5" fill="#0d0e12" stroke="#44474f" />
+    </g>
+
+    <!-- ===== sayap perak kiri/kanan (diam) ===== -->
+    <g id="wing-l" class="wing">
+      <path d="M44 118 L104 72 H152 V322 L122 346 H78 L50 318 L40 242 Z" fill="url(#g-silver)" stroke="#3a3e48" stroke-width="1.6" />
+      <path d="M52 124 L106 84 H146" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" />
+      <path d="M60 134 L108 98 H142 V216 L98 232 L62 224 Z" fill="url(#g-silver-dk)" stroke="#4a4f5b" />
+      <path d="M72 142 L110 114 H132 V198 L98 208 L74 202 Z" fill="#202228" stroke="#121317" />
+      <path d="M80 152 L110 130 H124 M80 168 H124 M80 184 H124" stroke="#33363e" stroke-width="2" />
+      <path d="M64 232 C82 204 118 192 150 172" fill="none" stroke="#2a2d35" stroke-width="7" stroke-linecap="round" />
+      <path d="M64 232 C82 204 118 192 150 172" fill="none" stroke="#f2f4f8" stroke-width="4" stroke-linecap="round" />
+      <path d="M112 300 L128 316 M118 290 L136 306 M124 280 L142 296" stroke="#1d1f25" stroke-width="5" stroke-linecap="round" />
+      <g fill="#c9ced8" stroke="#4a4f5b"><circle cx="60" cy="140" r="3.4" /><circle cx="144" cy="90" r="3.4" /><circle cx="56" cy="302" r="3.4" /><circle cx="144" cy="314" r="3.4" /></g>
+      <g id="hub-l">
+        <circle cx="86" cy="292" r="25" fill="url(#g-hub)" stroke="#2c2e35" stroke-width="2" />
+        <circle cx="86" cy="292" r="16" fill="none" stroke="#3d4048" stroke-width="3" />
+        <circle cx="86" cy="292" r="6.5" fill="#0b0c0f" />
+        <ellipse cx="79" cy="283" rx="7" ry="4" fill="#fff" fill-opacity=".22" transform="rotate(-30 79 283)" />
+      </g>
+    </g>
+    <use href="#wing-l" transform="translate(510 0) scale(-1 1)" />
+
+    <g id="burst"><circle cx="255" cy="200" r="60" fill="none" stroke="#ff5470" stroke-width="3" /><circle cx="255" cy="200" r="60" fill="none" stroke="#a45cff" stroke-width="2" style="animation-delay:120ms" /></g>
+
+    <!-- ===== slot kiri (berputar) ===== -->
+    <g class="ghost ghost-l"><use href="#left-slot-art" /></g>
+    <g class="ghost ghost-l lag"><use href="#left-slot-art" /></g>
+    <g class="ghost ghost-r"><use href="#right-slot-art" /></g>
+    <g class="ghost ghost-r lag"><use href="#right-slot-art" /></g>
+
+    <g id="left-slot"><g id="left-slot-art">
+      <rect x="152" y="90" width="53" height="70" fill="#0b0c10" />
+      <g class="mem" id="mem-left-holder"></g>
+      <g class="slot-frame">
+        <!-- pelat sambung bagian dalam: tersembunyi di balik blok tengah saat tertutup,
+             dan saat terbuka mengisi celah V antara slot dan blok tengah (bentuk X menyatu) -->
+        <path d="M206 108 L254 138 V196 L238 228 L196 186 V170 L206 160 Z" fill="url(#g-red)" stroke="#3a0408" stroke-width="1.8" />
+        <path d="M212 132 L256 159 M212 146 L256 173 M212 160 L256 187" stroke="#7a0610" stroke-width="2" stroke-linecap="round" />
+        <circle cx="236" cy="186" r="3.6" fill="#7a0610" stroke="#ff8a8f" stroke-opacity=".4" />
+        <path fill-rule="evenodd" fill="url(#g-red)" stroke="#3a0408" stroke-width="2"
+          d="M124 4 H144 L152 12 V60 H205 Q213 60 213 68 V254 Q213 262 205 262 H128 Q120 262 120 254 V8 Q120 4 124 4 Z M152 90 H205 V160 H152 Z" />
+        <rect x="120" y="30" width="30" height="226" rx="4" fill="url(#g-red-rail)" opacity=".85" />
+        <path d="M127 44 V248 M141 44 V248" stroke="#7a0610" stroke-width="1.6" />
+        <path d="M124 8 V252" stroke="#ff9aa0" stroke-opacity=".5" stroke-width="1.4" />
+        <rect x="121" y="5" width="27" height="24" rx="3" fill="url(#g-red-rail)" stroke="#3a0408" stroke-width="1.4" />
+        <rect x="127" y="11" width="15" height="12" rx="2" fill="none" stroke="#7a0610" stroke-width="1.4" />
+        <circle cx="134.5" cy="17" r="3.4" fill="#ffb0b4" stroke="#7a0610" />
+        <path d="M152 164 H205" stroke="#7a0610" stroke-width="2" />
+        <rect x="150" y="64" width="58" height="26" rx="7" fill="url(#g-collar-silver)" stroke="#3a3e48" stroke-width="1.4" />
+        <path d="M160 66 V88 M170 66 V88 M190 66 V88 M200 66 V88" stroke="#000" stroke-opacity=".18" stroke-width="1.4" />
+        <rect x="158" y="170" width="44" height="84" rx="15" fill="url(#g-red-cyl)" stroke="#3a0408" stroke-width="1.6" />
+        <path d="M159 188 H201 M159 198 H201" stroke="#7a0610" stroke-width="2.2" />
+        <circle cx="180" cy="236" r="10" fill="#b30f1d" stroke="#3a0408" stroke-width="1.6" />
+        <circle cx="180" cy="236" r="5" fill="#ff4d5a" />
+        <circle cx="177" cy="233" r="2.2" fill="#fff" fill-opacity=".85" />
+        <path d="M203 176 C218 192 216 216 205 232" fill="none" stroke="#101115" stroke-width="3" stroke-linecap="round" />
+        <g fill="#7a0610"><circle cx="209" cy="74" r="2.6" /><circle cx="209" cy="250" r="2.6" /></g>
+      </g>
+    </g></g>
+
+    <!-- ===== slot kanan (bingkai dicerminkan, memory tidak) ===== -->
+    <g id="right-slot"><g id="right-slot-art">
+      <rect x="305" y="90" width="53" height="70" fill="#0b0c10" />
+      <g class="mem" id="mem-right-holder"></g>
+      <g class="slot-frame" transform="translate(510 0) scale(-1 1)">
+        <!-- pelat sambung bagian dalam: tersembunyi di balik blok tengah saat tertutup,
+             dan saat terbuka mengisi celah V antara slot dan blok tengah (bentuk X menyatu) -->
+        <path d="M206 108 L254 138 V196 L238 228 L196 186 V170 L206 160 Z" fill="url(#g-red)" stroke="#3a0408" stroke-width="1.8" />
+        <path d="M212 132 L256 159 M212 146 L256 173 M212 160 L256 187" stroke="#7a0610" stroke-width="2" stroke-linecap="round" />
+        <circle cx="236" cy="186" r="3.6" fill="#7a0610" stroke="#ff8a8f" stroke-opacity=".4" />
+        <path fill-rule="evenodd" fill="url(#g-red)" stroke="#3a0408" stroke-width="2"
+          d="M124 4 H144 L152 12 V60 H205 Q213 60 213 68 V254 Q213 262 205 262 H128 Q120 262 120 254 V8 Q120 4 124 4 Z M152 90 H205 V160 H152 Z" />
+        <rect x="120" y="30" width="30" height="226" rx="4" fill="url(#g-red-rail)" opacity=".85" />
+        <path d="M127 44 V248 M141 44 V248" stroke="#7a0610" stroke-width="1.6" />
+        <path d="M124 8 V252" stroke="#ff9aa0" stroke-opacity=".5" stroke-width="1.4" />
+        <rect x="121" y="5" width="27" height="24" rx="3" fill="url(#g-red-rail)" stroke="#3a0408" stroke-width="1.4" />
+        <rect x="127" y="11" width="15" height="12" rx="2" fill="none" stroke="#7a0610" stroke-width="1.4" />
+        <circle cx="134.5" cy="17" r="3.4" fill="#ffb0b4" stroke="#7a0610" />
+        <path d="M152 164 H205" stroke="#7a0610" stroke-width="2" />
+        <rect x="150" y="64" width="58" height="26" rx="7" fill="url(#g-collar-gold)" stroke="#5a420c" stroke-width="1.4" />
+        <path d="M160 66 V88 M170 66 V88 M190 66 V88 M200 66 V88" stroke="#000" stroke-opacity=".18" stroke-width="1.4" />
+        <rect x="158" y="170" width="44" height="84" rx="15" fill="url(#g-red-cyl)" stroke="#3a0408" stroke-width="1.6" />
+        <path d="M159 188 H201 M159 198 H201" stroke="#7a0610" stroke-width="2.2" />
+        <circle cx="180" cy="236" r="10" fill="#b30f1d" stroke="#3a0408" stroke-width="1.6" />
+        <circle cx="180" cy="236" r="5" fill="#ff4d5a" />
+        <circle cx="183" cy="233" r="2.2" fill="#fff" fill-opacity=".85" />
+        <path d="M203 176 C218 192 216 216 205 232" fill="none" stroke="#101115" stroke-width="3" stroke-linecap="round" />
+        <g fill="#7a0610"><circle cx="209" cy="74" r="2.6" /><circle cx="209" cy="250" r="2.6" /></g>
+      </g>
+    </g></g>
+
+    <!-- ===== blok tengah (diam): lebar di atas (telinga, piston, kotak ventilasi), lalu tepi bawahnya
+         miring ke dalam dengan rusuk diagonal sampai turbin, jadi bagian tengah membentuk V di tengah huruf W.
+         Digambar di atas pangkal slot, jadi engsel slot tersembunyi di baliknya. ===== -->
+    <g id="center">
+      <path d="M226 84 H284 Q292 84 296 92 L300 104 V150 L318 166 V190 L272 242 Q266 250 255 250 Q244 250 238 242 L192 190 V166 L210 150 V104 L214 92 Q218 84 226 84 Z" fill="url(#g-red)" stroke="#3a0408" stroke-width="2" />
+      <path d="M228 92 H282 L292 106 V154 L308 170 V186 L266 234 H244 L202 186 V170 L218 154 V106 Z" fill="none" stroke="#ff8a8f" stroke-opacity=".3" stroke-width="1.3" />
+      <!-- telinga atas -->
+      <g fill="url(#g-red-cyl)" stroke="#3a0408" stroke-width="1.3">
+        <circle cx="224" cy="98" r="9" /><circle cx="286" cy="98" r="9" />
+      </g>
+      <g fill="#7a0610"><circle cx="224" cy="98" r="3.2" /><circle cx="286" cy="98" r="3.2" /></g>
+      <!-- piston tengah -->
+      <rect x="244" y="88" width="22" height="52" rx="7" fill="url(#g-red-cyl)" stroke="#3a0408" stroke-width="1.5" />
+      <ellipse cx="255" cy="90" rx="11" ry="4" fill="#ff7c84" stroke="#3a0408" />
+      <rect x="244" y="110" width="22" height="9" fill="#121317" />
+      <g fill="#7a0610" stroke="#ff8a8f" stroke-opacity=".4"><circle cx="232" cy="128" r="3.4" /><circle cx="278" cy="128" r="3.4" /></g>
+      <!-- kotak ventilasi -->
+      <g fill="#8f0a18" stroke="#3a0408" stroke-width="1.2">
+        <rect x="220" y="146" width="26" height="22" rx="2" /><rect x="264" y="146" width="26" height="22" rx="2" />
+      </g>
+      <path d="M223 152 H243 M223 157 H243 M223 162 H243 M267 152 H287 M267 157 H287 M267 162 H287" stroke="#ff6a72" stroke-opacity=".55" stroke-width="1.3" />
+      <path d="M250 150 L255 158 L260 150" fill="none" stroke="#7a0610" stroke-width="2" stroke-linecap="round" />
+      <!-- rusuk diagonal di tepi V bawah -->
+      <path d="M200 198 L214 188 M208 208 L222 198 M216 218 L230 208 M224 228 L238 218 M310 198 L296 188 M302 208 L288 198 M294 218 L280 208 M286 228 L272 218" stroke="#7a0610" stroke-width="2.6" stroke-linecap="round" />
+      <g fill="#7a0610" stroke="#ff8a8f" stroke-opacity=".4"><circle cx="204" cy="176" r="3.6" /><circle cx="306" cy="176" r="3.6" /></g>
+      <!-- turbin di ujung V -->
+      <circle cx="255" cy="222" r="25" fill="#6e0510" stroke="#3a0408" stroke-width="1.6" />
+      <g id="turbine">
+        <circle cx="255" cy="222" r="19" fill="url(#g-hub)" stroke="#2c2e35" stroke-width="2" />
+        <g id="turbine-spin" fill="#3d4048">
+          <circle cx="255" cy="213" r="2.8" /><circle cx="262.8" cy="217.5" r="2.8" /><circle cx="262.8" cy="226.5" r="2.8" />
+          <circle cx="255" cy="231" r="2.8" /><circle cx="247.2" cy="226.5" r="2.8" /><circle cx="247.2" cy="217.5" r="2.8" />
+        </g>
+        <circle cx="255" cy="222" r="4.2" fill="#0b0c0f" stroke="#55585f" />
+      </g>
+    </g>
+
+    <!-- ===== dagu prisma (diam) ===== -->
+    <g id="prism">
+      <path d="M206 266 H304 L322 282 V372 L310 386 H200 L188 372 V282 Z" fill="url(#g-silver)" stroke="#3a3e48" stroke-width="1.8" />
+      <path d="M210 270 H300 L316 284" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" />
+      <path d="M204 284 H306 L310 290 V364 H200 V290 Z" fill="url(#g-prism)" stroke="#5a606c" stroke-width="1.4" />
+      <path id="prism-lit" d="M204 284 H306 L310 290 V364 H200 V290 Z" fill="url(#g-prism-lit)" />
+      <g fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.3">
+        <path d="M210 300 H232 L240 308 H262 M248 324 H270 L278 316 H300 M212 342 H226 L234 350 H252 M262 340 H296 M216 318 H230" />
+        <circle cx="262" cy="308" r="2" /><circle cx="248" cy="324" r="2" /><circle cx="252" cy="350" r="2" />
+      </g>
+      <g id="prism-circuit-lit" fill="none" stroke="#fff" stroke-width="1.6" filter="url(#f-soft-glow)">
+        <path d="M210 300 H232 L240 308 H262 M248 324 H270 L278 316 H300 M212 342 H226 L234 350 H252" />
+      </g>
+      <path d="M196 376 H314" stroke="#5a606c" stroke-width="2" />
+      <g fill="#c9ced8" stroke="#4a4f5b"><circle cx="196" cy="290" r="2.6" /><circle cx="314" cy="290" r="2.6" /><circle cx="196" cy="366" r="2.6" /><circle cx="314" cy="366" r="2.6" /></g>
+    </g>
+    <!-- ===== panggilan nama ===== -->
+    <g id="call-l" class="call">
+      <text x="120" y="20" text-anchor="middle" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="96" fill="#ff3b4e" filter="url(#f-soft-glow)">F</text>
+      <text x="120" y="20" text-anchor="middle" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="96" fill="#ffd6da" stroke="#ff3b4e" stroke-width="3">F</text>
+      <text x="120" y="48" text-anchor="middle" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="22" letter-spacing="4" fill="#ff8a97" stroke="#7a0616" stroke-width=".8">FOTOIN</text>
+    </g>
+    <g id="call-r" class="call">
+      <text x="390" y="20" text-anchor="middle" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="96" fill="#9a5cff" filter="url(#f-soft-glow)">C</text>
+      <text x="390" y="20" text-anchor="middle" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="96" fill="#ece2ff" stroke="#9a5cff" stroke-width="3">C</text>
+      <text x="390" y="48" text-anchor="middle" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="22" letter-spacing="4" fill="#c7a8ff" stroke="#2e1170" stroke-width=".8">CONTRIBUTOR</text>
+    </g>
+  </svg>
+
+  <span id="status" aria-live="polite">INSERT THE MEMORIES</span>
+  <div id="actions"></div>
+
+<script>
+  // ---------- Gaia Memory (52x172): badan bening, tutup atas miring, speaker, label glitter, simbol ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  function seeded(seed) { let s = seed; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+
+  function memorySVG({ id, color, deep, letter, name, gold, seed }) {
+    const rnd = seeded(seed);
+    let glitter = '';
+    for (let i = 0; i < 46; i++) {
+      const x = 8 + rnd() * 36, y = 46 + rnd() * 70, r = .5 + rnd() * 1.1;
+      glitter += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${rnd() > .5 ? color : '#ffffff'}" opacity="${(.25 + rnd() * .5).toFixed(2)}"/>`;
+    }
+    const body = 'M0 20 L20 0 H46 Q52 0 52 6 V150 Q52 154 48 154 H4 Q0 154 0 150 Z';
+    const usb = gold ? ['#e9be4a', '#9c7420'] : ['#d3d7df', '#7e8492'];
+    return `
+      <defs>
+        <clipPath id="${id}-grille"><path d="M8 24 L22 8 H44 V40 H8 Z"/></clipPath>
+        <clipPath id="${id}-label"><rect x="6" y="44" width="40" height="74" rx="2"/></clipPath>
+        <filter id="${id}-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
+        <linearGradient id="${id}-shell" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="${color}" stop-opacity=".85"/>
+          <stop offset=".5" stop-color="${color}" stop-opacity=".55"/>
+          <stop offset="1" stop-color="${deep}" stop-opacity=".9"/>
+        </linearGradient>
+      </defs>
+      <rect x="14" y="152" width="24" height="20" rx="1.5" fill="${usb[0]}" stroke="${usb[1]}"/>
+      <rect x="18" y="160" width="5" height="5" fill="${usb[1]}"/><rect x="29" y="160" width="5" height="5" fill="${usb[1]}"/>
+      <path d="${body}" fill="#0c0d12"/>
+      <path d="${body}" fill="url(#${id}-shell)" stroke="${color}" stroke-width="1.6"/>
+      <path d="M3 22 L21 4 H44" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+      <path d="M3 26 V148" stroke="#fff" stroke-opacity=".18" stroke-width="2.5"/>
+      <path d="M8 24 L22 8 H44 V40 H8 Z" fill="#17181e" stroke="#0b0c10"/>
+      <g clip-path="url(#${id}-grille)" stroke="#060709" stroke-width="3.2" stroke-linecap="round">
+        <path d="M2 30 L24 4 M8 36 L32 8 M14 42 L40 12 M22 44 L48 16 M30 46 L52 22"/>
+      </g>
+      <circle cx="28" cy="24" r="12" fill="none" stroke="#6a6f7b" stroke-width="1.4"/>
+      <circle cx="28" cy="24" r="3" fill="#3a3d45"/>
+      <rect x="6" y="44" width="40" height="74" rx="2" fill="#0f0d16"/>
+      <rect x="6" y="44" width="40" height="74" rx="2" fill="${color}" fill-opacity=".14"/>
+      <g clip-path="url(#${id}-label)">${glitter}
+        <path d="M8 50 H20 M24 50 H44 M8 56 H14 M18 56 H38 M8 108 H22 M26 108 H44 M8 114 H16 M20 114 H44" stroke="${color}" stroke-opacity=".45" stroke-width=".8" stroke-dasharray="2 1"/>
+      </g>
+      <text class="mem-glow" x="27" y="96" text-anchor="middle" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="40" fill="${color}" filter="url(#${id}-glow)" opacity=".9">${letter}</text>
+      <text x="27" y="96" text-anchor="middle" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="40" fill="#fbfbff" fill-opacity=".94">${letter}</text>
+      <rect x="6" y="44" width="40" height="74" rx="2" fill="none" stroke="#2b2d36" stroke-width="1.2"/>
+      <text x="11" y="146" transform="rotate(-90 11 146)" font-family="'Chakra Petch','Segoe UI',sans-serif" font-weight="700" font-size="7" letter-spacing=".8" fill="#f3f5fa" fill-opacity=".9" textLength="${Math.min(name.length * 5, 26)}" lengthAdjust="spacingAndGlyphs">${name}</text>
+      <path d="M4 122 H24 L34 132 V152" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".9"/>
+      <path d="M6 128 H12 L9 136 Z" fill="#fff" fill-opacity=".85"/>
+      <g stroke="${color}" stroke-opacity=".7" stroke-width=".9" fill="none">
+        <path d="M18 128 V146 M22 132 H30 M38 126 V148 M42 130 H48"/>
+        <circle cx="18" cy="128" r="1.4"/><circle cx="38" cy="126" r="1.4"/>
+      </g>
+      <rect x="40" y="136" width="8" height="8" fill="#e4e7ee" fill-opacity=".85"/>`;
+  }
+
+  // Memory kiri (FOTOIN, merah) dan kanan (CONTRIBUTOR, ungu), ditaruh agar simbolnya pas di jendela slot.
+  const place = (holderId, x, opts) => {
+    const g = document.getElementById(holderId);
+    g.innerHTML = `<g transform="translate(${x} 26)">${memorySVG(opts)}</g>`;
+  };
+  place('mem-left-holder', 152.5, { id: 'mf', color: '#ff3b4e', deep: '#7a0616', letter: 'F', name: 'FOTOIN', gold: false, seed: 7 });
+  place('mem-right-holder', 305.5, { id: 'mc', color: '#9a5cff', deep: '#2e1170', letter: 'C', name: 'CONTRIBUTOR', gold: true, seed: 19 });
+
+  // ---------- alur 4 state ----------
+  const svg = document.getElementById('driver');
+  const status = document.getElementById('status');
+  const actions = document.getElementById('actions');
+  let state = 'idle';
+  let timer = 0;
+
+  const STATES = {
+    idle:   { text: 'INSERT THE MEMORIES',            hot: false, buttons: [['INSERT MEMORY', 'btn-white', () => go('loaded')]] },
+    loaded: { text: 'MEMORIES SET • OPEN THE DRIVER', hot: false, buttons: [['OPEN DRIVER', 'btn-white', () => go('open')], ['EJECT', 'btn-outline', eject]] },
+    open:   { text: 'FOTOIN! CONTRIBUTOR!',           hot: true,  buttons: [['MAXIMUM DRIVE', 'btn-coral', () => go('drive')], ['EJECT', 'btn-outline', eject]] },
+    drive:  { text: 'MAXIMUM DRIVE',                   hot: true,  buttons: [['MAXIMUM DRIVE', 'btn-coral', null], ['EJECT', 'btn-outline', null]] },
+  };
+
+  function render() {
+    svg.classList.toggle('is-loaded', state !== 'idle');
+    svg.classList.toggle('is-open', state === 'open' || state === 'drive');
+    svg.classList.toggle('is-drive', state === 'drive');
+    const s = STATES[state];
+    status.textContent = s.text;
+    status.classList.toggle('hot', s.hot);
+    actions.replaceChildren(...s.buttons.map(([label, cls, fn]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = cls; b.textContent = label;
+      if (fn) b.addEventListener('click', fn); else b.disabled = true;
+      return b;
+    }));
+  }
+
+  let fx = [];
+  const clearFx = () => { fx.forEach(clearTimeout); fx = []; svg.classList.remove('is-calling'); document.body.classList.remove('is-henshin'); };
+  // Pasang ulang kelas agar animasinya bisa diputar lagi.
+  const replay = (el, cls) => { el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); };
+
+  function go(next) {
+    clearTimeout(timer);
+    const prev = state;
+    state = next;
+    render();
+    if (next === 'open' && prev === 'loaded') {
+      // Urutan dari Flash: slot terbuka cepat → panggilan nama → latar terbelah.
+      clearFx();
+      fx.push(setTimeout(() => replay(svg, 'is-calling'), 320));
+      fx.push(setTimeout(() => replay(document.body, 'is-henshin'), 1500));
+      fx.push(setTimeout(clearFx, 4300));
+    }
+    // Maximum Drive berdenyut 3x (latar terbelah ikut berkedip) lalu kembali ke state terbuka.
+    if (next === 'drive') {
+      clearFx();
+      replay(document.body, 'is-henshin');
+      fx.push(setTimeout(clearFx, 2700));
+      timer = setTimeout(() => go('open'), 1800);
+    }
+  }
+
+  // Eject: tutup sayap dulu, lalu memory keluar.
+  function eject() {
+    clearTimeout(timer);
+    clearFx();
+    if (state === 'open' || state === 'drive') {
+      state = 'loaded';
+      svg.classList.remove('is-open', 'is-drive');
+      actions.querySelectorAll('button').forEach((b) => (b.disabled = true));
+      timer = setTimeout(() => go('idle'), 520);
+    } else {
+      go('idle');
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>
