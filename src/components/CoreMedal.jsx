@@ -1,6 +1,7 @@
 import { COLORS } from '../data.js';
 import { CheetahArt, LionArt, ToraArt } from './LatorartarMedals.jsx';
 import { BattaArt, GorillaArt, KamakiriArt, KuwagataArt, SaiArt, ShachiArt, TakoArt, UnagiArt, ZouArt } from './LogoMedals.jsx';
+import { PteraArt, TriceraArt, TyrannoArt } from './PutotyraMedals.jsx';
 import { CondorArt, KujakuArt } from './TajadorMedals.jsx';
 
 // Core Medal OOO (Taka, Tora, Batta, Kujaku, Condor, Lion, Cheetah, Kuwagata, Kamakiri), digambar ulang sebagai SVG.
@@ -69,6 +70,13 @@ const TAKO = { id: 'tako', color: '#6FB7FF', disc: '#050A1C', relief: '#4C6CF4',
 
 // Combo Shauta: Shachi, Unagi, Tako.
 export const SHAUTA = [SHACHI, UNAGI, TAKO];
+
+const PTERA = { id: 'ptera', color: '#C75FA6', disc: '#8E2A72', relief: '#CF63AC', line: '#3F0B34', Art: PteraArt, pins: [-55, 54] };
+const TRICERA = { id: 'tricera', color: '#D65C8A', disc: '#A82E3C', relief: '#DA5F8C', line: '#4A0C18', Art: TriceraArt, pins: [-55, 54] };
+const TYRANNO = { id: 'tyranno', color: '#98619E', disc: '#4E2478', relief: '#9C66AA', line: '#1E0838', Art: TyrannoArt, pins: [-55, 54] };
+
+// Combo PuToTyra: Ptera, Tricera, Tyranno.
+export const PUTOTYRA = [PTERA, TRICERA, TYRANNO];
 
 function MedalArt({ medal }) {
   if (medal.Art) return <medal.Art medal={medal} />;
