@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { COLORS, LIBRARY, PROJECTS, TINTS, inLibrary, shortName } from '../data.js';
 import { SCAN_MS } from '../hooks/useScanner.js';
 import DoubleDriver, { GaiaMemory, HenshinBackdrop, memoryLetter, useDriverFx } from '../components/DoubleDriver.jsx';
@@ -102,9 +102,19 @@ function Library({ keyword, onSearch }) {
 
 // Memory case: satu Gaia Memory per project. Memory yang sedang di driver meninggalkan slot kosong.
 function MemoryCase({ index, spin, keyword, onPick, library, onLibrary }) {
+  const row = useRef(null);
+  // Di layar sempit barisnya bisa digeser: bawa memory terpilih ke area yang terlihat.
+  // Hanya baris ini yang digeser (bukan scrollIntoView), supaya halaman tidak ikut loncat.
+  useEffect(() => {
+    const box = row.current.getBoundingClientRect();
+    const item = row.current.querySelector('[aria-current="true"]').getBoundingClientRect();
+    if (item.left < box.left) row.current.scrollLeft -= box.left - item.left + 10;
+    else if (item.right > box.right) row.current.scrollLeft += item.right - box.right + 10;
+  }, [index]);
+
   return (
     <nav className="memory-case" aria-label="Projects">
-      <div className="memory-case-row">
+      <div className="memory-case-row" ref={row}>
         {PROJECTS.map((p, i) => {
           const selected = i === index;
           const match = inLibrary(p, keyword);

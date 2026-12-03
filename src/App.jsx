@@ -36,7 +36,7 @@ function useWheelState(length) {
     spin();
     setState((s) => ({ index: wrap(s.index + d, length), turn: s.turn + d }));
   };
-  // `force` melewati kunci, dipakai saat filter memaksa pindah ke project lain.
+  // `force` melewati kunci: memory case di Projects tidak bergeser, jadi klik tak perlu ditahan.
   const pick = (i, force) => {
     if (!force && Date.now() < lockedUntil.current) return false;
     spin();
@@ -66,7 +66,7 @@ export default function App() {
   };
 
   const [keyword, setKeyword] = useState(null);
-  const pickProj = (i, force) => { if (proj.pick(i, force)) scanner.eject(); };
+  const pickProj = (i) => { proj.pick(i, true); scanner.eject(); };
   // Dengan kata kunci Gaia Library aktif, ←→ hanya melompati project yang cocok.
   const cycleProj = (d) => {
     if (!keyword) { scanner.eject(); proj.cycle(d); return; }
@@ -77,7 +77,7 @@ export default function App() {
   };
   const search = (kw) => {
     setKeyword(kw);
-    if (!inLibrary(PROJECTS[proj.index], kw)) pickProj(PROJECTS.findIndex((p) => inLibrary(p, kw)), true);
+    if (!inLibrary(PROJECTS[proj.index], kw)) pickProj(PROJECTS.findIndex((p) => inLibrary(p, kw)));
   };
 
   const onKey = useRef(null);
@@ -99,7 +99,7 @@ export default function App() {
     if (step) {
       e.preventDefault();
       // Medali/tab yang masih fokus akan merebut Enter berikutnya, jadi lepaskan.
-      e.target.closest?.('.medal, .fav-tab, .memory-btn, .gaia-library button')?.blur();
+      e.target.closest?.('.medal, .fav-tab, .memory-btn, .memory-case-library, .gaia-library button')?.blur();
     }
     if (e.key === 'Escape') back();
     else if (screen === 'menu') {
