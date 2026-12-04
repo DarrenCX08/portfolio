@@ -51,7 +51,9 @@ function Driver({ project, scanner, calling, henshin }) {
 
   return (
     <section className="wcase-half wcase-joker" aria-label="Double Driver">
+      {/* Latar di luar area gulir, jadi selalu menutupi bagian yang terlihat meski sisi ini digulir. */}
       {henshin > 0 && <HenshinBackdrop key={henshin} project={project} />}
+      <div className="wcase-joker-scroll">
       <div className="wcase-driver">
         <DoubleDriver project={project} spin={spin} calling={calling} />
         <span className="wcase-status" data-hot={spin === 'closed' || spin === 'done' || undefined} aria-live="polite">{status}</span>
@@ -75,6 +77,7 @@ function Driver({ project, scanner, calling, henshin }) {
       <div className="wcase-stack">
         <span>BUILT WITH</span>
         <div>{project.stack.map((s) => <span key={s}>{s}</span>)}</div>
+      </div>
       </div>
     </section>
   );

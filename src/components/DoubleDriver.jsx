@@ -78,24 +78,28 @@ export function GaiaMemory({ letter, name, color, gold }) {
 }
 
 // Efek berurutan untuk satu putaran henshin. `calling`/`henshin` adalah penghitung yang dipakai
-// sebagai key, jadi elemennya dipasang ulang dan animasinya diputar lagi.
+// sebagai key, jadi elemennya dipasang ulang dan animasinya diputar lagi. Timer urutan pembukaan
+// disimpan di ref dan hanya dibatalkan saat eject (idle) atau unmount, supaya Maximum Drive yang
+// ditekan cepat tidak menghapus panggilan nama dan latar dari pembukaan.
 export function useDriverFx(spin) {
   const [fx, setFx] = useState({ calling: 0, henshin: 0 });
   const prev = useRef(spin);
+  const timers = useRef([]);
+  const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  useEffect(() => clearTimers, []);
   useEffect(() => {
     const was = prev.current;
     prev.current = spin;
-    const timers = [];
     const bump = (k) => setFx((f) => ({ ...f, [k]: f[k] + 1 }));
     if (spin === 'closed' && was === 'loaded') {
-      timers.push(setTimeout(() => bump('calling'), 320));
-      timers.push(setTimeout(() => bump('henshin'), 1500));
+      clearTimers();
+      timers.current.push(setTimeout(() => bump('calling'), 320), setTimeout(() => bump('henshin'), 1500));
     } else if (spin === 'scanning') {
       bump('henshin');
     } else if (spin === 'idle') {
+      clearTimers();
       setFx({ calling: 0, henshin: 0 });
     }
-    return () => timers.forEach(clearTimeout);
   }, [spin]);
   return fx;
 }

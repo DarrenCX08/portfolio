@@ -34,6 +34,10 @@
     repeating-linear-gradient(24deg, transparent 0 26px, rgba(142,92,240,.05) 26px 28px),
     #08080E;
 }
+/* Sisi Joker tidak menggulir sendiri: isinya menggulir di dalam pembungkus, sedangkan latar henshin
+   menempel di bagian yang terlihat. */
+.wcase-half.wcase-joker { padding: 0; overflow: hidden; }
+.wcase-joker-scroll { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 22px clamp(18px, 3.5vw, 56px) 24px; }
 .wcase-driver { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .dd { display: block; width: clamp(280px, min(40vw, 56vh), 540px); height: auto; overflow: visible; position: relative; z-index: 4; }
 
@@ -77,10 +81,12 @@
 /* Latar transformasi hanya di sisi Joker, di belakang driver: dua warna redup, batang krom di tengah. */
 .wcase-henshin { position: absolute; inset: 0; z-index: 3; pointer-events: none; animation: ddHenshinFade 2600ms both; }
 .wcase-henshin .half { position: absolute; top: 0; bottom: 0; width: 50%; clip-path: inset(0 0 100% 0); animation: ddWipe 360ms 220ms cubic-bezier(.4,0,.2,1) both; }
-.wcase-henshin .left { left: 0; background:
+.wcase-henshin .left { left: 0; background: linear-gradient(160deg, #24141a, #3a1a22);
+  background:
     repeating-linear-gradient(-32deg, transparent 0 62px, rgba(255,255,255,.14) 62px 65px),
     linear-gradient(160deg, color-mix(in srgb, var(--hl) 22%, #0a0a10), color-mix(in srgb, var(--hl) 45%, #0a0a10)); }
-.wcase-henshin .right { right: 0; background:
+.wcase-henshin .right { right: 0; background: linear-gradient(200deg, #1c1628, #2c2140);
+  background:
     repeating-linear-gradient(32deg, transparent 0 62px, rgba(255,255,255,.14) 62px 65px),
     linear-gradient(200deg, color-mix(in srgb, var(--hr) 22%, #0a0a10), color-mix(in srgb, var(--hr) 45%, #0a0a10)); }
 .wcase-henshin .bar { position: absolute; top: 0; bottom: 0; left: calc(50% - 7px); width: 14px; transform: scaleY(0); transform-origin: top; animation: ddBarDrop 320ms cubic-bezier(.5,0,.3,1) both;
@@ -139,6 +145,8 @@
   .wcase-split { flex: 1 0 auto; grid-template-columns: 1fr; grid-template-rows: auto 8px auto; }
   .wcase-seam { background: linear-gradient(180deg, #5A6378, #F3F5FA 45%, #F3F5FA 55%, #5A6378); }
   .wcase-half { overflow: visible; padding: 20px 18px 28px; }
+  .wcase-half.wcase-joker { padding: 0; overflow: visible; }
+  .wcase-joker-scroll { overflow: visible; padding: 20px 18px 28px; }
   .dd { width: min(94vw, 460px); }
   .wcase-bottom { order: -1; border-top: 0; border-bottom: 1px solid #262E47; }
   .memory-case { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px; }
