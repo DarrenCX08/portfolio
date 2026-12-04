@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FAVORITES, MENU, PROJECTS } from './data.js';
+import { FAVORITES, MENU, PROJECTS, inLibrary } from './data.js';
 import useScanner from './hooks/useScanner.js';
 import useScreenRouter from './hooks/useScreenRouter.js';
 import useViewport, { COMPACT_WIDTH } from './hooks/useViewport.js';
@@ -36,8 +36,9 @@ function useWheelState(length) {
     spin();
     setState((s) => ({ index: wrap(s.index + d, length), turn: s.turn + d }));
   };
-  const pick = (i) => {
-    if (Date.now() < lockedUntil.current) return false;
+  // `force` melewati kunci: memory case di Projects tidak bergeser, jadi klik tak perlu ditahan.
+  const pick = (i, force) => {
+    if (!force && Date.now() < lockedUntil.current) return false;
     spin();
     setState((s) => {
       let diff = i - s.index;
@@ -64,8 +65,20 @@ export default function App() {
     else if (screen !== 'title') go('menu');
   };
 
-  const cycleProj = (d) => { scanner.eject(); proj.cycle(d); };
-  const pickProj = (i) => { if (proj.pick(i)) scanner.eject(); };
+  const [keyword, setKeyword] = useState(null);
+  const pickProj = (i) => { proj.pick(i, true); scanner.eject(); };
+  // Dengan kata kunci Gaia Library aktif, ←→ hanya melompati project yang cocok.
+  const cycleProj = (d) => {
+    if (!keyword) { scanner.eject(); proj.cycle(d); return; }
+    const matches = PROJECTS.flatMap((p, i) => (inLibrary(p, keyword) ? [i] : []));
+    const pos = matches.indexOf(proj.index);
+    const next = matches[wrap((pos < 0 ? (d > 0 ? -1 : 0) : pos) + d, matches.length)];
+    if (next !== proj.index) pickProj(next);
+  };
+  const search = (kw) => {
+    setKeyword(kw);
+    if (!inLibrary(PROJECTS[proj.index], kw)) pickProj(PROJECTS.findIndex((p) => inLibrary(p, kw)));
+  };
 
   const onKey = useRef(null);
   onKey.current = (e) => {
@@ -86,7 +99,7 @@ export default function App() {
     if (step) {
       e.preventDefault();
       // Medali/tab yang masih fokus akan merebut Enter berikutnya, jadi lepaskan.
-      e.target.closest?.('.medal, .fav-tab')?.blur();
+      e.target.closest?.('.medal, .fav-tab, .memory-btn, .memory-case-library, .gaia-library button')?.blur();
     }
     if (e.key === 'Escape') back();
     else if (screen === 'menu') {
@@ -128,7 +141,7 @@ export default function App() {
       {inGame && <Header screen={screen} onTitle={() => go('title')} onBack={back} />}
       {screen === 'menu' && <Menu wheel={menu} compact={compact} onEnter={go} />}
       {screen === 'projects' && (
-        <Projects wheel={{ ...proj, pick: pickProj }} scanner={scanner} compact={compact} viewport={viewport} />
+        <Projects wheel={{ ...proj, pick: pickProj }} scanner={scanner} viewport={viewport} keyword={keyword} onSearch={search} />
       )}
       {screen === 'about' && <About fav={fav} onFav={setFav} />}
       {screen === 'stack' && <Stack />}
