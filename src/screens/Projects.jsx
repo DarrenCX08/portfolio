@@ -11,7 +11,6 @@ const pad = (n) => String(n).padStart(2, '0');
 function CaseFile({ project, number, showShot }) {
   return (
     <section className="wcase-half wcase-cyclone" aria-label="Case file">
-      <span className="wcase-side">CYCLONE · THE CASE</span>
       <div className="wcase-file">
         <div className="wcase-stamp">
           <span>CASE FILE No.{number}</span>
@@ -39,7 +38,7 @@ function CaseFile({ project, number, showShot }) {
 }
 
 // Sisi Joker (kanan, hitam): Double Driver, stack, dan link setelah Maximum Drive.
-function Driver({ project, scanner, calling }) {
+function Driver({ project, scanner, calling, henshin }) {
   const { spin, insert, close, scan, eject } = scanner;
   const name = shortName(project).toUpperCase();
   const status = {
@@ -52,7 +51,7 @@ function Driver({ project, scanner, calling }) {
 
   return (
     <section className="wcase-half wcase-joker" aria-label="Double Driver">
-      <span className="wcase-side">JOKER · THE TOOLS</span>
+      {henshin > 0 && <HenshinBackdrop key={henshin} project={project} />}
       <div className="wcase-driver">
         <DoubleDriver project={project} spin={spin} calling={calling} />
         <span className="wcase-status" data-hot={spin === 'closed' || spin === 'done' || undefined} aria-live="polite">{status}</span>
@@ -154,8 +153,7 @@ export default function Projects({ wheel, scanner, viewport, keyword, onSearch }
       <div className="wcase-split">
         <CaseFile project={project} number={pad(wheel.index + 1)} showShot={showShot} />
         <div className="wcase-seam" aria-hidden="true" />
-        <Driver project={project} scanner={scanner} calling={fx.calling} />
-        {fx.henshin > 0 && <HenshinBackdrop key={fx.henshin} project={project} />}
+        <Driver project={project} scanner={scanner} calling={fx.calling} henshin={fx.henshin} />
       </div>
       <div className="wcase-bottom">
         {library && <Library keyword={keyword} onSearch={onSearch} />}
