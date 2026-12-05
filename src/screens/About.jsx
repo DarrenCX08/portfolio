@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { COLORS, FAVORITES, PROFILE, TINTS } from '../data.js';
 import ImageSlot from '../components/ImageSlot.jsx';
+import { CERTIFICATES } from '../certificates.js';
+import '../styles/certificates.css';
 
 // Satu lagu diputar pada satu waktu; piringan berputar saat lagu diputar.
 function Disc({ item, tint, playing, volume, onToggle }) {
@@ -73,6 +75,19 @@ export default function About({ fav, onFav }) {
         {PROFILE.cv
           ? <a className="cv" href={PROFILE.cv} download>DOWNLOAD CV ↓</a>
           : <span className="cv is-disabled">CV COMING SOON</span>}
+        <div className="certs">
+          <h3>CERTIFICATES</h3>
+          <ul>
+            {CERTIFICATES.map((c) => (
+              <li key={c.name}>
+                {c.url
+                  ? <a href={c.url} target="_blank" rel="noreferrer">{c.name} ↗</a>
+                  : <strong>{c.name}</strong>}
+                <small>{c.issuer} · {c.date}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
       <section className="collection">
         <div className="collection-head">
