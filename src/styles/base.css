@@ -57,7 +57,9 @@ button { margin: 0; padding: 0; border: 0; background: none; color: inherit; fon
 .brand-dots span + span { margin-left: -6px; background: #F2B630; }
 .brand-dots span + span + span { background: #2FA864; }
 .brand-name { font: 700 17px 'Chakra Petch', sans-serif; letter-spacing: .5px; }
-.crumb { font: 12px 'JetBrains Mono', monospace; color: #8C94AB; }
+.crumb { display: flex; align-items: center; gap: 6px; font: 12px 'JetBrains Mono', monospace; color: #8C94AB; }
+.crumb-link { font: inherit; color: inherit; padding: 4px 8px; margin: -4px -2px; border: 1px solid #262E47; border-radius: 999px; transition: color 150ms, background 150ms, border-color 150ms; }
+.crumb-link:hover, .crumb-link:focus-visible { color: #F3F5FA; background: #1C2338; border-color: #3A4466; }
 .back { margin-left: auto; display: flex; align-items: center; gap: 8px; font: 600 12px 'JetBrains Mono', monospace; padding: 6px 12px; border: 1px solid #262E47; border-radius: 999px; }
 .back:hover { background: #1C2338; }
 .back .key { padding: 1px 6px; background: #F3F5FA; color: #0B1020; border-radius: 4px; }

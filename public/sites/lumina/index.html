@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumina · Android app</title>
+<meta name="description" content="Lumina helps students find scholarships, check eligibility and keep track of deadlines. Interactive Android app demo.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+  :root { --bg:#f7f9fb; --ink:#17222e; --text:#475769; --primary:#233447; --accent:#5e8fc6; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background: radial-gradient(circle at 70% 30%, #e0eefc 0, var(--bg) 55%); color:var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; display:flex; align-items:center; justify-content:center; gap:72px; padding:32px; flex-wrap:wrap; }
+  .info { max-width:420px; }
+  .info img { width:72px; height:72px; }
+  h1 { font-size:44px; margin:16px 0 8px; letter-spacing:-0.02em; }
+  .tag { display:inline-block; background:#e0eefc; color:var(--primary); font-weight:600; font-size:13px; padding:4px 12px; border-radius:999px; }
+  p { color:var(--text); line-height:1.6; font-size:17px; }
+  ul { color:var(--text); line-height:1.9; padding-left:20px; }
+  .hint { font-size:14px; color:#7a8999; }
+  /* Phone */
+  .phone { position:relative; height:min(832px, calc(100vh - 48px)); aspect-ratio:396/832; background:#0e141b; border-radius:56px; padding:12px;
+    box-shadow: 0 0 0 2px #2a3644, 0 40px 80px -20px rgba(23,34,46,.45), inset 0 0 0 2px #1b2530; flex-shrink:0; }
+  .phone::before, .phone::after { content:""; position:absolute; right:-4px; width:4px; background:#2a3644; border-radius:0 3px 3px 0; }
+  .phone::before { top:170px; height:64px; }
+  .phone::after { top:260px; height:110px; }
+  .screen { position:relative; width:100%; height:100%; border-radius:44px; overflow:hidden; background:#fff; }
+  .screen iframe { width:100%; height:100%; border:0; display:block; }
+  .cam { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:14px; height:14px; border-radius:50%; background:#0e141b; z-index:2; box-shadow:0 0 0 2px #1b2530; pointer-events:none; }
+  .navpill { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); width:120px; height:4px; border-radius:2px; background:rgba(23,34,46,.55); z-index:2; pointer-events:none; }
+  @media (max-width: 900px) { body { gap:32px; } .info { text-align:center; } }
+  @media (max-width: 440px) { .phone { width:100%; height:calc(100vh - 40px); border-radius:36px; padding:8px; } .screen { border-radius:28px; } }
+</style>
+</head>
+<body>
+  <section class="info">
+    <img src="logo.svg" alt="Lumina logo">
+    <h1>Lumina</h1>
+    <span class="tag">Android app · Hackathon project</span>
+    <p>Find scholarships that fit your profile, check eligibility against official sources, and keep track of deadlines, with an on-device AI assistant.</p>
+    <ul>
+      <li>Browse and filter scholarships</li>
+      <li>Save opportunities and track progress</li>
+      <li>Ask AI about requirements</li>
+    </ul>
+    <p class="hint">This is the real Flutter app running in demo mode with sample data. Try it inside the phone.</p>
+  </section>
+  <div class="phone" aria-label="Lumina running on an Android phone">
+    <div class="screen">
+      <div class="cam"></div>
+      <iframe src="app/index.html"title="Lumina app demo" allow="clipboard-write"></iframe>
+      <div class="navpill"></div>
+    </div>
+  </div>
+</body>
+</html>

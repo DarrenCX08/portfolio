@@ -15,10 +15,6 @@ export default function Menu({ wheel, compact, onEnter }) {
       />
       <div className="menu-info">
         <div className="banner banner-light banner-lg"><span>MAIN MENU</span></div>
-        <div className="menu-path">
-          <span style={{ background: COLORS[selected.c] }} />
-          <span>{selected.path}</span>
-        </div>
         <h2>{selected.title}</h2>
         <p>{selected.desc}</p>
         <div className="menu-items">

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indonesian Handwriting Recognition · CNN-BiLSTM-CTC</title>
+<meta name="description" content="Front end for a CNN-BiLSTM-CTC model that reads Indonesian handwriting. Browse real test samples, see what the model sees and compare its output with the reference.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2340'/%3E%3Cpath d='M8 23l2-7 10-10 4 4-10 10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="paper hero">
+    <p class="eyebrow">Deep Learning final project · BINUS University</p>
+    <h1>Photograph handwriting.<br>Get the text.</h1>
+    <p class="lede">A CNN–BiLSTM–CTC model reads one line of Indonesian handwriting at a time. Pick a test sample to see the photo, what the model actually sees, and what it wrote back.</p>
+    <ul class="pills">
+      <li>Reads one line at a time</li>
+      <li>7.3M parameters</li>
+      <li>Greedy CTC decoding</li>
+    </ul>
+  </header>
+
+  <div class="notice" role="note">
+    <strong>Trained on synthetic handwriting only.</strong> Accuracy on real photos has not been measured, so treat the output as a draft.
+    <span class="notice-extra">This page replays the saved predictions of the real baseline model on six of its test samples. Photo upload and page-level line detection run in the Streamlit app, not here.
+    <a href="https://github.com/CygnusXl/indonesian-handwriting-recognition" target="_blank" rel="noreferrer">Source on GitHub ↗</a></span>
+  </div>
+
+  <section aria-labelledby="pick-h">
+    <h2 id="pick-h" class="label">Choose a test sample</h2>
+    <div id="samples" class="samples" role="group" aria-label="Test samples"></div>
+  </section>
+
+  <section class="steps" aria-live="polite">
+    <article class="step">
+      <h3><span class="n">1</span> Your photo</h3>
+      <p class="sub">As provided.</p>
+      <div class="frame"><img id="photo" alt=""></div>
+    </article>
+    <article class="step">
+      <h3><span class="n">2</span> What the model sees</h3>
+      <p class="sub">Grayscale, scaled to 128 px tall, padded to 1024 px wide.</p>
+      <div class="frame frame-dark"><canvas id="input" width="1024" height="128"></canvas></div>
+    </article>
+    <article class="step">
+      <h3><span class="n">3</span> Lines found</h3>
+      <p class="sub" id="lines-sub">1 line.</p>
+      <div class="frame"><div class="boxed"><img id="photo2" alt=""><i class="box"></i></div></div>
+    </article>
+  </section>
+
+  <section aria-labelledby="out-h">
+    <h2 id="out-h" class="out-title"><span class="n">4</span> Recognised text</h2>
+    <div class="paper result">
+      <div class="row">
+        <span class="ln">1</span>
+        <p id="pred" class="pred"></p>
+      </div>
+      <div class="row ref">
+        <span class="ln">=</span>
+        <p><span class="tag">Reference</span> <span id="ref"></span></p>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span>Character error rate</span><strong id="cer">-</strong></div>
+      <div class="tile"><span>Characters wrong</span><strong id="wrong">-</strong></div>
+      <div class="tile"><span>Exact match</span><strong id="exact">-</strong></div>
+    </div>
+    <p class="legend"><mark class="bad">red</mark> = substituted or inserted character · <mark class="miss">▾</mark> = character the model dropped</p>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h" class="label">About this model</h2>
+    <div class="about-grid">
+      <div>
+        <p>Image → grayscale → resize to height, pad to a 128×1024 white canvas → 4 conv blocks → 2-layer BiLSTM (256) → 70-way classifier (69 characters + CTC blank) → greedy decoding.</p>
+        <p>The training and test data are synthetic (OpenHand-Synth, Indonesian). The model was trained for 10 epochs, once. It is a research baseline for studying why long and multiline handwriting fails, not a finished product.</p>
+      </div>
+      <table class="metrics">
+        <caption>Baseline on the 208 common test samples</caption>
+        <tr><th>Corpus CER</th><td>68.8%</td></tr>
+        <tr><th>Corpus WER</th><td>85.1%</td></tr>
+        <tr><th>Exact match</th><td>6.25%</td></tr>
+        <tr><th>Collapsed predictions</th><td>60 / 208</td></tr>
+      </table>
+    </div>
+    <p class="fine">Team project: the model and experiments are the group's work; I built the Streamlit app UI and this front end. The six samples shown here are short single lines and are easier than the average test sample, so the numbers above are the honest summary.</p>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
