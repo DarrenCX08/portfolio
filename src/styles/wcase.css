@@ -37,8 +37,9 @@
 .wcase-joker-scroll { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 22px clamp(18px, 3.5vw, 56px) 24px; }
 .wcase-links { margin: auto; display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 5vh, 44px); width: min(100%, 440px); }
 .wcase-actions { display: flex; flex-direction: column; align-items: stretch; gap: clamp(12px, 2vh, 18px); width: 100%; }
-.wcase-actions .btn { padding: clamp(14px, 2.6vh, 22px) 24px; font-size: clamp(18px, 3vh, 26px); letter-spacing: 2px; }
-.wcase-actions .btn-web { border-width: 2px; padding-block: calc(clamp(14px, 2.6vh, 22px) - 1px); }
+/* Both buttons carry a 2px border (transparent on the filled one) so they are exactly the same height. */
+.wcase-actions .btn { padding: clamp(14px, 2.6vh, 22px) 24px; border: 2px solid transparent; font-size: clamp(18px, 3vh, 26px); letter-spacing: 2px; }
+.wcase-actions .btn-web { border-color: #F3F5FA; }
 .wcase-actions .btn-web:hover { background: #F3F5FA; color: #0B1020; }
 .wcase-stack { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 .wcase-stack > span { font: 600 clamp(11px, 1.7vh, 14px) 'JetBrains Mono', monospace; letter-spacing: 4px; color: #8C94AB; }

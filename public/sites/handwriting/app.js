@@ -23,10 +23,16 @@ function drawModelInput(img) {
     h = Math.floor(img.naturalHeight * scale);
   }
   const y = Math.floor((HEIGHT - h) / 2);
-  ctx.filter = 'grayscale(1)';
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, 0, y, w, h);
-  ctx.filter = 'none';
+  // Grayscale by hand (ITU-R 601 luma, like PIL's "L" mode): ctx.filter is not supported everywhere.
+  const pixels = ctx.getImageData(0, y, w, h);
+  const data = pixels.data;
+  for (let i = 0; i < data.length; i += 4) {
+    const luma = Math.round(data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114);
+    data[i] = data[i + 1] = data[i + 2] = luma;
+  }
+  ctx.putImageData(pixels, 0, y);
 }
 
 // Character-level alignment of the prediction against the reference, so wrong characters can be

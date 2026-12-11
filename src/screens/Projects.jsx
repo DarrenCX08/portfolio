@@ -5,6 +5,8 @@ import { GaiaMemory, memoryLetter } from '../components/GaiaMemory.jsx';
 // Di bawah tinggi ini foto barang bukti menabrak memory case, jadi disembunyikan.
 const SHOT_MIN_HEIGHT = 700;
 const pad = (n) => String(n).padStart(2, '0');
+// Caption under the screenshot: the host for an external site, "live demo" for one served from /sites.
+const webLabel = (url) => (url.startsWith('/') ? 'live demo' : url.replace(/^https?:\/\//, ''));
 
 // Sisi Cyclone (kiri, hijau): berkas kasus, yaitu apa project-nya.
 function CaseFile({ project, number, showShot }) {
@@ -28,7 +30,7 @@ function CaseFile({ project, number, showShot }) {
           <a className="wcase-evidence" href={project.web} target="_blank" rel="noreferrer" aria-label={`${project.name} website preview`}>
             <span className="wcase-evidence-tag">EVIDENCE</span>
             <img src={project.shot} alt={`Screenshot of ${project.name}`} loading="lazy" />
-            <span>{project.web.replace(/^https?:\/\//, '')} ↗</span>
+            <span>{webLabel(project.web)} ↗</span>
           </a>
         )}
       </div>
