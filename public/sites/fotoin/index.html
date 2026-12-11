@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOTOIN · Product photography for Indonesian UMKM</title>
+<meta name="description" content="FOTOIN turns a phone photo into marketplace-ready product images for Indonesian small sellers: AI-generated, checked by a human. Interactive web app demo.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+  :root { --bg:#f4f8f6; --ink:#10302a; --text:#4a5f59; --primary:#10302a; --accent:#ee6c3e; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background: radial-gradient(circle at 75% 25%, #dcefe8 0, var(--bg) 55%); color:var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; display:flex; align-items:center; justify-content:center; gap:56px; padding:32px; flex-wrap:wrap; }
+  .info { max-width:400px; }
+  .info img { width:64px; height:64px; }
+  h1 { font-size:44px; margin:16px 0 8px; letter-spacing:-0.02em; }
+  .tag { display:inline-block; background:#dcefe8; color:var(--primary); font-weight:600; font-size:13px; padding:4px 12px; border-radius:999px; }
+  p { color:var(--text); line-height:1.6; font-size:17px; }
+  ul { color:var(--text); line-height:1.9; padding-left:20px; }
+  .hint { font-size:14px; color:#6f827c; }
+  .hint a { color:inherit; }
+  /* Browser window */
+  .browser { flex:1 1 640px; max-width:960px; height:min(680px, calc(100vh - 64px)); min-height:420px; display:flex; flex-direction:column; background:#fff; border-radius:14px; overflow:hidden;
+    box-shadow: 0 0 0 1px #cfe0d9, 0 40px 80px -24px rgba(16,48,42,.4); }
+  .bar { flex:none; display:flex; align-items:center; gap:7px; padding:10px 14px; background:#e6efeb; border-bottom:1px solid #cfe0d9; }
+  .bar i { width:11px; height:11px; border-radius:50%; background:#c4d4cd; }
+  .bar span { margin-left:10px; flex:1; padding:3px 12px; background:#fff; border-radius:999px; font:12px ui-monospace, Consolas, monospace; color:#6f827c; }
+  .browser iframe { flex:1; width:100%; border:0; display:block; }
+  @media (max-width: 900px) { body { gap:28px; } .info { text-align:center; } }
+</style>
+</head>
+<body>
+  <section class="info">
+    <img src="logo.svg" alt="FOTOIN logo">
+    <h1>FOTOIN</h1>
+    <span class="tag">Web app · Team project</span>
+    <p>Indonesian sellers snap a product, pick a category, and get marketplace-ready photos for Shopee, Tokopedia and TikTok Shop. AI makes them, a human checks them.</p>
+    <ul>
+      <li>Upload photos and choose a pack</li>
+      <li>Pay, then watch the order move through the queue</li>
+      <li>Download images in every marketplace size</li>
+    </ul>
+    <p class="hint">The real React front end, running on sample data. Payment, AI and the reviewer are simulated in your browser (no cut-out, no generation). Built by the FOTOIN team; I integrated the Replicate API. <a href="LICENSE">MIT license</a>.</p>
+  </section>
+  <div class="browser" aria-label="FOTOIN running in a browser window">
+    <div class="bar"><i></i><i></i><i></i><span>fotoin.id</span></div>
+    <iframe src="app/index.html" title="FOTOIN web app demo"></iframe>
+  </div>
+</body>
+</html>

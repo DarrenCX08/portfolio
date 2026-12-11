@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anima Resona · Browser card game</title>
+<meta name="description" content="Anima Resona is a turn-based browser card game with six elemental guardians, a dual-deck system and an AI-vs-AI balance simulator. Play it in your browser.">
+<meta name="theme-color" content="#0b0f15">
+<link rel="icon" type="image/svg+xml" href="guardians/fire.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rajdhani:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f15;
+    --panel: #11161e;
+    --panel-2: #161b22;
+    --line: #262d37;
+    --line-2: #333c48;
+    --text: #e9eef4;
+    --muted: #97a4b3;
+    --gold: #f1c40f;
+    --gold-soft: #f6d860;
+    --bar: #b8890f;
+    --fire: #e74c3c;
+    --water: #3498db;
+    --nature: #2ecc71;
+    --thunder: #f39c12;
+    --earth: #b07d4b;
+    --extinction: #9b59b6;
+    --display: 'Dela Gothic One', 'Arial Black', system-ui, sans-serif;
+    --label: 'Russo One', 'Arial Black', system-ui, sans-serif;
+    --body: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    --wrap: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 520px at 78% -8%, rgba(241, 196, 15, 0.10), transparent 60%),
+      radial-gradient(700px 480px at 6% 30%, rgba(52, 152, 219, 0.08), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, rgba(155, 89, 182, 0.10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 500 18px/1.55 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { display: block; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Top bar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: rgba(11, 15, 21, 0.72); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  .topbar a { text-decoration: none; font: 14px var(--label); letter-spacing: 0.08em; color: var(--muted); transition: color 0.15s; }
+  .topbar a:hover { color: var(--text); }
+  .topbar .mark { display: flex; align-items: center; gap: 10px; color: var(--text); }
+  .topbar .mark img { width: 22px; height: 22px; image-rendering: pixelated; }
+  .topbar nav { display: flex; gap: 22px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 72px 0 56px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid rgba(241, 196, 15, 0.35); border-radius: 999px;
+    background: rgba(241, 196, 15, 0.07); color: var(--gold-soft); font: 13px var(--label); letter-spacing: 0.08em; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--nature); box-shadow: 0 0 10px var(--nature); }
+  h1 { margin: 22px 0 6px; font: clamp(48px, 7.4vw, 92px)/0.95 var(--display); letter-spacing: 0.01em;
+    background: linear-gradient(180deg, #fff6c8 0%, var(--gold) 55%, #c98d06 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 28px rgba(241, 196, 15, 0.22)); }
+  .sub { font: clamp(13px, 1.5vw, 16px) var(--label); letter-spacing: 0.42em; color: var(--muted); margin: 0 0 26px; }
+  .lede { font-size: 21px; line-height: 1.5; color: #d4dbe4; max-width: 34em; margin: 0 0 30px; }
+  .lede strong { color: var(--text); font-weight: 700; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 10px; text-decoration: none; font: 15px var(--label); letter-spacing: 0.06em;
+    border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); cursor: pointer;
+    transition: transform 0.18s cubic-bezier(.2, .8, .2, 1), box-shadow 0.18s, border-color 0.18s, background 0.18s; }
+  .btn:hover { transform: translateY(-2px); border-color: #4a5563; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: linear-gradient(180deg, #ffd84a, var(--gold) 60%, #d8a90a); color: #1a1405; border-color: transparent; box-shadow: 0 10px 30px -8px rgba(241, 196, 15, 0.55); }
+  .btn.primary:hover { box-shadow: 0 14px 36px -8px rgba(241, 196, 15, 0.7); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* Element wheel */
+  .wheel-wrap { justify-self: center; width: 100%; max-width: 460px; }
+  .wheel { position: relative; aspect-ratio: 1; }
+  .wheel::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, 0.08);
+    background: radial-gradient(circle, rgba(155, 89, 182, 0.12), transparent 62%); }
+  .wheel svg.arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .arrows line { stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 2.2 1.6; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -3.8; } }
+  .node { position: absolute; left: var(--x); top: var(--y); width: 21%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+  .orb { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 26%, #1a2029), #0e1218 72%);
+    border: 2px solid color-mix(in srgb, var(--c) 75%, transparent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 10%, transparent), 0 0 34px -4px color-mix(in srgb, var(--c) 55%, transparent);
+    animation: bob 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .orb img { width: 72%; height: 72%; image-rendering: pixelated; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35)); }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .node .name { position: absolute; top: calc(100% + 7px); left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; line-height: 1.1; }
+  .node .name b { display: block; font: 13px var(--label); letter-spacing: 0.1em; }
+  .node .name small { font: 600 12px var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, var(--muted)); }
+  .node.core { width: 23%; }
+  .node.up .name { top: auto; bottom: calc(100% + 7px); }
+  .wheel-key { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+  .wheel-key b { color: var(--text); font-weight: 700; }
+
+  /* Stats strip */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 14px; background: rgba(17, 22, 30, 0.7); overflow: hidden; }
+  .stat { padding: 22px 26px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b { display: block; font: 40px/1 var(--display); color: var(--text); }
+  .stat span { font: 13px var(--label); letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 88px 0 0; }
+  .eyebrow { font: 13px var(--label); letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin: 0 0 12px; }
+  h2 { font: clamp(30px, 3.6vw, 44px)/1.08 var(--display); margin: 0 0 14px; letter-spacing: 0.01em; }
+  .intro { color: var(--muted); font-size: 19px; max-width: 46em; margin: 0 0 34px; }
+  .intro strong { color: var(--text); }
+
+  /* Player */
+  .frame { border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; background: #0a0d12;
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.02) inset; }
+  .frame-bar { display: flex; align-items: center; gap: 14px; height: 46px; padding: 0 16px; background: #151a22; border-bottom: 1px solid var(--line); }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #2e3642; }
+  .dots i:first-child { background: #e0574a; } .dots i:nth-child(2) { background: #e6b03a; } .dots i:nth-child(3) { background: #3fb262; }
+  .addr { flex: 1; min-width: 0; height: 28px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 7px; background: #0d1117;
+    color: var(--muted); font: 13px var(--label); letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px; }
+  .frame-bar a { font: 13px var(--label); letter-spacing: 0.06em; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .frame-bar a:hover { color: var(--text); }
+  .stage { position: relative; aspect-ratio: 16 / 10; background: #0d1117; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .poster { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; padding: 24px;
+    background: radial-gradient(ellipse at 50% 120%, rgba(241, 196, 15, 0.16), transparent 55%), radial-gradient(ellipse at 50% 0%, rgba(52, 152, 219, 0.10), transparent 60%), #0d1117; }
+  .lineup { display: flex; gap: clamp(8px, 2vw, 22px); align-items: flex-end; }
+  .lineup img { width: clamp(44px, 7vw, 84px); aspect-ratio: 1; image-rendering: pixelated; animation: bob 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5)); }
+  .lineup img:nth-child(2) { animation-delay: -0.5s; } .lineup img:nth-child(3) { animation-delay: -1s; }
+  .lineup img:nth-child(4) { animation-delay: -1.5s; } .lineup img:nth-child(5) { animation-delay: -2s; } .lineup img:nth-child(6) { animation-delay: -2.5s; }
+  .poster h3 { margin: 0; font: clamp(26px, 3.4vw, 40px) var(--display); color: var(--text); }
+  .poster p { margin: 0; color: var(--muted); font-size: 16px; }
+  .poster .btn.primary { font-size: 17px; padding: 16px 30px; }
+  .play-notes { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 18px 4px 0; color: var(--muted); font-size: 16px; }
+  .play-notes b { color: var(--text); font-weight: 700; }
+
+  /* Mechanics */
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { position: relative; padding: 26px 24px 24px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, rgba(22, 27, 34, 0.9), rgba(17, 22, 30, 0.9)); }
+  .card .num { font: 13px var(--label); letter-spacing: 0.16em; color: var(--gold); }
+  .card h3 { font: 21px/1.2 var(--label); margin: 10px 0 10px; letter-spacing: 0.02em; }
+  .card p { margin: 0; color: #c3ccd7; font-size: 17px; }
+  .card .viz { height: 54px; display: flex; align-items: center; gap: 7px; margin-bottom: 16px; }
+  .atk { width: 30px; height: 42px; border-radius: 6px; display: grid; place-items: center; font: 17px var(--display); color: var(--gold);
+    background: linear-gradient(160deg, #1d2a3d, #121a26); border: 1px solid #3a5577; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35); }
+  .atk:nth-child(2) { transform: translateY(-4px) rotate(3deg); } .atk:nth-child(3) { transform: rotate(-2deg); } .atk:nth-child(4) { transform: translateY(-3px) rotate(4deg); }
+  .pip { width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent); }
+  .viz .arrow { color: var(--muted); font: 14px var(--label); }
+  .mana { width: 14px; height: 18px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(180deg, #7cc4ff, #2d7fd3); }
+  .mana.off { background: #283241; }
+  .viz .rival { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; background: #1a212b; border: 1px solid var(--line-2); }
+
+  /* Under the hood */
+  .hood { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .points li { padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: rgba(17, 22, 30, 0.85); }
+  .points h3 { margin: 0 0 6px; font: 18px var(--label); letter-spacing: 0.03em; }
+  .points p { margin: 0; color: #c3ccd7; font-size: 17px; }
+  code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.86em; padding: 1px 6px; border-radius: 5px; background: #1b222c; color: var(--gold-soft); }
+
+  .chart { padding: 26px 26px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); position: sticky; top: 76px; }
+  .chart h3 { margin: 0; font: 19px var(--label); letter-spacing: 0.02em; }
+  .chart .meta { margin: 4px 0 22px; color: var(--muted); font-size: 15px; }
+  .rows { display: grid; gap: 14px; }
+  .row { display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 14px; position: relative; outline: none; }
+  .row .who { font: 14px var(--label); letter-spacing: 0.03em; color: var(--text); line-height: 1.15; }
+  .row .who small { display: block; font: 600 13px var(--body); color: var(--muted); letter-spacing: 0.04em; }
+  .track { position: relative; height: 26px; }
+  .track::before { content: ""; position: absolute; inset: 0; border-radius: 0 4px 4px 0; background: rgba(255, 255, 255, 0.03); }
+  .track .ref { position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 1px dashed #4a5563; }
+  .track .fill { position: absolute; left: 0; top: 3px; bottom: 3px; width: var(--v); background: var(--bar); border-radius: 0 4px 4px 0; transition: filter 0.15s; }
+  .track .val { position: absolute; top: 50%; left: calc(var(--v) + 8px); transform: translateY(-50%); font: 700 16px var(--body); color: var(--text); }
+  .row:hover .fill, .row:focus-visible .fill { filter: brightness(1.25); }
+  .tip { position: absolute; z-index: 3; left: 142px; bottom: calc(100% + 8px); padding: 10px 12px; border-radius: 9px; background: #0b0f15; border: 1px solid var(--line-2);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); font-size: 14px; line-height: 1.45; color: var(--muted); white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }
+  .tip b { color: var(--text); }
+  .row:hover .tip, .row:focus-visible .tip { opacity: 1; transform: none; }
+  .axis { display: grid; grid-template-columns: 128px 1fr; gap: 14px; margin-top: 10px; }
+  .axis div { position: relative; height: 16px; font-size: 12px; color: #6f7c8b; }
+  .axis div span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .axis div span:first-child { transform: none; }
+  .axis div span:last-child { transform: translateX(-100%); }
+  .chart .note { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: #c3ccd7; font-size: 16px; }
+  .chart details { margin-top: 12px; font-size: 15px; color: var(--muted); }
+  .chart summary { cursor: pointer; }
+  .chart table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14px; }
+  .chart th, .chart td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .chart th:first-child, .chart td:first-child { text-align: left; }
+  .chart th { color: var(--muted); font-weight: 600; }
+  .chart td { color: var(--text); }
+
+  /* Roadmap */
+  .road { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .ms { position: relative; padding: 18px 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: rgba(17, 22, 30, 0.8); }
+  .ms .v { font: 15px var(--label); letter-spacing: 0.06em; }
+  .ms h3 { margin: 4px 0 8px; font: 700 17px/1.2 var(--body); letter-spacing: 0.02em; }
+  .ms p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.4; }
+  .ms .st { position: absolute; top: 16px; right: 14px; font: 11px var(--label); letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; color: var(--muted); border: 1px solid var(--line-2); }
+  .ms.done { border-color: rgba(46, 204, 113, 0.35); }
+  .ms.done .st { color: #7fe0a5; border-color: rgba(46, 204, 113, 0.45); }
+  .ms.now { border-color: rgba(241, 196, 15, 0.55); box-shadow: 0 0 0 1px rgba(241, 196, 15, 0.2), 0 14px 34px -18px rgba(241, 196, 15, 0.6); }
+  .ms.now .st { color: #1a1405; background: var(--gold); border-color: var(--gold); }
+
+  /* Stack + footer */
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stack span { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: #141a22; font: 14px var(--label); letter-spacing: 0.05em; color: #cfd7e0; }
+  footer { margin-top: 96px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: 30px 0 44px; color: var(--muted); font-size: 16px; }
+  footer nav { display: flex; gap: 22px; }
+  footer a { color: var(--text); text-decoration: none; font: 14px var(--label); letter-spacing: 0.06em; }
+  footer a:hover { color: var(--gold); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1060px) {
+    .grid4 { grid-template-columns: repeat(2, 1fr); }
+    .road { grid-template-columns: repeat(3, 1fr); }
+    .hood { grid-template-columns: 1fr; }
+    .chart { position: static; }
+  }
+  @media (max-width: 860px) {
+    .hero { padding-top: 44px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .wheel-wrap { max-width: 400px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 17px; }
+    .wrap { width: calc(100% - 32px); }
+    .topbar nav a.hide-sm { display: none; }
+    .lede { font-size: 19px; }
+    .grid4, .road { grid-template-columns: 1fr; }
+    .stage { aspect-ratio: 4 / 5; }
+    .frame-bar a { display: none; }
+    .row, .axis { grid-template-columns: 96px 1fr; }
+    .tip { left: 0; }
+    .node .name b { font-size: 11px; }
+    .node .name small { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .orb, .lineup img, .arrows line { animation: none; }
+    .btn, .tip { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top"><img src="guardians/fire.svg" alt="">ANIMA RESONA</a>
+    <nav aria-label="Page">
+      <a class="hide-sm" href="#play">Play</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#hood">Under the hood</a>
+      <a href="/">&larr; Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="chip"><i></i>Browser card game · Solo project · v0.4.1</span>
+        <h1>ANIMA<br>RESONA</h1>
+        <p class="sub">PRIMAL ELEMENTS TCG</p>
+        <p class="lede">A turn-based card game where <strong>six elemental guardians</strong> clash. Build a deck of animals and spells, draw from a separate <strong>Attack Deck</strong>, and turn the elemental wheel against your opponent until their Leader falls.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#play">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+            Play in your browser
+          </a>
+          <a class="btn" href="https://github.com/DarrenCX08/ANIRESONA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            Source on GitHub
+          </a>
+        </div>
+      </div>
+
+      <figure class="wheel-wrap" style="margin:0">
+        <div class="wheel" role="img" aria-label="The elemental wheel: Fire beats Nature, Nature beats Earth, Earth beats Thunder, Thunder beats Water, Water beats Fire. Extinction, in the centre, deals and takes 1.5 times damage against everything.">
+          <svg class="arrows" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <marker id="h-fire" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#e74c3c"/></marker>
+              <marker id="h-nature" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#2ecc71"/></marker>
+              <marker id="h-earth" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#b07d4b"/></marker>
+              <marker id="h-thunder" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#f39c12"/></marker>
+              <marker id="h-water" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#3498db"/></marker>
+            </defs>
+            <line x1="60.5" y1="19.6" x2="75.6" y2="30.6" stroke="#e74c3c" marker-end="url(#h-fire)"/>
+            <line x1="82.1" y1="50.6" x2="76.4" y2="68.4" stroke="#2ecc71" marker-end="url(#h-nature)"/>
+            <line x1="59.3" y1="80.7" x2="40.7" y2="80.7" stroke="#b07d4b" marker-end="url(#h-earth)"/>
+            <line x1="23.6" y1="68.4" x2="17.9" y2="50.6" stroke="#f39c12" marker-end="url(#h-thunder)"/>
+            <line x1="24.4" y1="30.6" x2="39.5" y2="19.6" stroke="#3498db" marker-end="url(#h-water)"/>
+          </svg>
+          <div class="node" style="--x:50%;--y:12%;--c:var(--fire);--d:0s"><div class="orb"><img src="guardians/fire.svg" alt=""></div><div class="name"><b>IGNIS</b><small>Fire</small></div></div>
+          <div class="node up" style="--x:86.1%;--y:38.3%;--c:var(--nature);--d:-0.6s"><div class="orb"><img src="guardians/nature.svg" alt=""></div><div class="name"><b>KHEPRI</b><small>Nature</small></div></div>
+          <div class="node" style="--x:72.3%;--y:80.7%;--c:var(--earth);--d:-1.2s"><div class="orb"><img src="guardians/earth.svg" alt=""></div><div class="name"><b>BEHEMOTH</b><small>Earth</small></div></div>
+          <div class="node" style="--x:27.7%;--y:80.7%;--c:var(--thunder);--d:-1.8s"><div class="orb"><img src="guardians/thunder.svg" alt=""></div><div class="name"><b>RAIJIN</b><small>Thunder</small></div></div>
+          <div class="node up" style="--x:13.9%;--y:38.3%;--c:var(--water);--d:-2.4s"><div class="orb"><img src="guardians/water.svg" alt=""></div><div class="name"><b>TETHYS</b><small>Water</small></div></div>
+          <div class="node core" style="--x:50%;--y:49%;--c:var(--extinction);--d:-1s"><div class="orb"><img src="guardians/extinction.svg" alt=""></div><div class="name"><b>TYRANNOS</b><small>Extinction</small></div></div>
+        </div>
+        <figcaption class="wheel-key">Arrows point to the element each one beats: <b>1.5&times;</b> damage, <b>0.75&times;</b> the other way.<br>Extinction deals and takes 1.5&times; against everything.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>30</b><span>Animal cards</span></div>
+      <div class="stat"><b>8</b><span>Spell cards</span></div>
+      <div class="stat"><b>6</b><span>Elements</span></div>
+      <div class="stat"><b>4</b><span>AI rivals</span></div>
+    </div>
+  </div>
+
+  <!-- ===== Play ===== -->
+  <section class="block" id="play">
+    <div class="wrap">
+      <p class="eyebrow">Play</p>
+      <h2>Try it right here</h2>
+      <p class="intro">This is the real game, not a recording: the same build as the <strong>main</strong> branch, running in your browser with no sign-up and no backend.</p>
+
+      <div class="frame">
+        <div class="frame-bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="addr">anima-resona &middot; v0.4.1</div>
+          <a href="app/index.html" target="_blank" rel="noopener">Open full screen &#8599;</a>
+        </div>
+        <div class="stage" id="stage">
+          <div class="poster">
+            <div class="lineup" aria-hidden="true">
+              <img src="guardians/fire.svg" alt=""><img src="guardians/water.svg" alt=""><img src="guardians/nature.svg" alt="">
+              <img src="guardians/thunder.svg" alt=""><img src="guardians/earth.svg" alt=""><img src="guardians/extinction.svg" alt="">
+            </div>
+            <h3>Choose your guardian</h3>
+            <a class="btn primary" id="start" href="app/index.html" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+              Start the game
+            </a>
+            <p id="start-note">Loads the full game here (about 135 KB).</p>
+          </div>
+        </div>
+      </div>
+      <div class="play-notes">
+        <span>New here? Pick <b>Guided Tutorial</b> on the title screen.</span>
+        <span>Best on a laptop or desktop. A mobile layout is planned for v0.7.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section class="block" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Simple to learn, a new puzzle every turn</h2>
+      <p class="intro">Each turn you play animals and spells from your hand, then attack with the animals on your board. What you can do depends on which Attack cards you drew.</p>
+      <div class="grid4">
+        <article class="card">
+          <div class="viz" aria-hidden="true"><span class="atk">1</span><span class="atk">2</span><span class="atk">3</span><span class="atk">4</span></div>
+          <span class="num">01</span>
+          <h3>Two decks</h3>
+          <p>A 16-card Main Deck of animals and spells, plus a 20-card Attack Deck numbered 1 to 4. An animal can only use its attack slot <b>N</b> if you hold Attack card <b>N</b>.</p>
+        </article>
+        <article class="card">
+          <div class="viz" aria-hidden="true"><span class="pip" style="--c:var(--fire)"></span><span class="arrow">&rsaquo;</span><span class="pip" style="--c:var(--nature)"></span><span class="arrow">&rsaquo;</span><span class="pip" style="--c:var(--earth)"></span><span class="arrow">&rsaquo;</span><span class="pip" style="--c:var(--thunder)"></span><span class="arrow">&rsaquo;</span><span class="pip" style="--c:var(--water)"></span></div>
+          <span class="num">02</span>
+          <h3>The elemental wheel</h3>
+          <p>Fire beats Nature, Nature beats Earth, Earth beats Thunder, Thunder beats Water, Water beats Fire. Hitting a weakness deals 1.5&times; damage.</p>
+        </article>
+        <article class="card">
+          <div class="viz" aria-hidden="true"><span class="mana"></span><span class="mana"></span><span class="mana"></span><span class="mana"></span><span class="mana off"></span><span class="mana off"></span><span class="mana off"></span></div>
+          <span class="num">03</span>
+          <h3>Mana and the board</h3>
+          <p>Mana grows from 1 to 10, one per turn. Up to five animals fit on the board, and new ones wait a turn before attacking unless they have Rush. Leaders start with 25 HP.</p>
+        </article>
+        <article class="card">
+          <div class="viz" aria-hidden="true"><span class="rival">&#128050;</span><span class="rival">&#129413;</span><span class="rival">&#128024;</span><span class="rival">&#129430;</span></div>
+          <span class="num">04</span>
+          <h3>Four AI rivals</h3>
+          <p>Ancient Rival, Ignis, Gaia Colossus and Apex Primus each bring their own deck and Attack Deck mix. A guided tutorial teaches the basics in four steps.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Under the hood ===== -->
+  <section class="block" id="hood">
+    <div class="wrap">
+      <p class="eyebrow">Under the hood</p>
+      <h2>Built like a real game, not a demo</h2>
+      <p class="intro">One codebase holds the rules, the AI, the interface, the animations and the tools that keep the game balanced.</p>
+      <div class="hood">
+        <ul class="points">
+          <li>
+            <h3>A rules engine with no UI inside it</h3>
+            <p>Every rule, the AI and the turn loop live in <code>rules.js</code> with no <code>document</code>, <code>window</code> or timers. The browser interface builds on top of it and listens for events such as damage, attacks and cards played.</p>
+          </li>
+          <li>
+            <h3>An AI-vs-AI balance simulator</h3>
+            <p><code>npm run balance</code> plays thousands of seeded matches with the real rules and reports win rates per matchup, stats for every card and the best Attack Deck mix, in about four seconds.</p>
+          </li>
+          <li>
+            <h3>Animations that never touch the rules</h3>
+            <p>Projectiles, damage numbers, summons, deaths and card draws replay what the rules report. The board and hand update in place, so animations survive re-renders, and they all turn off with reduced motion.</p>
+          </li>
+          <li>
+            <h3>Sound with no audio files</h3>
+            <p>Every sound effect is synthesized live with the Web Audio API.</p>
+          </li>
+          <li>
+            <h3>Checked on every pull request</h3>
+            <p>GitHub Actions runs the production build and the full balance simulation on every change, so a rules bug fails the check before it reaches the game.</p>
+          </li>
+        </ul>
+
+        <figure class="chart" style="margin:0">
+          <h3>Win rate of each AI deck</h3>
+          <p class="meta">From the balance simulator: 2,400 matches with the real rules (seed 7)</p>
+          <div class="rows">
+            <div class="row" tabindex="0">
+              <div class="who">Ancient Rival<small>Balanced</small></div>
+              <div class="track" style="--v:81.3%"><span class="ref"></span><span class="fill"></span><span class="val">81.3%</span></div>
+              <div class="tip" role="tooltip"><b>Ancient Rival</b> &middot; 1,200 games<br>89.3% going first &middot; 73.3% going second<br>12.7 turns on average</div>
+            </div>
+            <div class="row" tabindex="0">
+              <div class="who">Gaia Colossus<small>Earth</small></div>
+              <div class="track" style="--v:75.1%"><span class="ref"></span><span class="fill"></span><span class="val">75.1%</span></div>
+              <div class="tip" role="tooltip"><b>Gaia Colossus</b> &middot; 1,200 games<br>86.7% going first &middot; 63.5% going second<br>13.7 turns on average</div>
+            </div>
+            <div class="row" tabindex="0">
+              <div class="who">Ignis<small>Fire</small></div>
+              <div class="track" style="--v:36.3%"><span class="ref"></span><span class="fill"></span><span class="val">36.3%</span></div>
+              <div class="tip" role="tooltip"><b>Ignis, Flame Sovereign</b> &middot; 1,200 games<br>42.8% going first &middot; 29.8% going second<br>12.2 turns on average</div>
+            </div>
+            <div class="row" tabindex="0">
+              <div class="who">Apex Primus<small>Extinction</small></div>
+              <div class="track" style="--v:7.2%"><span class="ref"></span><span class="fill"></span><span class="val">7.2%</span></div>
+              <div class="tip" role="tooltip"><b>Apex Primus</b> &middot; 1,200 games<br>12.2% going first &middot; 2.3% going second<br>11.7 turns on average</div>
+            </div>
+          </div>
+          <div class="axis" aria-hidden="true"><i></i><div><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50% (even)</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div></div>
+          <p class="note">The player who goes first wins 57.8% of matches, and a match lasts 12.6 turns on average. The simulator showed that Apex Primus is far too weak, so raising its win rate is part of the v0.6 milestone.</p>
+          <details>
+            <summary>Show as a table</summary>
+            <table>
+              <thead><tr><th>Deck</th><th>Win rate</th><th>Going 1st</th><th>Going 2nd</th><th>Avg turns</th></tr></thead>
+              <tbody>
+                <tr><td>Ancient Rival</td><td>81.3%</td><td>89.3%</td><td>73.3%</td><td>12.7</td></tr>
+                <tr><td>Gaia Colossus</td><td>75.1%</td><td>86.7%</td><td>63.5%</td><td>13.7</td></tr>
+                <tr><td>Ignis</td><td>36.3%</td><td>42.8%</td><td>29.8%</td><td>12.2</td></tr>
+                <tr><td>Apex Primus</td><td>7.2%</td><td>12.2%</td><td>2.3%</td><td>11.7</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Roadmap ===== -->
+  <section class="block" id="roadmap">
+    <div class="wrap">
+      <p class="eyebrow">Roadmap</p>
+      <h2>Where it is going</h2>
+      <p class="intro">The game is in active development. Versions below 1.0 are pre-release.</p>
+      <div class="road">
+        <div class="ms done"><span class="st">DONE</span><div class="v">v0.3</div><h3>Visual polish</h3><p>Guardian lineup on the title screen, idle effects per element, screen transitions, in-game dialogs.</p></div>
+        <div class="ms done now"><span class="st">NOW &middot; 0.4.1</span><div class="v">v0.4</div><h3>Battle feel</h3><p>Attack styles, damage numbers, smooth HP bars, summon and death animations, turn banners, match endings.</p></div>
+        <div class="ms"><span class="st">NEXT</span><div class="v">v0.5</div><h3>Art pass</h3><p>Pixel sprites for every animal, leader avatars and card frames per element.</p></div>
+        <div class="ms"><span class="st">PLANNED</span><div class="v">v0.6</div><h3>Extinction &amp; balance</h3><p>An Extinction starter deck, a stronger Apex Primus and a rebalance using the simulator.</p></div>
+        <div class="ms"><span class="st">PLANNED</span><div class="v">v0.7</div><h3>Audio &amp; mobile</h3><p>Music for each screen, sound effects per element and a mobile layout.</p></div>
+        <div class="ms"><span class="st">PLANNED</span><div class="v">v1.0</div><h3>Progression</h3><p>A story campaign, booster packs, card unlocks, match history and achievements.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stack ===== -->
+  <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">Built with</p>
+      <div class="stack">
+        <span>React 19</span><span>Vite 6</span><span>JavaScript (ES modules)</span><span>Web Audio API</span><span>Node.js</span><span>GitHub Actions</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Anima Resona &middot; designed and built by Darren Christopher</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/DarrenCX08/ANIRESONA" target="_blank" rel="noopener">GitHub &#8599;</a>
+      <a href="/">Back to portfolio</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Loads the game into the frame on wider screens. Without JavaScript, or on
+  // small screens, the Start link opens the game in its own tab instead.
+  (function () {
+    var start = document.getElementById('start');
+    var stage = document.getElementById('stage');
+    var note = document.getElementById('start-note');
+    var small = window.matchMedia('(max-width: 760px)');
+    function label() { note.textContent = small.matches ? 'Opens the game in a new tab.' : 'Loads the full game here (about 135 KB).'; }
+    label();
+    if (small.addEventListener) small.addEventListener('change', label);
+    start.addEventListener('click', function (e) {
+      if (small.matches) return;
+      e.preventDefault();
+      var frame = document.createElement('iframe');
+      frame.src = 'app/index.html';
+      frame.title = 'Anima Resona, playable game';
+      frame.addEventListener('load', function () { frame.focus(); });
+      stage.replaceChildren(frame);
+    });
+  })();
+</script>
+</body>
+</html>

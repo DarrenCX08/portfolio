@@ -1,0 +1,62 @@
+[
+ {
+  "file": "test_40.png",
+  "reference": "Di mana tempat pemberhentian busnya?",
+  "prediction": "Di mana tempat pemberhentian busnya.",
+  "cer": 0.027777777777777776,
+  "exact": false,
+  "neatness": 69,
+  "writer": "85",
+  "multiline": false
+ },
+ {
+  "file": "test_1138.png",
+  "reference": "Dia menyesal telah meminjam buku itu darinya.",
+  "prediction": "Dia menycsal telah meminym buku itu darinya.",
+  "cer": 0.06666666666666667,
+  "exact": false,
+  "neatness": 60,
+  "writer": "34",
+  "multiline": false
+ },
+ {
+  "file": "test_2443.png",
+  "reference": "1157-01-01",
+  "prediction": "1187-010",
+  "cer": 0.3,
+  "exact": false,
+  "neatness": 91,
+  "writer": "167",
+  "multiline": false
+ },
+ {
+  "file": "test_3707.png",
+  "reference": "Kereta mana yang akan kamu naiki?",
+  "prediction": "Kereta mins yang dkn tsmu n ikis.",
+  "cer": 0.2727272727272727,
+  "exact": false,
+  "neatness": 71,
+  "writer": "151",
+  "multiline": false
+ },
+ {
+  "file": "test_4547.png",
+  "reference": "Aku ingin Mary mencintaiku dan bukan Tom.",
+  "prediction": "Aku ingin Mary mencintaiku dan bukan Tam.",
+  "cer": 0.024390243902439025,
+  "exact": false,
+  "neatness": 59,
+  "writer": "74",
+  "multiline": false
+ },
+ {
+  "file": "test_5604.png",
+  "reference": "04-03-1813",
+  "prediction": "044-03-1813",
+  "cer": 0.1,
+  "exact": false,
+  "neatness": 95,
+  "writer": "208",
+  "multiline": false
+ }
+]

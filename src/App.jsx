@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { FAVORITES, MENU, PROJECTS, inLibrary } from './data.js';
-import useScanner from './hooks/useScanner.js';
 import useScreenRouter from './hooks/useScreenRouter.js';
 import useViewport, { COMPACT_WIDTH } from './hooks/useViewport.js';
 import SpaceBackground from './components/SpaceBackground.jsx';
@@ -56,7 +55,6 @@ export default function App() {
   const [fav, setFav] = useState(0);
   const menu = useWheelState(MENU.length);
   const proj = useWheelState(PROJECTS.length);
-  const scanner = useScanner();
   const viewport = useViewport();
   const compact = viewport.vw < COMPACT_WIDTH;
 
@@ -66,10 +64,10 @@ export default function App() {
   };
 
   const [keyword, setKeyword] = useState(null);
-  const pickProj = (i) => { proj.pick(i, true); scanner.eject(); };
+  const pickProj = (i) => proj.pick(i, true);
   // Dengan kata kunci Gaia Library aktif, ←→ hanya melompati project yang cocok.
   const cycleProj = (d) => {
-    if (!keyword) { scanner.eject(); proj.cycle(d); return; }
+    if (!keyword) { proj.cycle(d); return; }
     const matches = PROJECTS.flatMap((p, i) => (inLibrary(p, keyword) ? [i] : []));
     const pos = matches.indexOf(proj.index);
     const next = matches[wrap((pos < 0 ? (d > 0 ? -1 : 0) : pos) + d, matches.length)];
@@ -107,12 +105,7 @@ export default function App() {
       if (e.key === 'Enter') go(MENU[menu.index].key);
     } else if (screen === 'projects') {
       if (step) cycleProj(step);
-      if (e.key === 'Enter') {
-        if (scanner.spin === 'idle') scanner.insert();
-        else if (scanner.spin === 'loaded') scanner.close();
-        else if (scanner.spin === 'closed') scanner.scan();
-        else if (scanner.spin === 'done') window.open(PROJECTS[proj.index].url, '_blank', 'noopener');
-      }
+      if (e.key === 'Enter') window.open(PROJECTS[proj.index].url, '_blank', 'noopener');
     } else if (screen === 'about' && step) {
       setFav((f) => wrap(f + step, FAVORITES.length));
     }
@@ -141,7 +134,7 @@ export default function App() {
       {inGame && <Header screen={screen} onTitle={() => go('title')} onBack={back} />}
       {screen === 'menu' && <Menu wheel={menu} compact={compact} onEnter={go} />}
       {screen === 'projects' && (
-        <Projects wheel={{ ...proj, pick: pickProj }} scanner={scanner} viewport={viewport} keyword={keyword} onSearch={search} />
+        <Projects wheel={{ ...proj, pick: pickProj }} viewport={viewport} keyword={keyword} onSearch={search} />
       )}
       {screen === 'about' && <About fav={fav} onFav={setFav} />}
       {screen === 'stack' && <Stack />}
